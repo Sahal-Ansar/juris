@@ -13,6 +13,8 @@ Layout under ``eval/results/`` (``results_dir``)::
 Runs are independent and limited to ``concurrency`` at a time. Each run gets its own gateway
 (its own cost ledger, the shared response cache). ``scores.json`` is written last, so a run
 without it is unfinished and a re-run of the same experiment does only those (resumable).
+A run the spending cap cut off (``juris.llm.spend``) is left unfinished too: no scores, no
+summary and no ``results.csv`` row, and a re-run replays its finished calls from the cache.
 """
 
 import asyncio
@@ -39,10 +41,12 @@ from juris.events.catalog import CaseCreatedPayload, RunCompletedPayload, RunFai
 from juris.events.fold import fold
 from juris.events.store import EventEmitter, InMemoryEventStore
 from juris.llm.cache import ResponseCache
+from juris.llm.errors import SpendCapReached
 from juris.llm.gateway import LLMGateway
 from juris.llm.providers.anthropic import AnthropicProvider
 from juris.llm.providers.base import Provider
 from juris.llm.providers.openai_compat import OpenAICompatProvider
+from juris.llm.spend import SpendGuard
 from juris.pipeline.system import JurisSystem
 from juris.runs import RunRecorder, git_state
 
@@ -87,6 +91,7 @@ class GatewayFactory:
     cache: ResponseCache | None = None
     cache_mode: str = "read_write"
     max_concurrency: int = 4
+    guard: SpendGuard | None = None  # the spending caps, shared by every gateway made here
 
     @classmethod
     def from_settings(cls, settings: Settings) -> "GatewayFactory":
@@ -100,6 +105,7 @@ class GatewayFactory:
             cache=None if settings.llm_cache == "off" else ResponseCache(settings.llm_cache_path),
             cache_mode=settings.llm_cache,
             max_concurrency=settings.llm_max_concurrency,
+            guard=SpendGuard.from_settings(settings),
         )
 
     def __call__(self) -> LLMGateway:
@@ -109,6 +115,7 @@ class GatewayFactory:
             cache=self.cache,
             cache_mode=self.cache_mode,  # type: ignore[arg-type]
             max_concurrency=self.max_concurrency,
+            guard=self.guard,
         )
 
 
@@ -142,7 +149,7 @@ def default_experiment_id(profile: str, split: str, limit: int | None, n_seeds: 
 class RunOutcome:
     item_id: str
     seed: int
-    status: str  # "completed", "failed" or "skipped" (finished earlier)
+    status: str  # "completed", "failed", "skipped" (finished earlier) or "stopped" (by the cap)
 
 
 @dataclass
@@ -151,6 +158,7 @@ class ExperimentResult:
     directory: Path
     outcomes: list[RunOutcome] = field(default_factory=list)
     summary: dict[str, Any] = field(default_factory=dict)
+    stopped: str | None = None  # why the spending cap stopped it; then there is no summary
 
 
 def _write_json(path: Path, data: Any) -> None:
@@ -202,8 +210,12 @@ async def run_one(
             )
             await system.run(ctx)
     except Exception as exc:  # a failed run is recorded and scored, not raised
+        if gateway.spend_refused is not None:  # unless the cap cut it off
+            raise SpendCapReached(gateway.spend_refused) from exc
         emitter.emit(RunFailedPayload(reason=f"{type(exc).__name__}: {exc}"))
     else:
+        if gateway.spend_refused is not None:  # refused, and the system carried on without it
+            raise SpendCapReached(gateway.spend_refused)
         emitter.emit(RunCompletedPayload(totals=recorder.manifest.totals))
 
     events = store.read(run_id)
@@ -344,21 +356,29 @@ async def run_experiment(
             if not (retry_failed and status == "failed"):
                 return RunOutcome(item_id, seed, "skipped")
         async with limit:
-            status = await run_one(
-                system,
-                by_id[item_id],
-                seed,
-                config=config,
-                experiment_dir=directory,
-                prices=prices,
-                gateways=gateways,
-                grader=grader,
-            )
+            if result.stopped is not None:
+                return RunOutcome(item_id, seed, "stopped")
+            try:
+                status = await run_one(
+                    system,
+                    by_id[item_id],
+                    seed,
+                    config=config,
+                    experiment_dir=directory,
+                    prices=prices,
+                    gateways=gateways,
+                    grader=grader,
+                )
+            except SpendCapReached as exc:
+                result.stopped = str(exc)
+                return RunOutcome(item_id, seed, "stopped")
         return RunOutcome(item_id, seed, status)
 
     result.outcomes = list(
         await asyncio.gather(*(one(i, s) for i in spec.item_ids for s in spec.seeds))
     )
+    if result.stopped is not None:
+        return result
     result.summary = summarise(spec, directory)
     _write_json(directory / "summary.json", result.summary)
     (directory / "summary.md").write_text(

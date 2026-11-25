@@ -1,5 +1,9 @@
 # Baseline results on Juris-Eval dev (PLAN 6.5)
 
+> The tables below are the local 7B runs. B0 and B1 were re-run on Claude Opus 5.5 on 2026-11-25
+> (`docs/eval/baselines.md`, "Claude Opus 5.5"); B2 has not been (it is not compute-matched there, D-067). Until it is, this report's
+> three-way comparison stays on the 7B.
+
 The numbers Juris has to beat, and a check that the metrics tell the systems apart. Systems
 and their design: `docs/eval/baselines.md`. Decisions: D-041 (local model), D-044 (B1),
 D-045 (B2).

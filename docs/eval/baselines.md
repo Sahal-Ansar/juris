@@ -4,8 +4,9 @@ PLAN 6.2-6.4, IDEA_final §5. Results tables come in PLAN 6.5 (`docs/eval/baseli
 
 ## Which model
 
-Every config uses the settings default model for its role (`.env`). There is no paid API key
-yet (D-007), so the default is a local model served by Ollama (D-041):
+Every config uses the settings default model for its role (`.env`). An Anthropic key is available
+since 2026-11-25 (D-066), and the runs named `*-opus55` use `claude-opus-5-5`. The earlier runs
+use a local model served by Ollama (D-041):
 
 - `juris-qwen2.5-7b`: Qwen 2.5 7B Instruct (Q4, ~4.7 GB) with a 16k-token context, on the RTX
   4070 laptop GPU. Set up with `scripts/ollama_setup.ps1`; `.env.example` has the four lines
@@ -67,7 +68,7 @@ runs completed and every output validated as a `CaseAnalysis`.
 - The unsupported-claim rate is 1 by construction: B0 cites no evidence.
 - Wall-clock per case (mean 488 s, very uneven) reflects a shared laptop GPU, not B0.
 - Graders were off (no approved grader model), so key-point coverage and the rubric are empty.
-- Re-run with the intended model once an API key is set; nothing in B0 changes.
+- Re-run on Claude: see "Claude Opus 5.5" below.
 
 ## B1: single-agent RAG (PLAN 6.3)
 
@@ -235,3 +236,60 @@ completed, and none needed a revise fallback. Token usage, with B1's next to it:
   and 6.5, but it does not change the rule (D-038).
 - The 2-item smoke run (`b2-smoke-n2`) is not in `results.csv`: the machine slept during it,
   so its wall-clock is meaningless.
+
+## Claude Opus 5.5 (2026-11-25)
+
+18 dev items, seed 0, effort `high`, no grader. Prompts and profiles are unchanged.
+
+| Metric | B0 `b0-dev-nall-s1-opus55` | B1 `b1-dev-nall-s1-opus55` | B2, 1 item only |
+|---|---|---|---|
+| **citation validity** (bar ≥ 0.95) | n/a | **1.000** (1.000-1.000) | 1.000 |
+| citation faithfulness (strict / lenient) | n/a | 0.830 (0.785-0.876) / 0.987 | 0.905 / - |
+| unsupported-claim rate | 1.000 (by construction) | 0.128 (0.100-0.157) | 0.200 |
+| authority recall | 0.806 (0.611-0.972) | 0.787 (0.639-0.917) | 0.667 |
+| section recall | 0.926 (0.843-1.000) | 0.269 (0.083-0.481) | - |
+| unverified-judgment rate | 0.133 (0.065-0.208) | - | - |
+| tokens per case | 7,181 | 65,386 | 343,598 |
+| $ per case (list price) | 0.108 | 0.464 | 2.72 |
+
+- **B1 meets the 6.3 bar.** Every one of its 442 citations is registered evidence with an exact
+  quote; 2 failed before the one repair call and none after. 18/18 completed, 0 empty answers.
+- **B0 names real cases.** 13% of its judgments are unverified (7B: 89%), an upper bound.
+- **Recall does not separate B0 from B1.** The paired difference is -0.019 (-0.250 to +0.231,
+  p 0.95): the gold judgments are leading cases, and Opus appears to know most of them. B1's gain is that its
+  statements are checkable (unsupported 0.128 against 1.000), not that it finds more. B1's section
+  recall is lower because its 20 chunks rarely include the section text.
+- **B2 was priced, not re-run.** One item (JE-001) used 343,598 tokens and $2.72: 270,844 in the
+  draft, critiques and revisions, 72,754 in the verifier. The full 18 items would cost about $49.
+- **B2 is not compute-matched on this model.** `juris_full` spends 715,773 tokens per case (5 dev
+  items, `juris_smoke.md`) and 717,313 on JE-001, so B2 is at 0.48 of it, outside the ±20% PLAN 6.4
+  asks (572,600-858,900). Two causes:
+  - The estimate (characters / 4) does not see thinking or the verifier: B2's 170,525 estimated
+    tokens were 270,844 measured ones, 1.59 times as many.
+  - **Its critique ran out of problems.** The sixth critique on JE-001 returned an empty list, so
+    the rounds ended there. (The estimate passed 170k in that same call, so the budget would have
+    ended them too.) On the 7B the critique never came back empty.
+- **Raising the limits does not match it.** From that item, matching would take `target_tokens`
+  about 405,000 and 14 rounds (now 170,000 and 8). `b2-raised-dev-n5-s1-opus55` is `b2.yaml` with
+  those two values on the 5 `juris_full` items (JE-001 replayed from the cache):
+
+  | Item | B2 tokens | juris_full | ratio | problems per critique |
+  |---|---|---|---|---|
+  | JE-001 | 343,598 | 717,313 | 0.48 | 7 3 2 2 3 **0** |
+  | JE-003 | 406,162 | 842,599 | 0.48 | 10 4 4 3 2 2 **0** |
+  | JE-005 | 528,246 | 479,420 | 1.10 | 8 8 4 7 3 5 4 **0** |
+  | JE-007 | 263,817 | 713,787 | 0.37 | 7 5 6 **0** |
+  | JE-009 | 780,746 | 825,747 | 0.95 | 7 6 5 4 3 2 1 3 5 4 7 3 (budget) |
+  | **mean** | **464,514** | **715,773** | **0.65** | |
+
+  - Four of five ended on an empty critique; only JE-009 reached the budget. A larger budget would
+    change only JE-009, which alone would have to grow to about 1.32M tokens to bring the mean
+    into the ±20% band.
+  - In dollars B2 is closer: $3.86 against $4.51 a case (0.86), because it writes more output.
+    PLAN 6.4 measures tokens.
+  - The estimate is 1.59 to 1.74 times too low on every item (thinking).
+  - Quality on these 5: citation validity 1.000, strict faithfulness 0.919 (B1 0.868), lenient 0.995
+    (B1 0.993), unsupported claims 0.111 (B1 0.115), authority recall 0.733 and section recall 0.167
+    (both as B1). Five items; not a test.
+  - `b2.yaml` is unchanged (D-068): how B2 should spend the rest is a design choice. PLAN 6.4 names
+    self-consistency over N drafts.

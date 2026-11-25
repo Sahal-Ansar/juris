@@ -1,6 +1,7 @@
 """Any OpenAI-compatible chat-completions endpoint (OpenAI, a local server, a gateway)."""
 
 from typing import Any, cast
+from urllib.parse import urlparse
 
 import openai
 from openai.types.chat import ChatCompletionMessageParam
@@ -8,6 +9,8 @@ from pydantic import SecretStr
 
 from juris.llm.errors import ProviderError, TransientProviderError
 from juris.llm.types import ProviderRequest, ProviderResponse
+
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}
 
 
 class OpenAICompatProvider:
@@ -17,6 +20,12 @@ class OpenAICompatProvider:
         self._api_key = api_key
         self._base_url = base_url
         self._client: openai.AsyncOpenAI | None = None
+
+    @property
+    def paid(self) -> bool:
+        """Only a server on this machine is known to be free."""
+        host = urlparse(self._base_url).hostname if self._base_url else None
+        return host not in LOCAL_HOSTS
 
     def _get_client(self) -> openai.AsyncOpenAI:
         if self._client is None:
@@ -58,7 +67,8 @@ class OpenAICompatProvider:
                 raise TransientProviderError(f"server error {exc.status_code}") from exc
             raise ProviderError(f"{exc.status_code}: {exc.message}") from exc
         except (openai.APITimeoutError, openai.APIConnectionError) as exc:
-            raise TransientProviderError(f"connection problem: {exc}") from exc
+            # Not streamed, so the answer may have been written before the connection broke.
+            raise TransientProviderError(f"connection problem: {exc}", billed=True) from exc
 
         choice = response.choices[0]
         usage = response.usage

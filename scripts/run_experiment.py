@@ -12,6 +12,8 @@ Options:
     --concurrency N       runs in flight at once (default 2)
     --retry-failed        run again the runs that failed
     --results-dir DIR     default eval/results
+    --max-usd USD         most this run may spend on paid models (default JURIS_LLM_MAX_USD;
+                          with neither, paid calls are refused; see scripts/spend.py)
 
 Results: eval/results/<experiment_id>/ and a row in eval/results/results.csv.
 """
@@ -46,9 +48,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--concurrency", type=int, default=2)
     ap.add_argument("--retry-failed", action="store_true")
     ap.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
+    ap.add_argument("--max-usd", type=float)
     args = ap.parse_args(argv)
 
     settings = get_settings()
+    if args.max_usd is not None:
+        if args.max_usd <= 0:
+            ap.error("--max-usd must be positive")
+        settings = settings.model_copy(update={"llm_max_usd": args.max_usd})
     profile = load_profile(args.config)
     config = resolve_run_config(settings, profile)
     items = load_split(args.split)[: args.limit] if args.limit else load_split(args.split)
@@ -88,6 +95,15 @@ def main(argv: list[str] | None = None) -> int:
     for o in result.outcomes:
         counts[o.status] = counts.get(o.status, 0) + 1
     print(f"{spec.experiment_id}: {counts} -> {result.directory}")
+    guard = gateways.guard
+    if guard is not None and guard.run_cap is not None:
+        state = guard.ledger.state()
+        left = "no total cap" if state.left is None else f"${state.left:.2f} left of the total cap"
+        print(f"paid calls: ${guard.spent():.4f} of ${guard.run_cap:.4f}; {left}")
+    if result.stopped is not None:
+        print(f"STOPPED by the spending cap: {result.stopped}\nNo summary was written. "
+              "Finished calls are cached; re-run the same command to resume.")  # fmt: skip
+        return 3
     print(summary_table(result.summary))
     return 0
 
