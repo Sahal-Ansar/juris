@@ -9,7 +9,8 @@ from juris.llm.types import ProviderRequest, ProviderResponse
 
 # Thinking can't be turned off on current Claude models and counts against ``max_tokens``.
 # Callers size ``max_tokens`` for the visible answer, so the adapter adds this much for thinking.
-THINKING_ALLOWANCE = 16_000
+# Haiku 5.5 at effort high used all of 16,000 on B2's revisions and was cut off.
+THINKING_ALLOWANCE = 48_000
 
 
 class AnthropicProvider:

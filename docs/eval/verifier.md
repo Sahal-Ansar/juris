@@ -121,6 +121,32 @@ The Juris pairs, prompt v1, batch size 1, effort `high`.
   evidence only after the human review (10.4).
 - COLIEE and batching were not re-measured on this model.
 
+## Results on Claude Haiku 5.5 (2026-11-25)
+
+The Juris pairs, prompt v1, batch size 1, at two efforts. Results in
+`eval/results/verifier/haiku55-{medium,high}/`.
+
+| Metric | Haiku, medium | Haiku, high | Opus 5.5, high |
+|---|---|---|---|
+| **Status agreement** | 0.84 (0.74-0.94) | **0.94** (0.86-1.00) | 0.98 (0.94-1.00) |
+| Status kappa | 0.74 | 0.91 | 0.97 |
+| Label accuracy (4-way) | 0.80 | 0.94 | 0.98 |
+| `supports` precision / recall | 0.95 / 0.90 | 1.00 / 0.90 | 1.00 / 1.00 |
+| False `verified` | 1 (VP-027) | 0 | 0 |
+| $ per pair (list price) | 0.00022 | 0.00029 | - |
+
+- **High effort is the better checker on these pairs**: the two efforts give a different status on 7
+  pairs, and high agrees with the gold label on 6 of them (exact two-sided p = 0.125, so a signal).
+- Medium's errors are mostly on `partially_supports`: 5 of 9 were called unsupported (dropped
+  conditions and overstatements). Its one false `verified`, VP-027, is a negated claim.
+- High's three errors are all too strict (VP-035 and VP-045 to weak, VP-043 to unsupported).
+- Both efforts recognise 18 of the 20 `supports` pairs here, yet on B1's and B2's own citations the
+  medium verifier calls partial many pairs the high one calls supported (no gold labels there):
+  judging the same answers at high raised strict faithfulness from 0.726 to 0.898 (B1) and 0.810 to 0.876 (B2); see
+  `baselines.md`. These 50 pairs did not predict that.
+- The caution on the Opus figure holds here too: the labels were drafted with Claude models and no
+  lawyer has reviewed them.
+
 ## Limits
 
 - The 50 labels were drafted and checked in this project, but no lawyer has reviewed them (`reviewed_by: null`). The 0.84 figure is provisional until a human review (10.4).

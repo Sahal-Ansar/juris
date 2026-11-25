@@ -293,3 +293,87 @@ completed, and none needed a revise fallback. Token usage, with B1's next to it:
     (both as B1). Five items; not a test.
   - `b2.yaml` is unchanged (D-068): how B2 should spend the rest is a design choice. PLAN 6.4 names
     self-consistency over N drafts.
+
+## Claude Haiku 5.5 pilot (2026-11-25)
+
+The 5 dev items of the Opus runs (JE-001, 003, 005, 007, 009), seed 0, effort `high`, committed
+profiles, no grader; the verifier is Haiku too. Experiments `{b0,b1,b2,juris_full}-dev-n5-s1-haiku55`.
+
+| | B0 Haiku / Opus | B1 Haiku / Opus | B2 Haiku / Opus | juris_full Haiku / Opus |
+|---|---|---|---|---|
+| citation validity | n/a | 1.000 / 1.000 | (invalid) / 1.000 | 1.000 / 1.000 |
+| faithfulness, strict | n/a | 0.909 / 0.868 | (invalid) / 0.919 | 0.528 / 0.490 |
+| faithfulness, lenient | n/a | 1.000 / 0.993 | (invalid) / 0.995 | 0.946 / 0.980 |
+| unsupported-claim rate | 1.000 / 1.000 | 0.152 / 0.115 | (invalid) / 0.111 | 0.354 / 0.289 |
+| authority recall | 0.400 / 0.800 | 0.800 / 0.733 | (invalid) / 0.733 | 0.667 / 0.933 |
+| section recall | 0.733 / 0.833 | 0.167 / 0.167 | (invalid) / 0.167 | 0.633 / 0.800 |
+| tokens per case | 11,259 / 6,914 | 64,755 / 70,379 | 178,861 / 464,514 | 669,745 / 715,773 |
+| $ per case (list price) | 0.005 / 0.10 | 0.017 / 0.50 | 0.053 / 3.86 | 0.143 / 4.51 |
+
+- **B2 on Haiku is not a valid run.** In all 5 runs the rounds ended when a revision was cut off at
+  the output ceiling (22,000 tokens: 6,000 for the answer, 16,000 for thinking) and so was its
+  repair. Three runs kept their first draft; JE-007 and JE-009 kept their one good revision. The
+  Opus B2 column is the raised-limit run. The Judge hit its ceiling (20,000) in 2 of 5 juris_full
+  runs (JE-003, JE-007), so their analyses come from a repair call; JE-009's broke the Judge's
+  record rules and was repaired for that. One B1 draft was cut off and repaired. The thinking
+  allowance is now 48,000; these runs were made before it.
+- **Faithfulness is judged by Haiku here and by Opus there**, so those rows are not comparable
+  across models. Haiku agrees with 0.94 of the verifier pairs at effort high and 0.84 at medium,
+  Opus with 0.98 (`verifier.md`).
+- **Haiku without retrieval knows fewer of the cases** (authority recall 0.400 against 0.800), so
+  recall can show a retrieval gain on it: B1 0.800 against B0 0.400. Five items; a signal.
+- **Cost is about twice the estimate** for B0 and B1 and 1.3 times for juris_full (which came to
+  $0.152 a case paid, retries included): Haiku writes more tokens than Opus.
+
+### The same at effort `medium` (2026-11-25)
+
+Same items, seed and profiles, with the 48,000 thinking allowance. The verifier runs at medium too.
+Experiments `{b0,b1,b2,juris_full}-dev-n5-s1-haiku55-medium`. Medium / high:
+
+| | B0 | B1 | B2 | juris_full |
+|---|---|---|---|---|
+| citation validity | n/a | 1.000 / 1.000 | 1.000 / (invalid) | 1.000 / 1.000 |
+| faithfulness, strict | n/a | 0.726 / 0.909 | 0.810 / (invalid) | 0.612 / 0.528 |
+| faithfulness, lenient | n/a | 0.983 / 1.000 | 0.981 / (invalid) | 0.959 / 0.946 |
+| unsupported-claim rate | 1.000 / 1.000 | 0.296 / 0.152 | 0.137 / (invalid) | 0.118 / 0.354 |
+| authority recall | 0.467 / 0.400 | 0.800 / 0.800 | 0.867 / (invalid) | 0.733 / 0.667 |
+| section recall | 0.633 / 0.733 | 0.300 / 0.167 | 0.300 / (invalid) | 0.533 / 0.633 |
+| verifier pairs, 5 items | n/a | 57 / 70 | 146 / 79 | 192 / 239 |
+| tokens per case | 7,095 / 11,259 | 42,032 / 64,755 | 380,387 / 178,861 | 481,649 / 669,745 |
+| $ per case (list price) | 0.003 / 0.005 | 0.008 / 0.017 | 0.086 / 0.053 | 0.080 / 0.143 |
+
+- **All 20 runs completed and no reply was cut off** (longest 15,849 tokens; every ceiling is
+  above 48,000). No reply needed a schema repair. The Judge's 3 repairs and the counsel's 5 were for
+  breaking record rules.
+- **B2 is a valid run here**: 7 or 8 revisions in every run, none lost. It costs $0.086 a case
+  against juris_full's $0.080, and 0.79 of its tokens, so `b2.yaml`'s budget matches in dollars.
+- **Medium's faithfulness figures come from the medium verifier**: see the re-judging below. The
+  answers were written at medium and so were the verdicts on them (the verifier wrote 115 tokens a
+  pair against 263).
+- Juris against B2 at medium: unsupported 0.118 / 0.137, authority recall 0.733 / 0.867, section
+  recall 0.533 / 0.300, strict faithfulness 0.612 / 0.810 (not like for like: Juris's pairs pool both
+  counsels' arguments). Five items; a signal, not a test.
+- Paid: $0.99 ($0.86 settled, $0.14 reserved for 5 calls that failed after answering may have begun).
+
+### The medium answers judged at effort `high` (2026-11-25)
+
+B1 and B2 again, with the agents at medium and only the verifier at high (`JURIS_MODELS__ROLES`).
+Every answer came from the cache and is identical to the medium run's, so only the verdicts differ.
+Experiments `{b1,b2}-dev-n5-s1-haiku55-medium-vhigh`.
+
+| | B1, judged at medium | B1, judged at high | B1 written and judged at high | B2, judged at medium | B2, judged at high |
+|---|---|---|---|---|---|
+| faithfulness, strict | 0.726 | 0.898 | 0.909 | 0.810 | 0.876 |
+| faithfulness, lenient | 0.983 | 1.000 | 1.000 | 0.981 | 0.980 |
+| unsupported-claim rate | 0.296 | 0.276 | 0.152 | 0.137 | 0.148 |
+| of which uncited | 0.234 | 0.234 | 0.152 | 0.137 | 0.137 |
+
+- **B1's lower strict faithfulness at medium was the verifier, not the answers**: the same answers
+  score 0.898 judged at high, against 0.909 for B1 written at high. At high, 10 of 57 pairs moved to
+  verified and 2 away from it (sign test p = 0.039; pairs within an item are not independent). For
+  B2: 12 and 4 of 146 (p = 0.077).
+- **B1's higher unsupported-claim rate at medium is the answers**: 0.276 against 0.152, because more
+  of its statements carry no citation (0.234 against 0.152).
+- juris_full was not re-judged: its S4 verdicts feed later stages. Its medium row above is judged at
+  medium, so its strict faithfulness is not comparable with these B1 and B2 columns.
+- Paid: $0.088 ($0.056 settled, $0.032 reserved for 1 call that failed after answering may have begun).
