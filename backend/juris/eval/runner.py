@@ -34,7 +34,7 @@ from juris.baselines.base import RunContext, System
 from juris.baselines.dummy import DummySystem, EchoProvider
 from juris.config import REPO_ROOT, ModelSpec, RunConfig, Settings, TokenPrice
 from juris.eval.juris_eval import JurisEvalItem
-from juris.eval.metrics import GRAPH_METRICS, Answer, Grader, MetricResult
+from juris.eval.metrics import GRAPH_METRICS, Answer, Grader, MetricResult, SentenceJudge
 from juris.eval.metrics.suite import score_answer
 from juris.eval.stats import aggregate
 from juris.events.catalog import CaseCreatedPayload, RunCompletedPayload, RunFailedPayload
@@ -58,6 +58,8 @@ HEADLINE = (
     "answered",
     "citation_validity",
     "citation_faithfulness",
+    "answer_faithfulness",
+    "relied_faithfulness",
     "unsupported_claim_rate",
     "authority_recall",
     "key_point_coverage",
@@ -181,6 +183,7 @@ async def run_one(
     experiment_dir: Path,
     gateways: Callable[[], LLMGateway],
     grader: Grader | None,
+    sentence_judge: SentenceJudge | None = None,
     prices: Mapping[str, TokenPrice] | None = None,
 ) -> str:
     """Run, store and score one item with one seed; returns the run's status."""
@@ -228,7 +231,7 @@ async def run_one(
         directory / "calls.json", [r.model_dump(mode="json") for r in gateway.ledger.records]
     )
     answer = Answer(item, view, calls=gateway.ledger.records, prices=prices)
-    scores = await score_answer(answer, grader=grader)
+    scores = await score_answer(answer, grader=grader, sentence_judge=sentence_judge)
     if ctx.values or ctx.details:  # values only the system can compute (base.RunContext)
         scores.results["system"] = MetricResult("system", dict(ctx.values), dict(ctx.details))
     _write_json(directory / "scores.json", {"status": view.status, "seed": seed} | scores.to_json())
@@ -328,6 +331,7 @@ async def run_experiment(
     system: System,
     gateways: Callable[[], LLMGateway],
     grader: Grader | None = None,
+    sentence_judge: SentenceJudge | None = None,
     results_dir: Path = RESULTS_DIR,
     concurrency: int = 2,
     retry_failed: bool = False,
@@ -368,6 +372,7 @@ async def run_experiment(
                     prices=prices,
                     gateways=gateways,
                     grader=grader,
+                    sentence_judge=sentence_judge,
                 )
             except SpendCapReached as exc:
                 result.stopped = str(exc)

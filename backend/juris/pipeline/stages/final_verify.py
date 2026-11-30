@@ -3,12 +3,14 @@ Judge's own citations.
 
 1. **The gate** (``VerificationGate(S10)``): argument citations still without a result.
 2. **The Judge's citations.** Every sentence of the position summaries and the overall summary
-   that cites evidence inline (``[E-012]``) is checked against each evidence it cites:
+   that cites evidence inline (``[E-012]``, or named in the prose: ``E-012 holds``) is checked
+   against each evidence it cites:
    - evidence that is not citable (not verified or weak; invariant 3) fails without a call;
    - otherwise the entailment judge reads the sentence as the claim, with the evidence's
      verified quote and its chunk as the passage (the 6.1 verifier's third check).
      ``supports`` or ``partially_supports`` keeps the citation.
-3. **Rewrite.** A failing citation is removed from its sentence. A sentence left with no
+3. **Rewrite.** A failing citation is removed from its sentence (one named in the prose
+   becomes "a source"). A sentence left with no
    citation is listed in ``limitations``. Supporting authorities and sources are recomputed
    from what is still cited (key evidence included), and the analysis is written again; S10's
    is the final one.
@@ -64,10 +66,16 @@ def sentences(text: str) -> list[str]:
 
 
 def drop_ref(sentence: str, evidence_id: str) -> str:
-    """The sentence without its inline citation of ``evidence_id``."""
+    """The sentence without its inline citation of ``evidence_id``. A bracketed citation is
+    removed; an ID named in the prose ("E-012 holds") becomes "a source", so the sentence
+    still reads."""
     number = int(evidence_id.split("-")[1])
     pattern = rf"\s*\[\s*E\s*-?\s*0*{number}\s*\]"
-    return re.sub(pattern, "", sentence, flags=re.IGNORECASE)
+    out = re.sub(pattern, "", sentence, flags=re.IGNORECASE)
+    named = re.sub(rf"(?<![\[\w-])E-0*{number}\b", "a source", out)
+    if named.startswith("a source") and not out.startswith("a source"):
+        named = "A" + named[1:]
+    return named
 
 
 class FinalVerificationStage:

@@ -377,3 +377,100 @@ Experiments `{b1,b2}-dev-n5-s1-haiku55-medium-vhigh`.
 - juris_full was not re-judged: its S4 verdicts feed later stages. Its medium row above is judged at
   medium, so its strict faithfulness is not comparable with these B1 and B2 columns.
 - Paid: $0.088 ($0.056 settled, $0.032 reserved for 1 call that failed after answering may have begun).
+
+### Like for like: what the final answers rest on (2026-11-25)
+
+`relied_faithfulness` (`answer_metrics.md`, D-074) on the same 5 dev items, from the stored runs; no
+model was called. Within a model each row uses one verifier setting (Opus high; Haiku medium, since
+juris_full was not re-judged at high).
+
+| | B1 | B2 | juris_full |
+|---|---|---|---|
+| **Opus 5.5:** faithfulness of the whole record (before) | 0.868 | 0.919 | 0.490 |
+| relied faithfulness, strict | 0.875 | 0.919 | 0.545 |
+| relied faithfulness, lenient | 1.000 | 0.995 | 0.996 |
+| pairs relied on / in the record | 135/136 | 248/248 | 272/392 |
+| **Haiku 5.5 medium:** faithfulness of the whole record (before) | 0.726 | 0.810 | 0.612 |
+| relied faithfulness, strict | 0.736 | 0.822 | 0.710 |
+| relied faithfulness, lenient | 1.000 | 0.994 | 0.975 |
+| pairs relied on / in the record | 56/57 | 144/146 | 137/192 |
+
+- **Leaving out what the Judge rejected closes part of the gap, not all of it**: Juris rises by 0.055
+  on Opus and 0.098 on Haiku, and stays below B1 and B2 on both. On Opus the gap to B1 is 0.330.
+- **Juris's shortfall is partial support**: lenient values are 0.975 or more everywhere.
+- The unit is still counsel's claims for Juris. `answer_faithfulness` judges the final summaries
+  themselves (next section).
+- **Unsupported claims are all in the overall summary**: position summaries are at 0.000 for all three
+  (B2 on Haiku medium 0.025). Summary sentences, medium: B1 0.432, B2 0.236, juris_full 0.213; Opus:
+  0.173, 0.204, 0.408. Without the assertion grader an uncited framing sentence counts as
+  unsupported, so this depends on style until a grader is chosen.
+- The B2 column on Opus is the raised-limit run. Five items.
+
+### The final summaries themselves (2026-11-26)
+
+**Superseded: these are the first version of the metric (D-074). It was replaced on 2026-11-26 (D-076),
+and its values were taken out of `results.csv`.**
+
+`answer_faithfulness` (D-074) on the Haiku 5.5 medium answers, the same 5 dev items. One judge for all
+three: Haiku 5.5 at high. Paid: $0.069 of a $0.30 limit.
+
+| | B1 | B2 | juris_full |
+|---|---|---|---|
+| answer faithfulness, strict (mean of items) | 0.630 | 0.539 | 0.250 |
+| lenient | 1.000 | 0.877 | 0.850 |
+| single citations, at least partial | 0.971 | 0.858 | 0.755 |
+| cited sentences: supports / all | 14/23 | 17/32 | 5/19 |
+| citations per cited sentence | 1.4 | 1.7 | 2.3 |
+
+- **The strict value is not a fair comparison.** The judge's reasons for the sentences that were not
+  fully supported were read (from the cache, no cost): the missing part was about the case facts, the
+  state of the record or the confidence, which no cited passage can contain, in 11 of Juris's 14, 5 of
+  B2's 15 and 3 of B1's 9. Example, counted as `does_not_support`: "E-002, is marked doubted", which
+  the precedent card does say (an unverified cue). This reading was not blind, knew the scores and
+  covers one seed. It shows the bias and is not a corrected score.
+- **The quote is borrowed.** It is the one another claim chose, and the judge held it against at
+  least one sentence whose passage has the rule (B2, JE-009, sentence 6: "in a separate part of the
+  passage that the quote does not rely on").
+- **Real faults among them** (by the judge's reasons), in every config: an overstated rule (B1,
+  JE-009, sentence 4), textbook statements given as a Supreme Court holding (B1, JE-007, sentence 2),
+  a qualification the passages do not have (Juris, JE-001, sentence 4; JE-005, sentence 5).
+- **A false statement about its own record** (Juris, JE-001, sentence 2, an unbracketed citation that
+  S10 does not check): "E-051, which is unverified". S7 verified E-051 for C-015. It comes from the
+  cross-examiner, which at S6 called it unverified before S7 had checked the new S5 claims; the
+  jury and the Judge repeated it. Searching the objections of 15 runs for "unverified" finds three
+  fallen S5 claims whose evidence S7 then verified (Haiku medium JE-001 C-015 and JE-009 C-021; Opus
+  JE-003 C-038). In the one read in full the objection also had another ground.
+
+### The final summaries, judged again (2026-11-27)
+
+`answer_faithfulness` as redefined (D-076), judge Haiku 5.5 high, 5 dev items. The judge was checked
+first (D-077): strict agreement 0.845 with blind AI labels, bias per config within 0.12 of each other,
+every planted fault caught. Paid: $0.098 for these 158 sentences, $0.097 for the probes.
+
+| Agents' effort | | B1 | B2 | juris_full |
+|---|---|---|---|---|
+| high | strict | 0.770 | 0.730 | 0.833 |
+| | lenient | 1.000 | 1.000 | 1.000 |
+| | checked | 1.000 | 0.967 | 0.950 |
+| | per item | .75 .60 .50 1 1 | .75 .60 .50 .80 1 | .67 .75 .75 1 1 |
+| medium | strict | 0.800 | 0.777 | 0.467 |
+| | lenient | 1.000 | 1.000 | 0.900 |
+| | checked | 1.000 | 0.902 | 1.000 |
+| | per item | .60 1 .60 1 .80 | 1 .71 .57 1 .60 | .50 .33 0 .50 1 |
+
+- **Correction (2026-11-28, D-079): the high row is not a fair comparison.** Its runs are the
+  first Haiku pilot (D-070), in which B2's last revision was cut off in all 5 runs: B2 used
+  178,861 tokens a case against Juris's 669,745 (0.27), and 3 of Juris's 5 analyses are repaired
+  ones. The row was sound for checking the judge sentence by sentence (D-077), not for comparing
+  configs. Only the medium runs have four valid systems (D-071).
+- **High effort: no gap.** Juris is level with B1 and B2 or above them. The judge's bias on these
+  runs (against the AI labels) is +0.054 for Juris and -0.067 for B1, so about 0.12 of Juris's lead
+  over B1 may be the judge's. With the labels themselves: B1 0.867, B2 0.793, Juris 0.810.
+- **Medium effort: Juris trails** (0.467). The judge's reasons: Juris's summaries attribute
+  conditions and limits to sources that the passages do not state ("conditioned on an
+  active-confidence relation", "tied to covenants during service"). This is the run with 23 of 106
+  inline citations unbracketed, which S10 did not check (D-074; fixed on 2026-11-28, D-079, so
+  this value describes the pipeline before the fix).
+- Five items, one seed: per-item values range from 0 to 1, so none of these differences is
+  established. The medium and high runs are separate generations, not the same answers.
+- Juris costs $0.143 a case at high and $0.080 at medium (B1 $0.017 and $0.008).

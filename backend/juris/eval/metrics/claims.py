@@ -62,8 +62,9 @@ def unsupported_claim_rate(
 
     ``legal_assertion`` gives, for each of ``uncited_sentences`` in order, whether it makes a
     legal assertion. Sub-values: ``.uncited`` (share of counted statements with no citation
-    at all) and ``.record`` (share of the record's claims with no verified or weak support,
-    whether or not the analysis repeats them).
+    at all), ``.positions`` and ``.summary`` (the rate among the position summaries and among
+    the summary sentences alone) and ``.record`` (share of the record's claims with no verified
+    or weak support, whether or not the analysis repeats them).
     """
     support = evidence_support(view)
     supported_claims = {
@@ -76,6 +77,8 @@ def unsupported_claim_rate(
             {
                 "unsupported_claim_rate": None,
                 "unsupported_claim_rate.uncited": None,
+                "unsupported_claim_rate.positions": None,
+                "unsupported_claim_rate.summary": None,
                 "unsupported_claim_rate.record": record,
             },
             {"note": "no analysis"},
@@ -88,6 +91,14 @@ def unsupported_claim_rate(
     }
     counted = [s for s in final_statements(view.analysis) if s.where not in not_assertions]
     unsupported = [s for s in counted if not any(support.get(r) in SUPPORTED for r in s.refs)]
+
+    def share(summary: bool) -> float | None:
+        part, whole = (
+            sum(s.where.startswith("summary") is summary for s in group)
+            for group in (unsupported, counted)
+        )
+        return ratio(part, whole)
+
     return MetricResult(
         "unsupported_claim_rate",
         {
@@ -95,6 +106,8 @@ def unsupported_claim_rate(
             "unsupported_claim_rate.uncited": ratio(
                 sum(1 for s in counted if not s.refs), len(counted)
             ),
+            "unsupported_claim_rate.positions": share(summary=False),
+            "unsupported_claim_rate.summary": share(summary=True),
             "unsupported_claim_rate.record": record,
         },
         {

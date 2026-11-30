@@ -54,6 +54,9 @@ from juris.pipeline.citing import clean_evidence_id, clean_record_id, pinpoint
 
 AGENT = "judge"
 INLINE = re.compile(r"\[\s*(E\s*-?\s*\d+)\s*\]", re.IGNORECASE)
+# An ID named in the prose instead ("E-012 states only ..."): a citation all the same.
+BARE = re.compile(r"(?<![\[\w-])E-\d+\b")
+_REF = re.compile(rf"(?i:{INLINE.pattern})|({BARE.pattern})")
 CORPUS_LIMITATION = (
     "The research covers the system's corpus only (Supreme Court judgments and central Acts on "
     "contract law); later or unreported decisions may change the analysis."
@@ -275,8 +278,10 @@ def _conflict_problem(view: CaseView, quotes: dict[str, str], conflict: JudgeCon
 
 
 def inline_refs(text: str) -> list[str]:
-    """The evidence IDs cited inline, in order, once each."""
-    return list(dict.fromkeys(clean_evidence_id(m) for m in INLINE.findall(text)))
+    """The evidence IDs cited inline, in order, once each: bracketed (``[E-012]``) or named in
+    the prose (``E-012 holds``)."""
+    found = (bracketed or bare for bracketed, bare in _REF.findall(text))
+    return list(dict.fromkeys(clean_evidence_id(m) for m in found))
 
 
 def resolve(view: CaseView, raw: str, quotes: dict[str, str]) -> list[str]:
@@ -300,10 +305,12 @@ def resolve(view: CaseView, raw: str, quotes: dict[str, str]) -> list[str]:
 
 _GROUP = re.compile(r"\[([^\[\]]+)\]")
 _TOKEN = re.compile(r"^\s*([ECA])\s*-?\s*(\d+)\s*$", re.IGNORECASE)
+_PAREN = re.compile(r"\(\s*(E-\d+(?:\s*[,;]\s*E-\d+)*)\s*\)")
 
 
 def normalise_refs(text: str, view: CaseView) -> str:
-    """Inline references as one ``[E-nnn]`` per evidence: ``[E-1, E-3]`` is split, and a claim
+    """Inline references as one ``[E-nnn]`` per evidence: ``[E-1, E-3]`` and ``(E-1; E-3)`` are
+    split, and a claim
     or argument (``[C-004]``, which a small model often cites) becomes the evidence its
     citations name, citable or not, for S10 to check. A bracket that holds anything else is
     left alone."""
@@ -327,6 +334,7 @@ def normalise_refs(text: str, view: CaseView) -> str:
                 ]
         return " ".join(f"[{e}]" for e in dict.fromkeys(ids))
 
+    text = _PAREN.sub(lambda m: "[" + m.group(1).replace(";", ",") + "]", text)
     return re.sub(r"\s+([.,;])", r"\1", _GROUP.sub(expand, text)).strip()
 
 

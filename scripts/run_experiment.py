@@ -9,6 +9,8 @@ Options:
     --grader PROVIDER:MODEL
                           grade key points, the rubric and summary sentences with this model
                           (off by default: those values stay empty)
+    --judge-answers       judge the final summary's cited sentences with the verifier role's
+                          model (answer_faithfulness; off by default; not in the config's cost)
     --concurrency N       runs in flight at once (default 2)
     --retry-failed        run again the runs that failed
     --results-dir DIR     default eval/results
@@ -23,9 +25,10 @@ import asyncio
 import sys
 from pathlib import Path
 
-from juris.config import ModelSpec, get_settings, load_profile, resolve_run_config
+from juris.config import ModelSpec, Role, get_settings, load_profile, resolve_run_config
 from juris.eval.juris_eval import SPLITS, load_split
 from juris.eval.metrics import Grader
+from juris.eval.metrics.sentences import LLMSentenceJudge
 from juris.eval.runner import (
     RESULTS_DIR,
     SYSTEMS,
@@ -45,6 +48,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seeds", type=int, default=1, help="runs per item (seeds 0..N-1 + profile)")
     ap.add_argument("--experiment-id")
     ap.add_argument("--grader", help="PROVIDER:MODEL")
+    ap.add_argument("--judge-answers", action="store_true")
     ap.add_argument("--concurrency", type=int, default=2)
     ap.add_argument("--retry-failed", action="store_true")
     ap.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
@@ -77,6 +81,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     gateways = GatewayFactory.from_settings(settings)
     grader = Grader(gateways(), grader_model) if grader_model else None
+    judge = (
+        LLMSentenceJudge(gateways(), config.model_for(Role.VERIFIER), seed=profile.seed)
+        if args.judge_answers
+        else None
+    )
     result = asyncio.run(
         run_experiment(
             spec,
@@ -85,6 +94,7 @@ def main(argv: list[str] | None = None) -> int:
             system=SYSTEMS[profile.kind](),
             gateways=gateways,
             grader=grader,
+            sentence_judge=judge,
             results_dir=args.results_dir,
             concurrency=args.concurrency,
             retry_failed=args.retry_failed,

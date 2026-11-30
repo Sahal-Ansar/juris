@@ -6,7 +6,7 @@ import copy
 import json
 from typing import Any
 
-from juris.agents.judge import NOT_ANALYSED, JudgeOutput, answers, normalise_refs
+from juris.agents.judge import NOT_ANALYSED, JudgeOutput, answers, inline_refs, normalise_refs
 from juris.llm.types import ProviderRequest, ProviderResponse
 from juris.models.common import Stage
 from juris.pipeline.orchestrator import StageContext
@@ -224,6 +224,36 @@ def test_sentences_and_citation_removal() -> None:
     assert sentences("Held. [E-1] [E-2]. Next.") == ["Held. [E-1] [E-2].", "Next."]
     assert drop_ref("Held [E-12] and [E-120].", "E-012") == "Held and [E-120]."
     assert drop_ref("Held [ e 7 ].", "E-007") == "Held."
+    # an ID named in the prose is a citation too; removed, it leaves a readable sentence
+    assert inline_refs("E-2 says so [E-001]. See [ e 7 ], E-12 and TE-3; pre-4.") == [
+        "E-002", "E-001", "E-007", "E-012",
+    ]  # fmt: skip
+    assert drop_ref("E-12 holds it, and E-120 too [E-012].", "E-012") == (
+        "A source holds it, and E-120 too."
+    )
+    assert drop_ref("But E-7's rule differs.", "E-007") == "But a source's rule differs."
+
+
+async def test_citations_named_in_the_prose_are_checked_at_s10() -> None:
+    out = copy.deepcopy(OUT)
+    out["overall_summary"] = f"{WRONG}, as E-001 shows. E-004 agrees. Fine (E-2; E-3)."
+    ctx, provider = await setup(out)
+    await JudgeStage().run(ctx)
+    analysis = ctx.record.view.analysis
+    assert analysis is not None
+    assert analysis.overall_summary.endswith("Fine [E-002] [E-003].")
+    provider.judge = SentenceJudge()  # type: ignore[assignment]
+    await FinalVerificationStage().run(at(ctx, Stage.S10))
+    final = ctx.record.view.analysis
+    assert final is not None and final.overall_summary == (
+        f"{WRONG}, as a source shows. A source agrees. Fine [E-002] [E-003]."
+    )
+    values = ctx.run.values
+    assert values["s10.judge_not_citable"] == 1  # E-004, without a call
+    assert values["s10.judge_unsupported"] == 1 and values["s10.sentences_flagged"] == 2
+    assert [x.split(": ", 2)[2] for x in final.limitations[-2:]] == [
+        f'"{WRONG}, as a source shows."', '"A source agrees."',
+    ]  # fmt: skip
 
 
 async def test_inline_references_become_evidence_ids() -> None:
