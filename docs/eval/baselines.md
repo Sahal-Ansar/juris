@@ -474,3 +474,39 @@ every planted fault caught. Paid: $0.098 for these 158 sentences, $0.097 for the
 - Five items, one seed: per-item values range from 0 to 1, so none of these differences is
   established. The medium and high runs are separate generations, not the same answers.
 - Juris costs $0.143 a case at high and $0.080 at medium (B1 $0.017 and $0.008).
+
+### Pre-freeze pilot (2026-12-06)
+
+The setting chosen for the experiments (D-079): Claude Haiku 5.5, agents at effort medium; verifier,
+answer judge and graders at high. 5 dev items, seed 0. `juris_full` ran with the two fixes of
+2026-11-28 (S10 checks IDs named in the prose; `cross_examiner` v2). B0, B1 and B2 answers came from
+the cache; the graders ran live for the first time. Experiments `*-dev-n5-s1-prefreeze`.
+
+| | B0 | B1 | B2 (221k) | juris_full |
+|---|---|---|---|---|
+| answer_faithfulness (strict) | n/a | 0.800 | 0.774 | 0.570 |
+| per item | | .60 1 .60 1 .80 | 1 1 .57 .80 .50 | .60 .50 .75 .50 .50 |
+| unsupported_claim_rate (graded) | 1.000 | 0.152 | 0.059 | 0.123 |
+| authority_recall | 0.467 | 0.800 | 0.867 | 0.533 |
+| key_point_coverage | 0.700 | 0.667 | 0.725 | 0.758 |
+| quality_rubric (1-5) | 3.70 | 3.65 | 4.00 | 3.50 |
+| tokens per case | 7,095 | 43,964 | 480,851 | 501,833 |
+| $ per case | 0.003 | 0.009 | 0.111 | 0.087 |
+
+- **The fixes did what they were for.** S10 checked 125 of the Judge's citations (102 before) and
+  removed 11; 2 IDs named in the prose remain, both checked (32 unchecked before). No objection
+  leans on "not verified yet" (3 before). `juris_full` answer_faithfulness 0.467 -> 0.570; a new
+  generation from S4 on, so not the same answers.
+- **Juris still trails B1 and B2 on answer_faithfulness** (0.570 against 0.800 and 0.774) and on
+  authority recall (0.533; JE-001 fell from 1.000 to 0.333 between the two Juris runs). It is first
+  on key-point coverage and last on the rubric. Five items: the intervals overlap, and nothing here
+  is established.
+- **B2 recalibrated once (D-079's rule).** At 170k and 8 rounds B2 used 385,148 tokens against
+  501,833 (0.77, outside PLAN 6.4's +-20%). `b2.yaml` is now 221k and 11 rounds (x1.30): 480,851
+  tokens, ratio 0.96. In dollars B2 is now above Juris (0.111 against 0.087): its tokens are more
+  often output.
+- **Graders:** about $0.0024 a run (three calls). Not validated against people (10.4).
+- **Paid:** $0.475 ($0.036 graders on B0-B2, $0.279 juris_full, $0.161 the rescaled B2).
+- **10.1 at these prices:** about $0.21 a case for the four systems, so about $8.8 for the 42 test
+  items, plus about $0.4 graders and $0.6 judge: about $10 a seed. Six ablations at up to $0.087 a
+  case: at most about $23 before cache sharing.
