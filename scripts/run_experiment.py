@@ -4,7 +4,9 @@
     uv run scripts/run_experiment.py --config dummy --split dev --limit 3
 
 Options:
-    --experiment-id ID    default <config>-<split>-n<limit|all>-s<seeds>; re-running the same
+    --every N             keep every Nth item by ID, starting with the first (after --limit);
+                          --every 2 on the test split is the fixed half used for the ablations
+    --experiment-id ID   default <config>-<split>-n<limit|all>-s<seeds>; re-running the same
                           ID resumes it (finished runs are skipped)
     --grader PROVIDER:MODEL
                           grade key points, the rubric and summary sentences with this model
@@ -45,6 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--config", required=True, help="profile name in configs/pipeline/")
     ap.add_argument("--split", choices=SPLITS, default="dev")
     ap.add_argument("--limit", type=int, default=None, help="first N items by ID")
+    ap.add_argument("--every", type=int, default=1, help="keep every Nth item by ID, from the 1st")
     ap.add_argument("--seeds", type=int, default=1, help="runs per item (seeds 0..N-1 + profile)")
     ap.add_argument("--experiment-id")
     ap.add_argument("--grader", help="PROVIDER:MODEL")
@@ -62,7 +65,10 @@ def main(argv: list[str] | None = None) -> int:
         settings = settings.model_copy(update={"llm_max_usd": args.max_usd})
     profile = load_profile(args.config)
     config = resolve_run_config(settings, profile)
+    if args.every < 1:
+        ap.error("--every must be 1 or more")
     items = load_split(args.split)[: args.limit] if args.limit else load_split(args.split)
+    items = items[:: args.every]
     grader_model = None
     if args.grader:
         provider, _, name = args.grader.partition(":")
