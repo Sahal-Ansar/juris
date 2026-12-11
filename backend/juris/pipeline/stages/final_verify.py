@@ -20,15 +20,29 @@ or as unsupported, and the sentences flagged.
 
 Passthrough: the gate's passthrough, and the Judge's citations checked in code only (the
 non-citable ones removed).
+
+**Repair** (``params.final_repair``; the revision after the main comparison, off in the frozen
+profiles) replaces step 3. A sentence is sound when a passage it cites ``supports`` it; its
+failing citations are then removed if they are bracketed. Every other cited sentence (its
+passages support it only in part, or not at all, or a failing source is named in its prose)
+goes back to the Judge once (``JudgeRepair``), with the whole passages and the verifier's
+findings: the Judge says what the passages do establish, or removes the sentence. The new
+wording is checked the same way: a sentence a passage supports, or still supports in part, is
+kept without its failing citations; one that no passage supports is removed. Nothing is
+flagged in the limitations and no placeholder is written. Without a valid answer from the
+Judge, a sentence with partial support stays as it was and one with none is removed. Recorded:
+``s10.repair_sentences``, ``s10.rewritten``, ``s10.sentences_removed``, ``s10.still_partial``.
 """
 
 import re
 from dataclasses import dataclass
 
-from juris.agents.judge import INLINE, citable, inline_refs
+from juris.agents.judge import BARE, citable, inline_refs, sentences
+from juris.agents.judge_review import Failing, Finding, JudgeRepair
 from juris.config import Role
 from juris.events import CaseView
 from juris.models import CaseAnalysis, IssueAnalysis, PositionAnalysis
+from juris.models.analysis import SUMMARY_MAX_WORDS
 from juris.models.common import DocumentKind, EntailmentLabel, Stage
 from juris.pipeline.budget import Spend
 from juris.pipeline.orchestrator import StageContext
@@ -39,7 +53,13 @@ from juris.verify.verifier import chunk_text
 
 AGENT = "final_verifier"
 KEEP = frozenset({EntailmentLabel.SUPPORTS, EntailmentLabel.PARTIALLY_SUPPORTS})
-_SENTENCE = re.compile(r"(?<=[.!?])\s+")
+NOT_CITABLE = "not citable"
+SUPPORTS = EntailmentLabel.SUPPORTS.value
+NOTHING_LEFT = {
+    "overall": "No sentence of the overall summary passed the final check of its citations; "
+    "see the issues.",
+    "position": "No statement for this position passed the final check of its citations.",
+}
 
 
 @dataclass
@@ -51,18 +71,28 @@ class Ref:
     evidence_id: str
     keep: bool = True
     reason: str = ""
+    label: str = ""  # the verifier's label, when it was asked
+    justification: str = ""
 
 
-def sentences(text: str) -> list[str]:
-    """The sentences; a piece holding only citations ("... restraint. [E-012]") belongs to
-    the sentence before it."""
-    out: list[str] = []
-    for piece in _SENTENCE.split(text.strip()):
-        if out and not INLINE.sub("", piece).strip(" .,;"):
-            out[-1] += " " + piece
-        elif piece:
-            out.append(piece)
-    return out
+def strip_refs(sentence: str, evidence_ids: list[str]) -> str | None:
+    """The sentence without its bracketed citations of ``evidence_ids``; None if one of them
+    is also named in the prose, where removing it would break the sentence."""
+    for evidence_id in evidence_ids:
+        number = int(evidence_id.split("-")[1])
+        sentence = re.sub(rf"\s*\[\s*E\s*-?\s*0*{number}\s*\]", "", sentence, flags=re.IGNORECASE)
+        if any(int(m.split("-")[1]) == number for m in BARE.findall(sentence)):
+            return None
+    return sentence
+
+
+def settle(sentence: str, mine: list[Ref], *, partial: bool) -> str | None:
+    """A checked sentence as it may stay, or None. It stays when a passage supports it (with
+    ``partial``, also in part) and its failing citations can be removed cleanly."""
+    good = [r for r in mine if r.label == SUPPORTS or (partial and r.keep)]
+    if not good:
+        return None
+    return strip_refs(sentence, [r.evidence_id for r in mine if not r.keep])
 
 
 def drop_ref(sentence: str, evidence_id: str) -> str:
@@ -119,43 +149,30 @@ class FinalVerificationStage:
         quotes = citable(view)
         for ref in refs:
             if ref.evidence_id not in quotes:
-                ref.keep, ref.reason = False, "not citable"
-        to_judge = [r for r in refs if r.keep]
-        if entailment and to_judge:
-            model = ctx.run.config.model_for(Role.VERIFIER)
-            judge = LLMEntailmentJudge(
-                ctx.run.gateway,
-                model,
-                batch_size=self.batch_size,
-                seed=ctx.run.seed,
-                max_passage_chars=self.max_passage_chars,
-            )
-            pairs = [
-                ClaimEvidencePair(
-                    claim_id=f"{r.text}:{r.sentence}",
-                    claim=split[r.text][r.sentence],
-                    evidence_id=r.evidence_id,
-                    quote=quotes[r.evidence_id],
-                    passage=chunk_text(view, r.evidence_id) or "",
-                )
-                for r in to_judge
-            ]
-            for ref, judgement in zip(to_judge, await judge.judge(pairs), strict=True):
-                if judgement.label not in KEEP:
-                    ref.keep, ref.reason = False, judgement.label.value
+                ref.keep, ref.reason = False, NOT_CITABLE
+        if entailment:
+            await self._entail(ctx, [(r, split[r.text][r.sentence]) for r in refs if r.keep])
         flagged: list[str] = []
-        for ref in refs:
-            if not ref.keep:
-                split[ref.text][ref.sentence] = drop_ref(
-                    split[ref.text][ref.sentence], ref.evidence_id
-                )
-        for name, parts in split.items():
-            for n, sentence in enumerate(parts):
-                mine = [r for r in refs if r.text == name and r.sentence == n]
-                if mine and not any(r.keep for r in mine):
-                    flagged.append(sentence)
-        final = rebuild(analysis, view, {name: " ".join(parts) for name, parts in split.items()},
-                        flagged)  # fmt: skip
+        if entailment and ctx.run.config.profile.params.final_repair:
+            await self._repair(ctx, refs, split)
+            texts = {
+                name: " ".join(p for p in parts if p)
+                or NOTHING_LEFT["overall" if name == "overall" else "position"]
+                for name, parts in split.items()
+            }
+        else:
+            for ref in refs:
+                if not ref.keep:
+                    split[ref.text][ref.sentence] = drop_ref(
+                        split[ref.text][ref.sentence], ref.evidence_id
+                    )
+            for name, parts in split.items():
+                for n, sentence in enumerate(parts):
+                    mine = [r for r in refs if r.text == name and r.sentence == n]
+                    if mine and not any(r.keep for r in mine):
+                        flagged.append(sentence)
+            texts = {name: " ".join(parts) for name, parts in split.items()}
+        final = rebuild(analysis, view, texts, flagged)
         ctx.record.set_analysis(final, stage=self.stage, agent=AGENT)
         values["s10.judge_citations"] = float(len(refs))
         values["s10.judge_not_citable"] = float(sum(r.reason == "not citable" for r in refs))
@@ -168,6 +185,111 @@ class FinalVerificationStage:
             for r in refs
             if not r.keep
         ]
+
+    async def _entail(self, ctx: StageContext, asked: list[tuple[Ref, str]]) -> None:
+        """Ask the verifier whether each citation's passage supports its sentence; the label
+        and the justification are written on the ``Ref``."""
+        if not asked:
+            return
+        view = ctx.record.view
+        quotes = citable(view)
+        judge = LLMEntailmentJudge(
+            ctx.run.gateway,
+            ctx.run.config.model_for(Role.VERIFIER),
+            batch_size=self.batch_size,
+            seed=ctx.run.seed,
+            max_passage_chars=self.max_passage_chars,
+        )
+        pairs = [
+            ClaimEvidencePair(
+                claim_id=f"{r.text}:{r.sentence}",
+                claim=sentence,
+                evidence_id=r.evidence_id,
+                quote=quotes[r.evidence_id],
+                passage=chunk_text(view, r.evidence_id) or "",
+            )
+            for r, sentence in asked
+        ]
+        for (ref, _), judgement in zip(asked, await judge.judge(pairs), strict=True):
+            ref.label, ref.justification = judgement.label.value, judgement.justification
+            if judgement.label not in KEEP:
+                ref.keep, ref.reason = False, judgement.label.value
+
+    async def _repair(
+        self, ctx: StageContext, refs: list[Ref], split: dict[str, list[str]]
+    ) -> None:
+        """The repair (see the module docstring). ``split`` is changed in place: a removed
+        sentence becomes ""."""
+        quotes = citable(ctx.record.view)
+        failing: list[Failing] = []
+        cited: dict[str, list[Ref]] = {}
+        place: dict[str, int] = {}
+        removed = 0
+        for name, parts in split.items():
+            for n, sentence in enumerate(parts):
+                mine = [r for r in refs if r.text == name and r.sentence == n]
+                if not mine:
+                    continue
+                sound = settle(sentence, mine, partial=False)
+                if sound is not None:
+                    parts[n] = sound
+                elif all(r.reason == NOT_CITABLE for r in mine):
+                    parts[n] = ""  # nothing to show the Judge
+                    removed += 1
+                else:
+                    label = f"S{len(failing) + 1}"
+                    cited[label], place[label] = mine, n
+                    findings = tuple(
+                        Finding(r.evidence_id, r.label or r.reason, r.justification) for r in mine
+                    )
+                    failing.append(Failing(label, name, sentence, findings))
+        values = ctx.run.values
+        values["s10.repair_sentences"] = float(len(failing))
+        rewritten = still_partial = 0
+        repairs: list[dict[str, object]] = []
+        if failing:
+            agent = JudgeRepair(failing)
+            answers = agent.rewrites(await agent.produce(ctx))
+            spare = SUMMARY_MAX_WORDS - sum(len(p.split()) for p in split["overall"])
+            for f in failing:
+                n = place[f.label]
+                new = answers.get(f.label, f.sentence)
+                grows = 0 if new is None else len(new.split()) - len(f.sentence.split())
+                if new is not None and f.text == "overall" and grows > spare:
+                    new = f.sentence  # no room in the summary: as if the Judge gave no answer
+                if new is None:
+                    kept: str | None = None
+                elif new == f.sentence:
+                    kept = settle(f.sentence, cited[f.label], partial=True)
+                else:
+                    parts = sentences(new)
+                    again = [
+                        Ref(f.text, k, e)
+                        for k, part in enumerate(parts)
+                        for e in inline_refs(part)
+                        if e in quotes
+                    ]
+                    await self._entail(ctx, [(r, parts[r.sentence]) for r in again])
+                    done = [
+                        settle(part, [r for r in again if r.sentence == k], partial=True)
+                        for k, part in enumerate(parts)
+                    ]
+                    kept = " ".join(d for d in done if d) or None
+                    rewritten += kept is not None
+                    still_partial += sum(
+                        d is not None
+                        and not any(r.label == SUPPORTS for r in again if r.sentence == k)
+                        for k, d in enumerate(done)
+                    )
+                if f.text == "overall":
+                    spare -= len((kept or "").split()) - len(f.sentence.split())
+                removed += kept is None
+                split[f.text][n] = kept or ""
+                repairs.append({"text": f.text, "before": f.sentence, "after": kept})
+        values["s10.rewritten"] = float(rewritten)
+        values["s10.sentences_removed"] = float(removed)
+        values["s10.still_partial"] = float(still_partial)
+        ctx.run.details["s10.repairs"] = repairs
 
 
 def rebuild(

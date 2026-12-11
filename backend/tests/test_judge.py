@@ -6,11 +6,18 @@ import copy
 import json
 from typing import Any
 
-from juris.agents.judge import NOT_ANALYSED, JudgeOutput, answers, inline_refs, normalise_refs
+from juris.agents.judge import (
+    NOT_ANALYSED,
+    JudgeOutput,
+    answers,
+    inline_refs,
+    normalise_refs,
+    sentences,
+)
 from juris.llm.types import ProviderRequest, ProviderResponse
 from juris.models.common import Stage
 from juris.pipeline.orchestrator import StageContext
-from juris.pipeline.stages.final_verify import FinalVerificationStage, drop_ref, sentences
+from juris.pipeline.stages.final_verify import FinalVerificationStage, drop_ref
 from juris.pipeline.stages.judge import JudgeStage
 from tests.test_b1 import ACT, FATEH, SATYABRATA
 from tests.test_b2 import EXTRA

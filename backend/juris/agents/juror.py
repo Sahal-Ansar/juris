@@ -18,6 +18,7 @@ position, and then the whole ballot.
 from pydantic import BaseModel, Field
 
 from juris.agents.base import Agent, Problem
+from juris.agents.counsel_reply import NARROWED
 from juris.agents.cross_examiner import describe_claims, describe_precedents
 from juris.config import Role
 from juris.events import CaseView
@@ -62,6 +63,8 @@ def describe_objections(view: CaseView, issue_id: str) -> str:
             continue
         if o.response is None:
             outcome = "no reply"
+        elif o.response.startswith(NARROWED):  # the revision's third stance (counsel_reply)
+            outcome = f"narrowed: {o.response.removeprefix(NARROWED)}"
         else:
             outcome = f"{'conceded' if o.resolved else 'maintained'}: {o.response}"
         lines.append(f"[{o.id}] {o.type.value} against {o.target_id}: {o.text}\n  reply {outcome}")

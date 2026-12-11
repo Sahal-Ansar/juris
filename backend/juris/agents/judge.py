@@ -25,6 +25,15 @@ Checks (``validate``): every S0 issue once with each of its positions once (IDEA
 invariant 5); key evidence and conflicts only from citable evidence (invariant 3), conflicts
 between two different judgments; every unresolved question answered; the overall summary
 within 250 words. Inline references are checked at S10.
+
+**Plain answer** (``Judge(plain=True)``; ``params.plain_answer``, the revision after the main
+comparison, off in the frozen profiles). The answer is written for a reader who has not seen
+the record: the prompt is ``judge_plain``, the citable list says which evidence is only weak,
+a claim, argument, objection or question label left in the prose is a soft problem (one
+repair), an unresolved question is given as the Judge's own answer, and the limitations hold
+no label and no repeated line: the assumptions are not listed again (the analysis has them),
+the record checks are counts (``plain_checks``) and unverified treatment is one line naming
+the judgments.
 """
 
 import re
@@ -37,7 +46,7 @@ from juris.agents.cross_examiner import describe_claims, describe_precedents
 from juris.agents.juror import describe_objections
 from juris.config import Role
 from juris.events import CaseView
-from juris.graph.checks import hints
+from juris.graph.checks import FALLEN, hints, run_checks
 from juris.models import (
     CaseAnalysis,
     CreatedBy,
@@ -57,6 +66,8 @@ INLINE = re.compile(r"\[\s*(E\s*-?\s*\d+)\s*\]", re.IGNORECASE)
 # An ID named in the prose instead ("E-012 states only ..."): a citation all the same.
 BARE = re.compile(r"(?<![\[\w-])E-\d+\b")
 _REF = re.compile(rf"(?i:{INLINE.pattern})|({BARE.pattern})")
+# A record label in prose meant for a reader: a claim, argument, objection or question.
+LABEL = re.compile(r"(?<![\w-])(?:[CAO]-\d+|U\d+)\b")
 CORPUS_LIMITATION = (
     "The research covers the system's corpus only (Supreme Court judgments and central Acts on "
     "contract law); later or unreported decisions may change the analysis."
@@ -121,6 +132,30 @@ def unresolved(view: CaseView) -> dict[str, tuple[str, str]]:
     }
 
 
+def weak_only(view: CaseView) -> set[str]:
+    """The citable evidence with no verified citation: every result is at most weak."""
+    verified = {
+        v.evidence_id for v in view.verifications if v.result.status is VerificationStatus.VERIFIED
+    }
+    return {e for e in citable(view) if e not in verified}
+
+
+def plain_checks(view: CaseView) -> list[str]:
+    """The record checks for a reader: positions by ID, claims as counts, no other label."""
+    checks = run_checks(view.graph)
+    out = [f"Position {p} rests on no verified evidence." for p in checks.unverified_positions]
+    for found, text in (
+        (checks.weak_only_claims, "only weak (partial) support"),
+        (checks.orphan_claims, "no verified or weak citation"),
+    ):
+        n = sum(view.claims[c].status not in FALLEN for c in found)
+        if n:
+            out.append(f"{n} claim{'s' if n > 1 else ''} still standing in the record had {text}.")
+    if checks.cycles:
+        out.append("Some arguments in the record support one another in a circle.")
+    return out
+
+
 def record_checks(view: CaseView) -> dict[str, list[str]]:
     """The evidence graph's integrity checks as sentences, by issue ("" for the whole case)."""
     return hints(view.graph)
@@ -140,7 +175,13 @@ def describe_jury(view: CaseView, issue_id: str) -> str:
     return "\n".join(lines)
 
 
-def describe_citable(view: CaseView, issue_id: str, quotes: dict[str, str]) -> str:
+def describe_citable(
+    view: CaseView,
+    issue_id: str,
+    quotes: dict[str, str],
+    weak: frozenset[str] | set[str] = frozenset(),
+) -> str:
+    """``weak``: the evidence to mark as supporting its claim only in part (the plain answer)."""
     lines = []
     for evidence_id, quote in quotes.items():
         evidence = view.evidence[evidence_id]
@@ -148,7 +189,8 @@ def describe_citable(view: CaseView, issue_id: str, quotes: dict[str, str]) -> s
             continue
         title = view.documents[evidence.document_id].title
         where = pinpoint(view.chunks[evidence.chunk_id], None)
-        lines.append(f'[{evidence_id}] {title}, {where}: "{quote}"')
+        mark = " (weak: supports its claim only in part)" if evidence_id in weak else ""
+        lines.append(f'[{evidence_id}] {title}, {where}{mark}: "{quote}"')
     return "\n".join(lines) or "(none: no evidence on this issue was verified)"
 
 
@@ -162,11 +204,15 @@ class Judge(Agent[JudgeOutput]):
     output_model = JudgeOutput
     max_tokens = 4000
 
-    def __init__(self) -> None:
+    def __init__(self, *, plain: bool = False) -> None:
         super().__init__(AGENT)
+        self.plain = plain
+        if plain:
+            self.prompt = "judge_plain"  # type: ignore[misc]
 
     def input_view(self, view: CaseView) -> dict[str, str]:
         quotes = citable(view)
+        weak = weak_only(view) if self.plain else set()
         questions = unresolved(view)
         checks = record_checks(view)
         blocks = []
@@ -183,7 +229,7 @@ class Judge(Agent[JudgeOutput]):
                 f"Jury (mean score 1-5, higher is better for the position):\n"
                 f"{describe_jury(view, issue.id)}\n\n"
                 f"Citable evidence (cite only these):\n"
-                f"{describe_citable(view, issue.id, quotes)}\n\n"
+                f"{describe_citable(view, issue.id, quotes, weak)}\n\n"
                 f"Record checks:\n{checked}\n\n"
                 f"Unresolved questions to answer:\n" + ("\n".join(asked) or "(none)")
                 + "\n</issue>"
@@ -255,11 +301,38 @@ class Judge(Agent[JudgeOutput]):
         if not words or words > SUMMARY_MAX_WORDS:
             message = f"the overall summary has {words} words (1 to {SUMMARY_MAX_WORDS})"
             problems.append(Problem(message, soft=True))
+        if self.plain:
+            found = labels_left(output, view)
+            if found:
+                problems.append(
+                    Problem(
+                        f"the text names record labels ({', '.join(found)}): the reader has not "
+                        "seen the record, so say in words what each point is; cite evidence "
+                        "only as [E-nnn]",
+                        soft=True,
+                    )
+                )
         return problems
 
     def apply(self, output: JudgeOutput, record: CaseRecord, *, stage: Stage) -> None:
-        record.set_analysis(build_analysis(output, record.view, stage=stage), stage=stage,
-                            agent=self.name)  # fmt: skip
+        analysis = build_analysis(output, record.view, stage=stage, plain=self.plain)
+        record.set_analysis(analysis, stage=stage, agent=self.name)
+
+
+def prose(output: JudgeOutput, view: CaseView) -> list[str]:
+    """Every text of the output a reader sees; summaries with their references normalised (a
+    claim or argument cited in brackets stands for its evidence and is no stray label)."""
+    texts = [normalise_refs(output.overall_summary, view), *output.limitations]
+    for issue in output.issues:
+        texts += [normalise_refs(p.summary, view) for p in issue.positions]
+        texts += [issue.confidence_reason, *(a.answer for a in issue.unresolved)]
+        texts += [t for c in issue.key_conflicts for t in (c.distinction, c.reason)]
+    return texts
+
+
+def labels_left(output: JudgeOutput, view: CaseView) -> list[str]:
+    """The record labels (claim, argument, objection, question) named in the output's prose."""
+    return list(dict.fromkeys(m for text in prose(output, view) for m in LABEL.findall(text)))
 
 
 def _conflict_problem(view: CaseView, quotes: dict[str, str], conflict: JudgeConflict) -> str:
@@ -275,6 +348,21 @@ def _conflict_problem(view: CaseView, quotes: dict[str, str], conflict: JudgeCon
     if not conflict.distinction.strip() or not conflict.reason.strip():
         return "the conflict needs a distinction and a reason"
     return ""
+
+
+_SENTENCE = re.compile(r"(?<=[.!?])\s+")
+
+
+def sentences(text: str) -> list[str]:
+    """The sentences; a piece holding only citations ("... restraint. [E-012]") belongs to
+    the sentence before it."""
+    out: list[str] = []
+    for piece in _SENTENCE.split(text.strip()):
+        if out and not INLINE.sub("", piece).strip(" .,;"):
+            out[-1] += " " + piece
+        elif piece:
+            out.append(piece)
+    return out
 
 
 def inline_refs(text: str) -> list[str]:
@@ -352,10 +440,13 @@ def answers(output: JudgeOutput) -> dict[str, str]:
 NOT_ANALYSED = "The Judge gave no analysis of this position."
 
 
-def build_analysis(output: JudgeOutput, view: CaseView, *, stage: Stage) -> CaseAnalysis:
+def build_analysis(
+    output: JudgeOutput, view: CaseView, *, stage: Stage, plain: bool = False
+) -> CaseAnalysis:
     """The ``CaseAnalysis`` from a checked output (see the module docstring). A gap the Judge
     left (a soft problem) is filled explicitly and listed in ``limitations``: a position or
-    issue it did not analyse, a question it did not answer, a summary missing or too long."""
+    issue it did not analyse, a question it did not answer, a summary missing or too long.
+    ``plain``: the unresolved questions and the limitations without record labels."""
     by_issue: dict[str, JudgeIssue] = {}
     for i in output.issues:
         by_issue.setdefault(i.issue_id.strip(), i)
@@ -422,11 +513,16 @@ def build_analysis(output: JudgeOutput, view: CaseView, *, stage: Stage) -> Case
                 )
             )
         asked = [(label, q) for label, (owner, q) in questions.items() if owner == issue.id]
-        gaps += [
-            f"The Judge did not answer unresolved question {label}."
-            for label, _ in asked
-            if label not in answered
-        ]
+        if plain:
+            n = sum(label not in answered for label, _ in asked)
+            if n:
+                gaps.append(f"On {issue.id} the Judge left {n} open point(s) unanswered.")
+        else:
+            gaps += [
+                f"The Judge did not answer unresolved question {label}."
+                for label, _ in asked
+                if label not in answered
+            ]
         reason = out.confidence_reason.strip() if out else ""
         issues.append(
             IssueAnalysis(
@@ -437,7 +533,9 @@ def build_analysis(output: JudgeOutput, view: CaseView, *, stage: Stage) -> Case
                 leaning=out.leaning if out else Leaning.INSUFFICIENT_EVIDENCE,
                 confidence=out.confidence if out else Confidence.LOW,
                 confidence_reason=reason or "No reason was given.",
-                unresolved_questions=[
+                unresolved_questions=[answered[label] for label, _ in asked if label in answered]
+                if plain
+                else [
                     f"{q} Answer: {answered.get(label, 'not addressed by the Judge.')}"
                     for label, q in asked
                 ],
@@ -458,15 +556,27 @@ def build_analysis(output: JudgeOutput, view: CaseView, *, stage: Stage) -> Case
         dict.fromkeys(a for i in issues for p in i.positions for a in p.supporting_authorities)
     )
     limitations = [x.strip() for x in output.limitations if x.strip()] + gaps
-    limitations += [f"Assumed: {a}" for a in view.assumptions]
-    checked = dict.fromkeys(c for found in record_checks(view).values() for c in found)
-    limitations += [f"Record check: {c}" for c in checked]
-    limitations += [
-        f"Treatment of {view.documents[d].title} not verified: whether later judgments followed, "
-        "doubted or overruled it was not checked."
+    unchecked = [
+        view.documents[d].title
         for d in relied
         if not (card := view.precedent_cards.get(d)) or not card.treatment_verified
     ]
+    if plain:
+        limitations += plain_checks(view)
+        if unchecked:
+            limitations.append(
+                "Whether later judgments followed, doubted or overruled the judgments relied on "
+                f"was not checked: {'; '.join(unchecked)}."
+            )
+    else:
+        limitations += [f"Assumed: {a}" for a in view.assumptions]
+        checked = dict.fromkeys(c for found in record_checks(view).values() for c in found)
+        limitations += [f"Record check: {c}" for c in checked]
+        limitations += [
+            f"Treatment of {title} not verified: whether later judgments followed, "
+            "doubted or overruled it was not checked."
+            for title in unchecked
+        ]
     limitations.append(CORPUS_LIMITATION)
     sources = [
         SourceRef(

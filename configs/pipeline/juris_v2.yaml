@@ -1,0 +1,38 @@
+# Juris, revised after the main comparison (docs/eval/revision.md). The same stages, roles and
+# parameters as juris_full, which stays as it was frozen (tag eval-freeze-2026-12-07); the four
+# switches below change how concessions, the final answer and the final check work. Results of
+# this profile are reported as a later revision, never as the frozen system's.
+name: juris_v2
+description: Full pipeline with the post-comparison revision of S6, S9 and S10.
+kind: juris
+seed: 0
+stages:
+  s0_issue_framing: "on"
+  s1_research: "on"
+  s2_opening: "on"
+  s3_precedent: "on"
+  s4_verify: "on"
+  s5_rebuttal: "on"
+  s6_cross_exam: "on"
+  s7_verify: "on"
+  s8_jury: "on"
+  s9_judge: "on"
+  s10_final_verify: "on"
+params:
+  max_issues: 4
+  positions_per_issue: 2
+  evidence_per_issue_min: 10
+  evidence_per_issue_max: 25
+  rebuttal_rounds: 1
+  extra_searches_per_counsel: 3
+  jurors: 3
+  # Kept as in juris_full, so S0-S5 are the same calls and come from the cache.
+  max_evidence_chars: 28000
+  # S6: counsel may narrow a claim; a concession fells it only if it attacks its support.
+  narrow_concessions: true
+  # S9: the answer in plain words, without record labels or repeated limitation lines.
+  plain_answer: true
+  # S9: one review of the draft against the whole passages, then one revision.
+  judge_review: true
+  # S10: a sentence its passages do not fully support is rewritten once or removed.
+  final_repair: true

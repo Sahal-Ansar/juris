@@ -39,7 +39,27 @@ class ReplyOutput(BaseModel):
     replies: list[Reply] = Field(description="One reply per objection")
 
 
+class NarrowingReply(BaseModel):
+    objection_id: str = Field(description='The objection you answer, e.g. "O-002"')
+    stance: Literal["maintain", "narrow", "concede"] = Field(
+        description='"maintain": your claim stands despite it; "narrow": it stands within a '
+        'limit you accept; "concede": it cannot stand'
+    )
+    response: str = Field(description="One or two sentences: your answer to the objection")
+
+
+class NarrowingReplyOutput(BaseModel):
+    replies: list[NarrowingReply] = Field(description="One reply per objection")
+
+
+NARROWED = "(narrowed, not withdrawn) "  # starts the recorded reply of a narrowed claim
+
+
 class CounselReply(CounselBase[ReplyOutput]):
+    """``narrow=True`` (the revision; ``DeliberationParams.narrow_concessions``) adds a third
+    stance: the claim stands within a limit counsel accepts. Such an objection is resolved,
+    its reply starts with ``NARROWED``, and ``narrowed`` lists it for the stage."""
+
     prompt = "counsel_reply"
     duty = (
         "Counsel answers each objection raised against its own claims and arguments, once, "
@@ -48,9 +68,19 @@ class CounselReply(CounselBase[ReplyOutput]):
     output_model = ReplyOutput
     max_tokens = 1500
 
-    def __init__(self, issue_id: str, position_id: str, objection_ids: list[str]) -> None:
+    def __init__(
+        self, issue_id: str, position_id: str, objection_ids: list[str], *, narrow: bool = False
+    ) -> None:
         super().__init__(issue_id, position_id)
         self.objection_ids = objection_ids
+        self.narrowed: list[str] = []
+        if narrow:
+            self.prompt = "counsel_reply_v2"  # type: ignore[misc]
+            self.output_model = NarrowingReplyOutput  # type: ignore[assignment]
+            self.duty = (  # type: ignore[misc]
+                "Counsel answers each objection raised against its own claims and arguments, "
+                "once: maintaining the point, narrowing it or conceding it."
+            )
 
     def describe_objections(self, view: CaseView) -> str:
         blocks = []
@@ -106,10 +136,14 @@ class CounselReply(CounselBase[ReplyOutput]):
 
     def apply(self, output: ReplyOutput, record: CaseRecord, *, stage: Stage) -> None:
         for reply in output.replies:
+            objection_id = clean_record_id(reply.objection_id, "O")
+            narrowed = reply.stance == "narrow"
+            if narrowed:
+                self.narrowed.append(objection_id)
             record.answer_objection(
-                clean_record_id(reply.objection_id, "O"),
-                reply.response.strip(),
-                resolved=reply.stance == "concede",
+                objection_id,
+                (NARROWED if narrowed else "") + reply.response.strip(),
+                resolved=reply.stance != "maintain",
                 stage=stage,
                 agent=self.name,
             )

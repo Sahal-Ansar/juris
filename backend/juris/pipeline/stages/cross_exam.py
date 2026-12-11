@@ -15,6 +15,15 @@
 Recorded (``s6.*``): objections proposed and raised (and how many are high), replies, conceded,
 maintained, unanswered, unresolved questions, claims contested and claims that fell.
 
+**Narrowed concessions** (``params.narrow_concessions``; the revision after the main comparison,
+off in the frozen profiles). Counsel may also *narrow* a claim: the objection is resolved and
+the claim stays contested, with the reply saying what it still stands for. And a conceded
+objection makes a claim fall only when it attacks the claim's support (``SUPPORT_OBJECTIONS``)
+or the claim has citation results and none is verified. A concession on another ground
+(distinguishable precedent, logical gap, missing evidence, fact assumption) against a claim
+with a verified citation, or one not yet checked (S5's, until S7), is recorded as a narrowing:
+the passage still says what the claim cites it for. ``s6.narrowed`` counts both.
+
 Passthrough: nothing is written.
 """
 
@@ -31,7 +40,7 @@ from juris.agents.cross_examiner import (
 )
 from juris.events import CaseView
 from juris.models import Objection
-from juris.models.common import ClaimStatus, Stage
+from juris.models.common import ClaimStatus, ObjectionType, Stage, VerificationStatus
 from juris.pipeline.budget import Spend
 from juris.pipeline.case_record import CaseRecord
 from juris.pipeline.orchestrator import StageContext
@@ -40,6 +49,21 @@ MAX_OBJECTIONS = 8
 _OPEN = frozenset(
     {ClaimStatus.PROPOSED, ClaimStatus.VERIFIED, ClaimStatus.WEAK, ClaimStatus.UNSUPPORTED}
 )
+# Objections that say the cited source does not carry the claim: conceding one always fells it.
+SUPPORT_OBJECTIONS = frozenset(
+    {
+        ObjectionType.UNSUPPORTED_CLAIM,
+        ObjectionType.CITATION_MISMATCH,
+        ObjectionType.OVERRULED_OR_DOUBTED,
+        ObjectionType.WRONG_STATUTE_OR_VERSION,
+    }
+)
+
+
+def has_verified_support(view: CaseView, claim_id: str) -> bool:
+    """A citation of the claim verified, or none has a result yet (S5's claims, until S7)."""
+    statuses = [v.result.status for v in view.verifications if v.claim_id == claim_id]
+    return not statuses or VerificationStatus.VERIFIED in statuses
 
 
 def targeted_claims(view: CaseView, target_id: str) -> list[str]:
@@ -78,12 +102,18 @@ class CrossExamStage:
                 examiner.apply(output, record, stage=self.stage)
         raised = [o for i, o in record.view.objections.items() if i not in before]
         contested = self._contest(record, raised)
-        replies = self._repliers(record.view, raised)
+        replies = self._repliers(
+            record.view, raised, narrow=ctx.run.config.profile.params.narrow_concessions
+        )
         answers = await ctx.gather(*(r.produce(ctx) for r in replies))
         for counsel, answer in zip(replies, answers, strict=True):
             if answer is not None:
                 counsel.apply(answer, record, stage=self.stage)
-        fell, unresolved = self._settle(record, [o.id for o in raised])
+        narrow = ctx.run.config.profile.params.narrow_concessions
+        narrowed = {o for r in replies for o in r.narrowed}
+        fell, unresolved, kept = self._settle(
+            record, [o.id for o in raised], narrow=narrow, narrowed=narrowed
+        )
         view = record.view
         final = [view.objections[o.id] for o in raised]
         values = ctx.run.values
@@ -98,6 +128,8 @@ class CrossExamStage:
         values["s6.unresolved_questions"] = float(unresolved)
         values["s6.contested"] = float(contested)
         values["s6.falls"] = float(fell)
+        if narrow:
+            values["s6.narrowed"] = float(kept)
         ctx.run.details["s6.objection_types"] = [o.type.value for o in final]
 
     async def passthrough(self, ctx: StageContext) -> None:
@@ -142,33 +174,54 @@ class CrossExamStage:
         return changed
 
     @staticmethod
-    def _repliers(view: CaseView, raised: list[Objection]) -> list[CounselReply]:
+    def _repliers(
+        view: CaseView, raised: list[Objection], *, narrow: bool = False
+    ) -> list[CounselReply]:
         """One counsel per position with objections against it, in position order."""
         by_position: dict[str, list[str]] = defaultdict(list)
         for objection in raised:
             issue_id = next(i for i in view.issues if objection.target_id in targets(view, i))
             by_position[targets(view, issue_id)[objection.target_id]].append(objection.id)
         return [
-            CounselReply(position.rsplit(".", 1)[0], position, ids)
+            CounselReply(position.rsplit(".", 1)[0], position, ids, narrow=narrow)
             for position, ids in sorted(by_position.items())
         ]
 
-    def _settle(self, record: CaseRecord, objection_ids: list[str]) -> tuple[int, int]:
-        """Conceded: the contested claims fall. Otherwise: an unresolved question."""
-        fell = unresolved = 0
+    def _settle(
+        self,
+        record: CaseRecord,
+        objection_ids: list[str],
+        *,
+        narrow: bool = False,
+        narrowed: frozenset[str] | set[str] = frozenset(),
+    ) -> tuple[int, int, int]:
+        """Conceded: the contested claims fall. Otherwise: an unresolved question. With
+        ``narrow``, a narrowed claim, or one conceded on a ground that leaves its verified
+        support intact, stays contested (the third count)."""
+        fell = unresolved = kept = 0
         for objection_id in objection_ids:
             view = record.view
             objection = view.objections[objection_id]
             if objection.resolved:
                 for claim_id in targeted_claims(view, objection.target_id):
-                    if view.claims[claim_id].status is ClaimStatus.CONTESTED:
-                        fell += record.set_claim_status(
-                            claim_id,
-                            ClaimStatus.FALLS,
-                            f"counsel conceded {objection.id}",
-                            stage=self.stage,
-                            agent=AGENT,
+                    if view.claims[claim_id].status is not ClaimStatus.CONTESTED:
+                        continue
+                    if narrow and (
+                        objection_id in narrowed
+                        or (
+                            objection.type not in SUPPORT_OBJECTIONS
+                            and has_verified_support(view, claim_id)
                         )
+                    ):
+                        kept += 1
+                        continue
+                    fell += record.set_claim_status(
+                        claim_id,
+                        ClaimStatus.FALLS,
+                        f"counsel conceded {objection.id}",
+                        stage=self.stage,
+                        agent=AGENT,
+                    )
                 continue
             claim_id = targeted_claims(view, objection.target_id)[0]
             issue_id = view.claims[claim_id].position_id.rsplit(".", 1)[0]
@@ -186,4 +239,4 @@ class CrossExamStage:
                 from_objection_id=objection.id,
             )
             unresolved += 1
-        return fell, unresolved
+        return fell, unresolved, kept

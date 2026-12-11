@@ -156,11 +156,26 @@ class DeliberationParams(_Strict):
     # The no_opponent ablation (PLAN 7.12): one counsel per issue, for the first position (A/B
     # labels are seeded at random, D-050), and no rebuttal.
     single_counsel: bool = False
+    # The revision made after the main comparison (docs/eval/revision.md). All off in the frozen
+    # profiles (juris_full and the ablations), which behave as they did at the freeze.
+    # S6: counsel may narrow a claim instead of conceding it, and a conceded objection makes a
+    # claim fall only if it attacks the claim's support or the claim has no verified citation.
+    narrow_concessions: bool = False
+    # S9 and S10: the final answer in plain words: no claim, objection or question labels, one
+    # line for unverified treatment, the assumptions not repeated as limitations.
+    plain_answer: bool = False
+    # S9: a second call reviews the Judge's draft and, if it finds problems, a third revises it.
+    judge_review: bool = False
+    # S10: a sentence whose citations fail or only partly support it is rewritten once by the
+    # Judge and checked again; one that still fails is removed. Nothing is flagged or patched.
+    final_repair: bool = False
 
     @model_validator(mode="after")
     def _evidence_range(self) -> Self:
         if self.evidence_per_issue_min > self.evidence_per_issue_max:
             raise ValueError("evidence_per_issue_min must be <= evidence_per_issue_max")
+        if self.judge_review and not self.plain_answer:
+            raise ValueError("judge_review needs plain_answer (its prompts are the plain ones)")
         return self
 
 
