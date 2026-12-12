@@ -84,4 +84,50 @@ the analysis read only the five of the pilot), but does not remove it. Any repor
 
 ## Results
 
+### Dev, 18 items, seed 0 (2026-12-11)
+
+Experiments `juris_full-dev-n18-s1-rev` and `juris_v2-dev-n18-s1-rev`; Haiku 5.5 for agents
+(medium effort), the verifier and the graders (high effort), as in 10.1. Paired on the same 18
+items: bootstrap 95% interval of the mean difference, sign-flip p-value
+(`scripts/compare_experiments.py A B --paired`).
+
+| Metric | `juris_full` | `juris_v2` | Difference | 95% interval | p |
+|---|---|---|---|---|---|
+| answer_faithfulness | 0.615 | 0.807 | +0.193 | +0.093 to +0.291 | 0.002 |
+| quality_rubric (1 to 5) | 3.306 | 3.514 | +0.208 | -0.014 to +0.417 | 0.107 |
+| unsupported_claim_rate | 0.074 | 0.082 | +0.007 | -0.068 to +0.079 | 0.858 |
+| key_point_coverage | 0.674 | 0.669 | -0.006 | -0.049 to +0.037 | 0.949 |
+| authority_recall | 0.718 | 0.750 | +0.032 | -0.120 to +0.148 | 0.752 |
+| relied_faithfulness | 0.659 | 0.657 | -0.002 | -0.024 to +0.019 | 0.863 |
+| cost per item at list price | $0.092 | $0.105 | +$0.014 | +$0.011 to +$0.018 | <0.001 |
+
+Per item, `answer_faithfulness` rose on 13, fell on 1 (JE-046) and was equal on 4;
+`quality_rubric` rose on 12, fell on 4 and was equal on 2.
+
+What each switch did, per item on average:
+
+| | `juris_full` | `juris_v2` |
+|---|---|---|
+| Claims that fell at cross-examination | 6.6 | 1.2 |
+| Replies that narrowed a claim | n/a | 6.7 |
+| Problems the reviewer listed | n/a | 4.8 (every draft was revised) |
+| Sentences sent to repair at the final check | n/a | 8.7: 6.6 rewritten, 1.7 removed |
+| Sentences left with "Stated without support" | 1.9 | 0 |
+| Internal labels left in the answer | not counted | 0 |
+| Words in the overall summary | 189 | 201 |
+
+Reading:
+
+- The go rule is met: `juris_v2` is above `juris_full` on both measures.
+- The faithfulness gain is clear on 18 items. The quality gain is not: its interval includes
+  zero. The other measures did not move, so the gain did not come from saying less
+  (`key_point_coverage` is unchanged and the summary is slightly longer).
+- The share of uncited or unsupported claims did not fall.
+- No baseline ran on these 18 dev items, so this says nothing yet about B1 or B2.
+
+Spent on this step: $2.74 of the $3.00 cap, of which $0.61 is held for calls that were cut off
+and may not have been billed.
+
+### Test
+
 Not yet run.
