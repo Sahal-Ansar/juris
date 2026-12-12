@@ -128,6 +128,47 @@ Reading:
 Spent on this step: $2.74 of the $3.00 cap, of which $0.61 is held for calls that were cut off
 and may not have been billed.
 
-### Test
+### Test, 42 items, seed 0 (2026-12-13)
 
-Not yet run.
+Experiment `juris_v2-test-n42-s1-main`, at commit `508061e`, same model and graders as 10.1.
+This is the post-hoc result described under "How to read its results": the faults were found on
+these items. The frozen `juris_full` row is the held-out result.
+
+| Metric | B1 | B2 | `juris_full` (frozen) | `juris_v2` |
+|---|---|---|---|---|
+| answer_faithfulness | 0.800 | 0.837 | 0.705 | 0.856 |
+| quality_rubric (1 to 5) | 3.52 | 3.76 | 3.25 | 3.43 |
+| unsupported_claim_rate | 0.055 | 0.019 | 0.104 | 0.096 |
+| key_point_coverage | 0.613 | 0.687 | 0.626 | 0.635 |
+| authority_recall | 0.794 | 0.861 | 0.794 | 0.813 |
+| relied_faithfulness | 0.875 | 0.886 | 0.685 | 0.689 |
+| cost per item at list price | $0.009 | $0.115 | $0.080 | $0.093 |
+
+Paired differences of `juris_v2` against each other system (bootstrap 95% interval, sign-flip
+p-value):
+
+| Against | answer_faithfulness | quality_rubric |
+|---|---|---|
+| `juris_full` | +0.151 (+0.057 to +0.258), p = 0.005 | +0.179 (+0.036 to +0.321), p = 0.019 |
+| B2 | +0.019 (-0.031 to +0.070), p = 0.482 | -0.327 (-0.494 to -0.161), p = 0.001 |
+| B1 (41 items for faithfulness) | +0.053 (-0.034 to +0.136), p = 0.223 | -0.095 (-0.256 to +0.071), p = 0.293 |
+
+Per item against `juris_full`: `answer_faithfulness` rose on 22, fell on 13, equal on 7;
+`quality_rubric` rose on 22, fell on 11, equal on 9. Against B2, `quality_rubric` rose on 7 and
+fell on 26.
+
+The switches behaved as on dev: claims falling at cross-examination 6.4 to 1.1 per item, 4.7
+review problems per draft (every draft revised), 8.6 sentences per item sent to repair (6.5
+rewritten, 1.5 removed), no internal labels and no "Stated without support" lines left.
+
+Reading:
+
+- Against the frozen pipeline, both gains hold on test and both intervals exclude zero.
+- On RQ1's metric `juris_v2` is level with B2 and B1: the frozen pipeline was below B2
+  (p = 0.003); the revised one is not distinguishable from it. It is not shown to be better.
+- On quality B2 is still ahead, clearly. So is its rate of unsupported claims (0.019 against
+  0.096) and the faithfulness of the claims it relies on (0.886 against 0.689): the revision
+  repaired the final answer, not the record of claims under it, which is unchanged.
+- `juris_v2` costs less per item than B2 at list price and more than `juris_full`.
+
+Spent on this step: $2.73 of the $3.50 cap, of which $0.92 is held for cut-off calls.
