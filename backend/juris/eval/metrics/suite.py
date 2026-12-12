@@ -7,6 +7,7 @@ from typing import Any
 
 from juris.config import TokenPrice
 from juris.eval.juris_eval import JurisEvalItem
+from juris.eval.metrics.answer import answer_faithfulness, relied_faithfulness
 from juris.eval.metrics.authorities import authority_recall
 from juris.eval.metrics.citations import EntailmentJudge, citation_faithfulness, citation_validity
 from juris.eval.metrics.claims import uncited_sentences, unsupported_claim_rate
@@ -14,6 +15,7 @@ from juris.eval.metrics.common import MetricResult
 from juris.eval.metrics.cost import CallLike, cost_latency
 from juris.eval.metrics.graders import Grader, key_point_coverage, quality_rubric
 from juris.eval.metrics.graph import GRAPH_METRICS, graph_checks
+from juris.eval.metrics.sentences import SentenceJudge
 from juris.eval.stats import Aggregate, aggregate
 from juris.events.fold import CaseView
 
@@ -21,6 +23,8 @@ METRICS = (
     "answered",
     "citation_validity",
     "citation_faithfulness",
+    "answer_faithfulness",
+    "relied_faithfulness",
     "unsupported_claim_rate",
     "authority_recall",
     "key_point_coverage",
@@ -78,11 +82,16 @@ class SuiteResult:
 
 
 async def score_answer(
-    answer: Answer, *, grader: Grader | None = None, judge: EntailmentJudge | None = None
+    answer: Answer,
+    *,
+    grader: Grader | None = None,
+    judge: EntailmentJudge | None = None,
+    sentence_judge: SentenceJudge | None = None,
 ) -> ItemScores:
     """All metrics for one answer. Without ``grader`` the LLM-graded values are None and
     uncited summary sentences all count as assertions; without ``judge`` pairs the run did
-    not verify are left out of faithfulness."""
+    not verify are left out of faithfulness; without ``sentence_judge``
+    ``answer_faithfulness`` is None."""
     item, view = answer.item, answer.view
     answered = view.analysis is not None
     sentences = [s.text for s in uncited_sentences(view.analysis)] if view.analysis else []
@@ -98,6 +107,8 @@ async def score_answer(
         MetricResult("answered", {"answered": 1.0 if answered else 0.0}),
         citation_validity(view),
         faithfulness,
+        await answer_faithfulness(view, sentence_judge),
+        relied_faithfulness(view),
         unsupported_claim_rate(view, legal),
         authority_recall(view, item),
         key_point_coverage(item, key_points, answered=answered),
@@ -113,7 +124,13 @@ async def score_answers(
     *,
     grader: Grader | None = None,
     judge: EntailmentJudge | None = None,
+    sentence_judge: SentenceJudge | None = None,
 ) -> SuiteResult:
     """Items are scored concurrently; the gateway's semaphore limits the grader calls."""
-    scored = await asyncio.gather(*(score_answer(a, grader=grader, judge=judge) for a in answers))
+    scored = await asyncio.gather(
+        *(
+            score_answer(a, grader=grader, judge=judge, sentence_judge=sentence_judge)
+            for a in answers
+        )
+    )
     return SuiteResult(list(scored))

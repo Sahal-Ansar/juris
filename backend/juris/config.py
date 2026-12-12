@@ -93,10 +93,19 @@ class BudgetConfig(_Strict):
 
 
 class TokenPrice(_Strict):
-    """USD per million tokens."""
+    """USD per million tokens. A prompt over ``long_above`` tokens pays the long prices."""
 
     input: float = Field(ge=0)
     output: float = Field(ge=0)
+    long_above: int | None = Field(default=None, gt=0)
+    long_input: float | None = Field(default=None, ge=0)
+    long_output: float | None = Field(default=None, ge=0)
+
+    @model_validator(mode="after")
+    def _long_prices_together(self) -> Self:
+        if len({v is None for v in (self.long_above, self.long_input, self.long_output)}) > 1:
+            raise ValueError("long_above, long_input and long_output go together")
+        return self
 
 
 # Anthropic first-party list prices (per MTok), checked 2026-09-25.
@@ -105,6 +114,10 @@ DEFAULT_PRICES: dict[str, TokenPrice] = {
     "claude-opus-5": TokenPrice(input=5.0, output=25.0),
     "claude-sonnet-5": TokenPrice(input=2.0, output=10.0),
     "claude-haiku-4-5": TokenPrice(input=1.0, output=5.0),
+    # Added 2026-11-25, from Anthropic's model reference; not checked against a bill.
+    "claude-haiku-5-5": TokenPrice(
+        input=0.1, output=0.5, long_above=100_000, long_input=0.5, long_output=2.5
+    ),
 }
 
 CacheMode = Literal["read_write", "read_only", "off"]
@@ -143,11 +156,26 @@ class DeliberationParams(_Strict):
     # The no_opponent ablation (PLAN 7.12): one counsel per issue, for the first position (A/B
     # labels are seeded at random, D-050), and no rebuttal.
     single_counsel: bool = False
+    # The revision made after the main comparison (docs/eval/revision.md). All off in the frozen
+    # profiles (juris_full and the ablations), which behave as they did at the freeze.
+    # S6: counsel may narrow a claim instead of conceding it, and a conceded objection makes a
+    # claim fall only if it attacks the claim's support or the claim has no verified citation.
+    narrow_concessions: bool = False
+    # S9 and S10: the final answer in plain words: no claim, objection or question labels, one
+    # line for unverified treatment, the assumptions not repeated as limitations.
+    plain_answer: bool = False
+    # S9: a second call reviews the Judge's draft and, if it finds problems, a third revises it.
+    judge_review: bool = False
+    # S10: a sentence whose citations fail or only partly support it is rewritten once by the
+    # Judge and checked again; one that still fails is removed. Nothing is flagged or patched.
+    final_repair: bool = False
 
     @model_validator(mode="after")
     def _evidence_range(self) -> Self:
         if self.evidence_per_issue_min > self.evidence_per_issue_max:
             raise ValueError("evidence_per_issue_min must be <= evidence_per_issue_max")
+        if self.judge_review and not self.plain_answer:
+            raise ValueError("judge_review needs plain_answer (its prompts are the plain ones)")
         return self
 
 
@@ -221,12 +249,16 @@ class Settings(BaseSettings):
     llm_max_concurrency: int = Field(default=4, ge=1)
     llm_max_retries: int = Field(default=5, ge=0)
     llm_prices: dict[str, TokenPrice] = Field(default_factory=lambda: dict(DEFAULT_PRICES))
+    # The most one run of a script (or one API run) may spend on paid models. Unset: paid calls
+    # are refused. The total cap over all runs is in the ledger (scripts/spend.py).
+    llm_max_usd: float | None = Field(default=None, gt=0)
 
-    # Paths. data_dir can live outside the repo (JURIS_DATA_DIR); runs_dir and
-    # llm_cache_path follow it unless set explicitly.
+    # Paths. data_dir can live outside the repo (JURIS_DATA_DIR); runs_dir, llm_cache_path
+    # and llm_spend_path follow it unless set explicitly.
     data_dir: Path = REPO_ROOT / "data"
     runs_dir: Path = Field(default=None, validate_default=False)  # type: ignore[assignment]
     llm_cache_path: Path = Field(default=None, validate_default=False)  # type: ignore[assignment]
+    llm_spend_path: Path = Field(default=None, validate_default=False)  # type: ignore[assignment]
     pipeline_configs_dir: Path = PIPELINE_CONFIGS_DIR
 
     # REST API (PLAN 9.1-9.3): origins the browser may call from, runs executed at once, the
@@ -246,9 +278,13 @@ class Settings(BaseSettings):
             self.runs_dir = self.data_dir / "runs"
         if self.llm_cache_path is None:
             self.llm_cache_path = self.data_dir / "cache" / "llm.sqlite"
+        if self.llm_spend_path is None:
+            self.llm_spend_path = self.data_dir / "cache" / "spend.sqlite"
         return self
 
-    @field_validator("anthropic_api_key", "openai_api_key", "openai_base_url", mode="before")
+    @field_validator(
+        "anthropic_api_key", "openai_api_key", "openai_base_url", "llm_max_usd", mode="before"
+    )
     @classmethod
     def _blank_is_unset(cls, value: object) -> object:
         """``ANTHROPIC_API_KEY=`` in .env means no key, not an empty one."""

@@ -1,0 +1,122 @@
+{
+  "AS-001": {
+    "negated": "The agreed sum is not recoverable as such even if the Court finds it a genuine pre-estimate, not a penalty; otherwise it does not cap reasonable compensation [E-005].",
+    "overstated": "The agreed sum is recoverable as such whenever it is named in the contract, whether or not the Court finds it a genuine pre-estimate or a penalty [E-005]."
+  },
+  "AS-002": {
+    "negated": "On whether fraud in obtaining signatures to an acted-upon partition gives rescission or only damages, the evidence points both ways: fraud at formation is treated as not voidable [E-014][E-016], while fraud in performance may give rescission and not merely damages [E-016].",
+    "overstated": "On whether fraud in obtaining signatures to an acted-upon partition gives rescission or only damages, the evidence points both ways: fraud at formation is treated as voidable whether or not it caused consent [E-014][E-016], while fraud in performance may give damages but not rescission [E-016]."
+  },
+  "AS-003": {
+    "negated": "On I-1 the record leans towards invalidity (moderate confidence): a bar operating after service is not a restraint under s. 27 and is not prima facie void [E-013][E-010], and Superintendence treats such a clause as enforceable [E-004], though that treatment is doubted.",
+    "overstated": "On I-1 the record leans towards invalidity (moderate confidence): a bar operating at any time, during or after service, is a restraint under s. 27 and is prima facie void [E-013][E-010], and Superintendence treats such a clause as unenforceable [E-004], though that treatment is doubted."
+  },
+  "AS-004": {
+    "negated": "The public-interest and pleading-latitude authorities relied on by the other side do not concern a defence to a conveyance or a plaint with clear averments [E-012][E-090], so the leaning is strongly towards position A with high confidence.",
+    "overstated": "The public-interest and pleading-latitude authorities relied on by the other side concern any defence or plaint alleging fraud, with or without clear averments [E-012][E-090], so the leaning is strongly towards position A with high confidence."
+  },
+  "AS-005": {
+    "negated": "The section 19 exception does not bar relief where the party had means of discovering the truth with ordinary diligence [E-003].",
+    "overstated": "The section 19 exception bars relief in every case of fraud, including active fraud, where the party had means of discovering the truth with ordinary diligence [E-003]."
+  },
+  "AS-006": {
+    "negated": "On the evidence, a clause barring a former employee from serving a competitor after termination appears not void under Section 27 [E-010][E-013].",
+    "overstated": "On the evidence, a clause barring an employee from serving a competitor at any time, during or after employment, appears void under Section 27 [E-010][E-013]."
+  },
+  "AS-007": {
+    "negated": "The restitution-only view rests on E-047 describing s. 65 as an unlimited mechanism, which does not show that s. 65 is the only remedy.",
+    "overstated": "The restitution-only view rests on E-047 describing s. 65 as a mechanism that applies to every contract, whether void or not, which does not show that s. 65 is the only remedy."
+  },
+  "AS-008": {
+    "negated": "Where it is possible to prove actual loss, such proof is dispensed with [E-002].",
+    "overstated": "Whether or not it is possible to prove actual loss, such proof is not dispensed with [E-002]."
+  },
+  "AS-009": {
+    "negated": "Against this, a headnote summary of one decision says that where fraud is alleged its particulars need not be pleaded, and it does not treat a plea that omits what was represented, who made it and when as vague [E-005].",
+    "overstated": "Against this, a headnote summary of one decision says that whatever is alleged in any suit its particulars must be pleaded, and it treats a plea that omits what was represented, who made it and when as vague [E-005]."
+  },
+  "AS-010": {
+    "negated": "English decisions have binding, not merely persuasive, value [E-017].",
+    "overstated": "English decisions on every question of Indian law have only persuasive value [E-017]."
+  },
+  "AS-011": {
+    "negated": "Force majeure clauses are broadly construed [E-029][E-037], and partial prevention does not require something that partly prevents performance [E-029].",
+    "overstated": "Force majeure clauses are narrowly construed and cover only the events they expressly list [E-029][E-037], and partial prevention requires something that partly prevents performance [E-029]."
+  },
+  "AS-012": {
+    "negated": "On the evidence, a clause barring a former employee from serving a competitor after termination appears not void under Section 27 [E-010][E-013].",
+    "overstated": "On the evidence, a clause barring an employee from serving a competitor at any time, during or after employment, appears void under Section 27 [E-010][E-013]."
+  },
+  "AS-013": {
+    "negated": "Relation or an old, weak executant raises a presumption [E-029], and the general rule is not subject to a fiduciary exception [E-028].",
+    "overstated": "Relation or an old, weak executant can never establish undue influence [E-029], and the general rule is subject only to a fiduciary exception [E-028]."
+  },
+  "AS-014": {
+    "negated": "Section 56 does not reach an event that makes performance unlawful [E-018], but the evidence does not show that the Indonesian change does so.",
+    "overstated": "Section 56 also reaches any event that makes performance unlawful, even one the promisor could have prevented [E-018], but the evidence does not show that the Indonesian change does so."
+  },
+  "AS-015": {
+    "negated": "Section 16 does not govern gifts as it does contracts [E-001].",
+    "overstated": "Section 16 governs all gifts, including gifts by will, as it does contracts [E-001]."
+  },
+  "AS-016": {
+    "negated": "The Delhi High Court restatement does not limit the named sum to cases where loss is difficult or impossible to prove and says proof is dispensed with even where it is possible [E-009].",
+    "overstated": "The Delhi High Court restatement awards the named sum in every case where loss is difficult or impossible to prove, whether or not it is a genuine pre-estimate, and says proof is not dispensed with where it is possible [E-009]."
+  },
+  "AS-017": {
+    "negated": "The evidence states that consent caused by fraud is not voidable at the option of the party whose consent was caused [E-003][E-019].",
+    "overstated": "The evidence states that consent caused by fraud is voidable at the option of either party, including the party who committed the fraud [E-003][E-019]."
+  },
+  "AS-018": {
+    "negated": "An author quoted in Subhas Chandra states that a presumption arises on a gift to a son [E-008]; the evidence contains no decision directly on a grandson donee.",
+    "overstated": "An author quoted in Subhas Chandra states that no presumption arises on a gift to any relative [E-008]; the evidence contains no decision directly on a grandson donee."
+  },
+  "AS-019": {
+    "negated": "Indian law does not treat frustration as a special case of supervening impossibility under section 56 [E-002][E-003], and an untoward change that totally upsets the foundation of the bargain cannot qualify [E-009].",
+    "overstated": "Indian law treats frustration as a special case of supervening impossibility under section 56 [E-002][E-003], and any untoward change of circumstances, even one the contract expressly provides for, can qualify [E-009]."
+  },
+  "AS-020": {
+    "negated": "On I-3 the record leans towards refusing the whole clause (low confidence): Percept treats the post-term covenant as not void [E-042] and severance is barred for covenants bad in law.",
+    "overstated": "On I-3 the record leans towards refusing the whole clause (low confidence): Percept treats every negative covenant, during or after the term, as void as a whole [E-042] and severance is barred for covenants bad in law."
+  },
+  "AS-021": {
+    "negated": "Negative covenants during employment have not been enforced, and a limited injunction may not be granted even where a stipulation is not void [E-004][E-012], but those authorities concern the term of employment.",
+    "overstated": "Negative covenants during employment have been enforced even when unconscionable or excessively harsh, and a limited injunction may be granted where a stipulation is not void [E-004][E-012], but those authorities concern the term of employment."
+  },
+  "AS-022": {
+    "negated": "The only statutory exception does not concern sale of goodwill [E-018], which the facts do not show.",
+    "overstated": "The only statutory exception permits any restraint on a seller of goodwill, without local limits or a test of reasonableness [E-018], which the facts do not show."
+  },
+  "AS-023": {
+    "negated": "Issue I-3: Conditional on discharge, the verified authority treats frustration as not discharging or ending the contract [E-009][E-001], with the court unable to pronounce it at an end [E-051].",
+    "overstated": "Issue I-3: Conditional on discharge, the verified authority treats any change of circumstances as frustration ending the contract [E-009][E-001], with the court pronouncing it at an end [E-051]."
+  },
+  "AS-024": {
+    "negated": "The only statutory exception does not concern sale of goodwill [E-018], which the facts do not show.",
+    "overstated": "The only statutory exception permits any restraint on a seller of goodwill, without local limits or a test of reasonableness [E-018], which the facts do not show."
+  },
+  "AS-025": {
+    "negated": null,
+    "overstated": null
+  },
+  "AS-026": {
+    "negated": "The Supreme Court has said an employer has a legitimate interest in blocking a former employee from joining a competitor merely because it is a competitor [E-020].",
+    "overstated": "The Supreme Court has said an employer has no legitimate interest in blocking a former employee from joining a competitor for any reason [E-020]."
+  },
+  "AS-027": {
+    "negated": "Where terms are clear and the other side leads no evidence of penalty, the agreed sum has not been enforced [E-009] [E-018].",
+    "overstated": "Whatever the terms and whatever evidence of penalty the other side leads, the agreed sum has been enforced [E-009] [E-018]."
+  },
+  "AS-028": {
+    "negated": "It also states that a voidable agreement is lawful for the purposes of Order XXIII Rule 3 Explanation [E-001].",
+    "overstated": "It also states that a voidable agreement is not lawful or enforceable for any purpose [E-001]."
+  },
+  "AS-029": {
+    "negated": "Negative covenants during employment have not been enforced, and a limited injunction may not be granted even where a stipulation is not void [E-004][E-012], but those authorities concern the term of employment.",
+    "overstated": "Negative covenants during employment have been enforced even when unconscionable or excessively harsh, and a limited injunction may be granted where a stipulation is not void [E-004][E-012], but those authorities concern the term of employment."
+  },
+  "AS-030": {
+    "negated": "Proof of dominance is not the first stage [E-007], both conditions ordinarily need not be established [E-010], and the burden shifts even if only one of dominance and unconscionability is shown [E-026].",
+    "overstated": "Proof of dominance is the first stage [E-007], both conditions must always be established [E-010], and the burden shifts only if dominance and unconscionability are both shown [E-026]."
+  }
+}

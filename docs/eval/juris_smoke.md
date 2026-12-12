@@ -65,3 +65,42 @@ dirty).
   (39 calls, 144,100 tokens). The juris_full rows above replayed the cache (about 40 s a case);
   the ablations' wall times (114 to 332 s) mix cached and new calls. USD is 0: the local model
   has no price.
+
+## Claude Opus 5.5 (2026-11-25)
+
+`juris_full-dev-n5-s1-opus55`: the same 5 dev items, seed 0, effort `high`, no grader, profile and
+prompts unchanged (counsel's evidence still cut to 28,000 characters). 5/5 completed with an
+analysis. S0-S2 came from the cache of the Counsel run (7.5); their tokens are counted.
+
+| Same 5 items | B0 | B1 | juris_full |
+|---|---|---|---|
+| citation validity | n/a | 1.000 | 1.000 (by construction) |
+| citation faithfulness, strict | n/a | **0.868** | **0.490** (0.446-0.570) |
+| citation faithfulness, lenient | n/a | 0.993 | 0.980 |
+| unsupported-claim rate | 1.000 | **0.115** | **0.289** (0.195-0.373) |
+| authority recall | 0.800 | 0.733 | 0.933 (0.800-1.000) |
+| section recall | 0.833 | 0.167 | 0.800 |
+| tokens per case | 6,914 | 70,379 | 715,773 (479,420-842,599) |
+| $ per case (list price) | 0.10 | 0.50 | 4.51 (3.02-5.34) |
+
+- **Juris is below B1 on faithfulness and unsupported claims here.** Five items, no grader; a
+  signal to check on the full split, not a result. What is behind each number:
+  - **Faithfulness pools different things.** B1's 27 or so pairs are its own answer's citations.
+    Juris's 52 to 95 are both counsels' arguments and rebuttals, including the side the Judge
+    rejects. 190 of 392 pairs are `partially_supports`; 7 are `does_not_support` or `contradicts`.
+    The metric does not measure the final analysis.
+  - **Unsupported sentences** are often connectives and leanings ("I-3: Balanced, with low
+    confidence."). Every uncited summary sentence counts when no assertion grader is set (D-038).
+    S10 removed none of the Judge's citations (0 not citable) and flagged 2 sentences.
+- **Authority and section recall are the gains:** 0.933 and 0.800 against B1's 0.733 and 0.167.
+  With B0 at 0.800 and 0.833 without retrieval, the authority figure shows little.
+- **The later gate verifies less:** S4 fully verified 129 of 226 citations (94 weak), S7, after the
+  rebuttal, 33 of 114 (77 weak).
+- **No citation failed existence or the exact quote after repair** in S5; no precedent card fell
+  back to code facts.
+- **Cost:** by stage per case: verifier $1.25 (201,600 tokens), precedent analyst $0.87, counsel
+  $0.58, rebuttal $0.55, jurors $0.48, Judge $0.32, cross-examination $0.21, replies $0.10, search
+  queries $0.08, framer $0.05.
+- **Latency:** 249 to 470 s for the four items run uncached after S2, two in parallel. The table's
+  316.5 s in `results.csv` includes JE-001 replayed from the cache (76 s; 476 s when first run).
+- **B2 is not compute-matched on this model** (0.65 of juris_full with raised limits): `baselines.md`, D-068.

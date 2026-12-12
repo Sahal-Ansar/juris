@@ -43,6 +43,7 @@ uv run --group embed scripts/embed_corpus.py --check "ACT-contract_act#s73-1"
 ## Configuration
 
 - `.env` holds secrets and machine settings (database, API keys). See `.env.example` and `backend/juris/config.py`.
+- **Paid models need a spending cap** (`backend/juris/llm/spend.py`): a total cap kept on disk (`uv run scripts/spend.py set --total-cap USD`; `show` prints what is left) and a cap per run (`run_experiment.py --max-usd USD` or `JURIS_LLM_MAX_USD`). Without both, paid calls are refused; local models and cached responses are free.
 - `configs/pipeline/*.yaml` are named system configurations (`juris_full`, `b0`, `b1`, `b2`): stage switches, deliberation parameters, and optional model and budget overrides.
 
 ## Corpus

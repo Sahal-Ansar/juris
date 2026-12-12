@@ -1,5 +1,7 @@
 """Adapter request/response mapping, with the SDK client stubbed out (no network)."""
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from types import SimpleNamespace
 from typing import Any
 
@@ -8,6 +10,7 @@ from pydantic import SecretStr
 
 from juris.config import ModelSpec
 from juris.llm.providers import AnthropicProvider, OpenAICompatProvider
+from juris.llm.providers.anthropic import THINKING_ALLOWANCE
 from juris.llm.types import ChatMessage, ProviderRequest
 
 SCHEMA = {"type": "object", "properties": {"x": {"type": "string"}}, "additionalProperties": False}
@@ -21,6 +24,15 @@ class Recorder:
     async def create(self, **kwargs: Any) -> Any:
         self.kwargs = kwargs
         return self._response
+
+    @asynccontextmanager
+    async def stream(self, **kwargs: Any) -> AsyncIterator[Any]:
+        self.kwargs = kwargs
+
+        async def get_final_message() -> Any:
+            return self._response
+
+        yield SimpleNamespace(get_final_message=get_final_message)
 
 
 def request(model: ModelSpec, **extra: Any) -> ProviderRequest:
@@ -48,9 +60,11 @@ async def test_anthropic_request_mapping() -> None:
     provider = AnthropicProvider(SecretStr("k"))
     provider._client = SimpleNamespace(messages=recorder)  # type: ignore[assignment]
 
-    result = await provider.complete(request(ModelSpec()))
+    result = await provider.complete(request(ModelSpec(), max_tokens=3000))
 
     sent = recorder.kwargs
+    # max_tokens is the visible answer; thinking gets its own room.
+    assert sent["max_tokens"] == 3000 + THINKING_ALLOWANCE
     assert sent["model"] == "claude-opus-5-5"
     assert sent["system"] == "be brief"
     assert sent["messages"] == [{"role": "user", "content": "hi"}]

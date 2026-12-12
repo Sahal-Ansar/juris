@@ -1,0 +1,598 @@
+{
+  "seed": 0,
+  "experiments": [
+    "b1-dev-n5-s1-haiku55",
+    "b2-dev-n5-s1-haiku55",
+    "juris_full-dev-n5-s1-haiku55"
+  ],
+  "sentences": [
+    {
+      "id": "AS-001",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 6,
+      "text": "The agreed sum is recoverable as such only if the Court finds it a genuine pre-estimate, not a penalty; otherwise it caps reasonable compensation [E-005]."
+    },
+    {
+      "id": "AS-002",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-003-s0",
+      "number": 6,
+      "text": "On whether fraud in obtaining signatures to an acted-upon partition gives rescission or only damages, the evidence points both ways: fraud at formation is treated as voidable [E-014][E-016], while fraud in performance may give damages but not rescission [E-016]."
+    },
+    {
+      "id": "AS-003",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-005-s0",
+      "number": 3,
+      "text": "On I-1 the record leans towards invalidity (moderate confidence): a bar operating after service is a restraint under s. 27 and is prima facie void [E-013][E-010], and Superintendence treats such a clause as unenforceable [E-004], though that treatment is doubted."
+    },
+    {
+      "id": "AS-004",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-003-s0",
+      "number": 2,
+      "text": "The public-interest and pleading-latitude authorities relied on by the other side concern a defence to a conveyance or a plaint with clear averments [E-012][E-090], so the leaning is strongly towards position A with high confidence."
+    },
+    {
+      "id": "AS-005",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-003-s0",
+      "number": 7,
+      "text": "The section 19 exception bars relief where the party had means of discovering the truth with ordinary diligence [E-003]."
+    },
+    {
+      "id": "AS-006",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-005-s0",
+      "number": 1,
+      "text": "On the evidence, a clause barring a former employee from serving a competitor after termination appears void under Section 27 [E-010][E-013]."
+    },
+    {
+      "id": "AS-007",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 12,
+      "text": "The restitution-only view rests on E-047 describing s. 65 as a limited mechanism, which does not show that s. 65 is the only remedy."
+    },
+    {
+      "id": "AS-008",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 3,
+      "text": "Where it is possible to prove actual loss, such proof is not dispensed with [E-002]."
+    },
+    {
+      "id": "AS-009",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-003-s0",
+      "number": 3,
+      "text": "Against this, a headnote summary of one decision says that where fraud is alleged its particulars must be pleaded, and it treats a plea that omits what was represented, who made it and when as vague [E-005]."
+    },
+    {
+      "id": "AS-010",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 4,
+      "text": "English decisions have only persuasive value [E-017]."
+    },
+    {
+      "id": "AS-011",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 7,
+      "text": "Force majeure clauses are narrowly construed [E-029][E-037], and partial prevention requires something that partly prevents performance [E-029]."
+    },
+    {
+      "id": "AS-012",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-005-s0",
+      "number": 1,
+      "text": "On the evidence, a clause barring a former employee from serving a competitor after termination appears void under Section 27 [E-010][E-013]."
+    },
+    {
+      "id": "AS-013",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 6,
+      "text": "Relation or an old, weak executant raises no presumption [E-029], and the general rule is subject only to a fiduciary exception [E-028]."
+    },
+    {
+      "id": "AS-014",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 5,
+      "text": "Section 56 also reaches an event that makes performance unlawful [E-018], but the evidence does not show that the Indonesian change does so."
+    },
+    {
+      "id": "AS-015",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 2,
+      "text": "Section 16 governs gifts as it does contracts [E-001]."
+    },
+    {
+      "id": "AS-016",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 2,
+      "text": "The Delhi High Court restatement limits the named sum to cases where loss is difficult or impossible to prove and says proof is not dispensed with where it is possible [E-009]."
+    },
+    {
+      "id": "AS-017",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-003-s0",
+      "number": 1,
+      "text": "The evidence states that consent caused by fraud is voidable at the option of the party whose consent was caused [E-003][E-019]."
+    },
+    {
+      "id": "AS-018",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 7,
+      "text": "An author quoted in Subhas Chandra states that no presumption arises on a gift to a son [E-008]; the evidence contains no decision directly on a grandson donee."
+    },
+    {
+      "id": "AS-019",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 2,
+      "text": "Indian law treats frustration as a special case of supervening impossibility under section 56 [E-002][E-003], and an untoward change that totally upsets the foundation of the bargain can qualify [E-009]."
+    },
+    {
+      "id": "AS-020",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-005-s0",
+      "number": 7,
+      "text": "On I-3 the record leans towards refusing the whole clause (low confidence): Percept treats the post-term covenant as void as a whole [E-042] and severance is barred for covenants bad in law."
+    },
+    {
+      "id": "AS-021",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-005-s0",
+      "number": 4,
+      "text": "Negative covenants during employment have been enforced, and a limited injunction may be granted where a stipulation is not void [E-004][E-012], but those authorities concern the term of employment."
+    },
+    {
+      "id": "AS-022",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-005-s0",
+      "number": 3,
+      "text": "The only statutory exception concerns sale of goodwill [E-018], which the facts do not show."
+    },
+    {
+      "id": "AS-023",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 11,
+      "text": "Issue I-3: Conditional on discharge, the verified authority treats frustration as discharge ending the contract [E-009][E-001], with the court pronouncing it at an end [E-051]."
+    },
+    {
+      "id": "AS-024",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-005-s0",
+      "number": 3,
+      "text": "The only statutory exception concerns sale of goodwill [E-018], which the facts do not show."
+    },
+    {
+      "id": "AS-025",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 9,
+      "text": "The partial-prevention and unlawfulness arguments [E-030] do not reach a cost-only event on this record."
+    },
+    {
+      "id": "AS-026",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-005-s0",
+      "number": 2,
+      "text": "The Supreme Court has said an employer has no legitimate interest in blocking a former employee from joining a competitor merely because it is a competitor [E-020]."
+    },
+    {
+      "id": "AS-027",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 7,
+      "text": "Where terms are clear and the other side leads no evidence of penalty, the agreed sum has been enforced [E-009] [E-018]."
+    },
+    {
+      "id": "AS-028",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-003-s0",
+      "number": 2,
+      "text": "It also states that a voidable agreement is not lawful for the purposes of Order XXIII Rule 3 Explanation [E-001]."
+    },
+    {
+      "id": "AS-029",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-005-s0",
+      "number": 4,
+      "text": "Negative covenants during employment have been enforced, and a limited injunction may be granted where a stipulation is not void [E-004][E-012], but those authorities concern the term of employment."
+    },
+    {
+      "id": "AS-030",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 5,
+      "text": "Proof of dominance is the first stage [E-007], both conditions ordinarily must be established [E-010], and the burden shifts only if dominance and unconscionability are both shown [E-026]."
+    },
+    {
+      "id": "AS-031",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-003-s0",
+      "number": 1,
+      "text": "The evidence states that consent caused by fraud is voidable at the option of the party whose consent was caused [E-003][E-019]."
+    },
+    {
+      "id": "AS-032",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 7,
+      "text": "A force majeure clause will not normally be construed to apply where the contract provides for an alternative mode of performance [E-012]."
+    },
+    {
+      "id": "AS-033",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 5,
+      "text": "Section 74 names the sum as a trigger but does not by itself make it automatically recoverable [E-001]."
+    },
+    {
+      "id": "AS-034",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-005-s0",
+      "number": 4,
+      "text": "The reasonable-restraint position relies on general statements that partial restraints may be good if reasonable and on a limited-injunction power [E-007], neither shown to govern post-service covenants."
+    },
+    {
+      "id": "AS-035",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 2,
+      "text": "Section 16 governs gifts as it does contracts [E-001]."
+    },
+    {
+      "id": "AS-036",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-003-s0",
+      "number": 6,
+      "text": "On whether fraud in obtaining signatures to an acted-upon partition gives rescission or only damages, the evidence points both ways: fraud at formation is treated as voidable [E-014][E-016], while fraud in performance may give damages but not rescission [E-016]."
+    },
+    {
+      "id": "AS-037",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 7,
+      "text": "An author quoted in Subhas Chandra states that no presumption arises on a gift to a son [E-008]; the evidence contains no decision directly on a grandson donee."
+    },
+    {
+      "id": "AS-038",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 2,
+      "text": "Section 74 awards reasonable compensation for damage or loss caused, so loss is treated as a precondition [E-005]."
+    },
+    {
+      "id": "AS-039",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 4,
+      "text": "The foundation test, under which an untoward change that totally upsets the bargain may make performance impossible [E-006], is verified but is not shown to be met by a fuel-cost rise, and whether coal was available elsewhere is open."
+    },
+    {
+      "id": "AS-040",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 2,
+      "text": "Section 74 awards reasonable compensation for damage or loss caused by breach, so loss is treated as a precondition [E-005]."
+    },
+    {
+      "id": "AS-041",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 3,
+      "text": "Recovery of the named sum also requires a Court finding that it is a genuine pre-estimate fixed by both parties [E-010]."
+    },
+    {
+      "id": "AS-042",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 1,
+      "text": "The evidence indicates that merely being closely related and old does not raise a presumption of undue influence [E-006]."
+    },
+    {
+      "id": "AS-043",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 5,
+      "text": "The party alleging undue influence must plead particulars and prove it [E-008] [E-001]."
+    },
+    {
+      "id": "AS-044",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 3,
+      "text": "A donee is deemed dominant where the donor's mental capacity is affected by age, illness or distress [E-005], and no such incapacity is shown on the facts."
+    },
+    {
+      "id": "AS-045",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 3,
+      "text": "Section 56 is a positive rule courts may not extend [E-002]."
+    },
+    {
+      "id": "AS-046",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-003-s0",
+      "number": 4,
+      "text": "The only record authority on signing with knowledge concerns a plea that no fraud as to the character of the documents was made [E-034], and the misrepresentation is not identified[E-109], so the leaning is insufficient evidence at low confidence."
+    },
+    {
+      "id": "AS-047",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 8,
+      "text": "Where the clause is clear and the claimant shows no penalty, the sum has been enforced [E-009]."
+    },
+    {
+      "id": "AS-048",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 4,
+      "text": "However, a mere rise in price that makes a contract more expensive does not constitute frustration [E-012], and hardship or material loss alone is insufficient [E-010]."
+    },
+    {
+      "id": "AS-049",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 7,
+      "text": "The agreed sum is recoverable as such only if the Court finds it a genuine pre-estimate and not a penalty; otherwise it caps reasonable compensation [E-005]."
+    },
+    {
+      "id": "AS-050",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 3,
+      "text": "A donee is deemed dominant where the donor's mental capacity is affected by age, illness or distress [E-005], and no such incapacity is shown on the facts."
+    },
+    {
+      "id": "AS-051",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-003-s0",
+      "number": 1,
+      "text": "I-1: The verified evidence favours the view that a plaint alleging fraud must set out particulars, and a bare general allegation cannot support avoidance of the decree and deed [E-010][E-005][E-001]."
+    },
+    {
+      "id": "AS-052",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 6,
+      "text": "On the force majeure clause, where parties have provided for the consequences of an event, section 56 applies only to gaps [E-020][E-017]."
+    },
+    {
+      "id": "AS-053",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-003-s0",
+      "number": 5,
+      "text": "I-3: Verified authority shows that limitation depends on the factual situation [E-052] and that the knowledge date governs fraud-based limitation [E-113]."
+    },
+    {
+      "id": "AS-054",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 3,
+      "text": "Kailash Nath paragraph 37 says that for a genuine pre-estimate there is no question of proving loss [E-018], and a pre-estimate can be awarded where loss is difficult or impossible to prove [E-005]."
+    },
+    {
+      "id": "AS-055",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 6,
+      "text": "On the force majeure clause, parties may choose the consequences of an uncertain future event [E-020][E-022], yet section 56 is a rule of positive law [E-003]."
+    },
+    {
+      "id": "AS-056",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 2,
+      "text": "A rise in cost alone is not enough: a contract is not frustrated merely because circumstances have altered [E-014], and extra expense does not discharge where performance remains possible [E-007]."
+    },
+    {
+      "id": "AS-057",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 4,
+      "text": "A liquidated pre-estimate can be awarded without proof of loss only where loss is difficult or impossible to prove [E-005]."
+    },
+    {
+      "id": "AS-058",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-005-s0",
+      "number": 5,
+      "text": "On I-2 the record leans towards the employer bearing the burden (moderate confidence): the party supporting the restraint must show reasonable necessity [E-020], and post-employment covenants require a reasonableness test [E-032]."
+    },
+    {
+      "id": "AS-059",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 6,
+      "text": "A 2025 Supreme Court judgment describes proof of actual loss as a sine qua non [E-020], which conflicts with the High Court reading."
+    },
+    {
+      "id": "AS-060",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 5,
+      "text": "Section 56 also reaches an event that makes performance unlawful [E-018], but the evidence does not show that the Indonesian change does so."
+    },
+    {
+      "id": "AS-061",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 4,
+      "text": "Where proof is possible, it is not dispensed with [E-002]."
+    },
+    {
+      "id": "AS-062",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 14,
+      "text": "The objections to E-002 and E-047 are upheld only as to application."
+    },
+    {
+      "id": "AS-063",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-005-s0",
+      "number": 2,
+      "text": "The Supreme Court has said an employer has no legitimate interest in blocking a former employee from joining a competitor merely because it is a competitor [E-020]."
+    },
+    {
+      "id": "AS-064",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 4,
+      "text": "The contrary passage that proof of loss is not needed in every case is weakly verified and sits in the same paragraph as E-009, so it does not settle the point."
+    },
+    {
+      "id": "AS-065",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 8,
+      "text": "A 2025 Supreme Court judgment describes proof of actual loss as a sine qua non for invoking Section 74 [E-020], which sits uneasily with the High Court reading."
+    },
+    {
+      "id": "AS-066",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 8,
+      "text": "A fiduciary relation of active confidence can shift the burden [E-015], but the facts do not show such a relation or an unconscionable gift."
+    },
+    {
+      "id": "AS-067",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 5,
+      "text": "Some High Court decisions read the principle more broadly, holding that the aggrieved party need not prove actual loss in every case of breach [E-009]."
+    },
+    {
+      "id": "AS-068",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 2,
+      "text": "Mere close relation is insufficient [E-017], the challenger must plead and prove dominance and unfair advantage with particulars [E-003][E-005], and any shift of the onus requires a prima facie case [E-012]."
+    },
+    {
+      "id": "AS-069",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 6,
+      "text": "Looking after an elderly person does not per se establish dominance [E-018]."
+    },
+    {
+      "id": "AS-070",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 3,
+      "text": "However, a mere rise in price that makes a contract more expensive is not frustration, according to the Supreme Court's report of Chitty and Treitel [E-012], and hardship or material loss alone is insufficient [E-010]."
+    },
+    {
+      "id": "AS-071",
+      "experiment": "juris_full-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 8,
+      "text": "Deduction without proof of loss was held impermissible [E-030], and the claimant must demonstrate the sum [E-035]."
+    },
+    {
+      "id": "AS-072",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 8,
+      "text": "A fiduciary relation of active confidence can shift the burden [E-015], but the facts do not show such a relation or an unconscionable gift."
+    },
+    {
+      "id": "AS-073",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-009-s0",
+      "number": 5,
+      "text": "Some High Court decisions state that the aggrieved party is not required to prove actual loss in every case of breach [E-009]."
+    },
+    {
+      "id": "AS-074",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 1,
+      "text": "The evidence indicates that merely being closely related and old does not raise a presumption of undue influence [E-006]."
+    },
+    {
+      "id": "AS-075",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 7,
+      "text": "The clause's wording, whether the change was foreseeable, and whether fuel price risk was allocated are not in evidence [E-013]."
+    },
+    {
+      "id": "AS-076",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 6,
+      "text": "Looking after an elderly person does not per se establish dominance [E-018]."
+    },
+    {
+      "id": "AS-077",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-003-s0",
+      "number": 2,
+      "text": "It also states that a voidable agreement is not lawful for the purposes of Order XXIII Rule 3 Explanation [E-001]."
+    },
+    {
+      "id": "AS-078",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 2,
+      "text": "Under Indian law, frustration is treated as a special case of supervening impossibility governed by section 56 [E-002][E-003]."
+    },
+    {
+      "id": "AS-079",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 4,
+      "text": "A presumption arises only where dominance and an unconscionable transaction are both established [E-012]."
+    },
+    {
+      "id": "AS-080",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-007-s0",
+      "number": 3,
+      "text": "An untoward change that totally upsets the foundation of the bargain can qualify [E-009]."
+    },
+    {
+      "id": "AS-081",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 5,
+      "text": "The party alleging undue influence must plead particulars and prove it [E-008] [E-001]."
+    },
+    {
+      "id": "AS-082",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-003-s0",
+      "number": 3,
+      "text": "Against this, a headnote summary of one decision says that where fraud is alleged its particulars must be pleaded, and it treats a plea that omits what was represented, who made it and when as vague [E-005]."
+    },
+    {
+      "id": "AS-083",
+      "experiment": "b2-dev-n5-s1-haiku55",
+      "run": "JE-003-s0",
+      "number": 7,
+      "text": "The section 19 exception bars relief where the party had means of discovering the truth with ordinary diligence [E-003]."
+    },
+    {
+      "id": "AS-084",
+      "experiment": "b1-dev-n5-s1-haiku55",
+      "run": "JE-001-s0",
+      "number": 4,
+      "text": "A presumption arises only where dominance and an unconscionable transaction are both established [E-012]."
+    }
+  ]
+}

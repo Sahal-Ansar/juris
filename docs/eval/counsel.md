@@ -40,3 +40,17 @@ counts:
 - **What reached the record is clean:** 61 claims (27 for A, 34 for B) with 65 citations, all
   passing invariants 1-2. Every item has claims; 51 of 60 counsel outputs needed a repair.
 - **Cost:** about 57,500 tokens per case for S0-S2 (30 issues, 60 counsel calls plus repairs).
+
+## Result on Claude Opus 5.5 (Juris-Eval dev, 18 items, 2026-11-25)
+
+Same command, same 28,000-character evidence cut, effort `high`.
+
+| | citations | failing existence or quote | validity |
+|---|---|---|---|
+| first outputs | 949 | 6 | 0.994 |
+| **after the one repair** (7.5's measure) | 949 | 0 | **1.000** |
+
+- **The bar of at least 0.95 is met**, on every item. 6 outputs needed a repair.
+- The record holds 586 claims (291 for A, 295 for B) over 53 issues.
+- Cost: about 99,800 tokens per case for S0-S2.
+- Validity says the quote is exact, not that it supports the claim; support is measured at S4.

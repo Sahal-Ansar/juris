@@ -13,6 +13,7 @@ from juris.llm.cost import CallRecord, CostLedger, cost_usd
 from juris.llm.errors import (
     ProviderError,
     RefusalError,
+    SpendCapReached,
     StructuredOutputError,
     TransientProviderError,
 )
@@ -20,6 +21,7 @@ from juris.llm.providers.anthropic import AnthropicProvider
 from juris.llm.providers.base import Provider
 from juris.llm.providers.openai_compat import OpenAICompatProvider
 from juris.llm.schema import output_schema
+from juris.llm.spend import SpendGuard
 from juris.llm.types import ChatMessage, LLMResult, ProviderRequest, ProviderResponse, Usage
 
 REPAIR_PROMPT = (
@@ -43,6 +45,7 @@ class LLMGateway:
         retry_base_delay: float = 1.0,
         retry_max_delay: float = 60.0,
         ledger: CostLedger | None = None,
+        guard: SpendGuard | None = None,
         sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
     ) -> None:
         self._providers = dict(providers)
@@ -55,6 +58,8 @@ class LLMGateway:
         self._retry_max_delay = retry_max_delay
         self._sleep = sleep
         self.ledger = ledger or CostLedger()
+        self._guard = guard
+        self.spend_refused: str | None = None  # why a call was refused, if one was
 
     @property
     def prices(self) -> Mapping[str, TokenPrice]:
@@ -75,6 +80,7 @@ class LLMGateway:
             cache_mode=settings.llm_cache,
             max_concurrency=settings.llm_max_concurrency,
             max_retries=settings.llm_max_retries,
+            guard=SpendGuard.from_settings(settings),
         )
 
     @overload
@@ -197,7 +203,7 @@ class LLMGateway:
         for attempt in range(self._max_retries + 1):
             try:
                 async with self._semaphore:
-                    response = await provider.complete(request)
+                    response = await self._send(provider, request)
             except TransientProviderError as exc:
                 if attempt == self._max_retries:
                     raise
@@ -208,6 +214,30 @@ class LLMGateway:
                 raise RefusalError(f"{request.model.name} declined the request")
             return response
         raise AssertionError("unreachable")
+
+    async def _send(self, provider: Provider, request: ProviderRequest) -> ProviderResponse:
+        """One attempt. A paid one must fit the spending caps first (``juris.llm.spend``)."""
+        if not getattr(provider, "paid", False):
+            return await provider.complete(request)
+        limit = getattr(provider, "max_output_tokens", None)
+        try:
+            if self._guard is None:
+                raise SpendCapReached(f"{provider.name} is paid and this gateway has no cap")
+            guard = self._guard
+            row = await guard.reserve(request, limit(request) if limit else request.max_tokens)
+        except SpendCapReached as exc:
+            self.spend_refused = str(exc)
+            raise
+        try:
+            response = await provider.complete(request)
+        except (TransientProviderError, ProviderError) as exc:
+            guard.failed(row, billed=exc.billed)
+            raise
+        except BaseException:  # cancelled, or an error nobody expected: it may have been billed
+            guard.failed(row, billed=True)
+            raise
+        guard.settle(row, request, response.input_tokens, response.output_tokens)
+        return response
 
     def _record(
         self, request: ProviderRequest, response: ProviderResponse, *, cached: bool

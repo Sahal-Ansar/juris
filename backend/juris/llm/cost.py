@@ -18,7 +18,11 @@ def cost_usd(
     price = prices.get(model_name)
     if price is None:
         return None
-    return (input_tokens * price.input + output_tokens * price.output) / 1_000_000
+    rate_in, rate_out = price.input, price.output
+    if price.long_above is not None and input_tokens > price.long_above:
+        assert price.long_input is not None and price.long_output is not None
+        rate_in, rate_out = price.long_input, price.long_output
+    return (input_tokens * rate_in + output_tokens * rate_out) / 1_000_000
 
 
 class CallRecord(BaseModel):

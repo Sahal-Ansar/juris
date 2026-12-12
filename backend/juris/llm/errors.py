@@ -2,19 +2,33 @@
 
 
 class LLMError(Exception):
-    """Base class for gateway errors."""
+    """Base class for gateway errors. ``billed``: the failed call may still be charged, because the
+    provider had started answering."""
+
+    billed: bool = False
+
+
+class SpendCapReached(LLMError):
+    """A paid call was refused: it could pass a spending cap (``juris.llm.spend``)."""
 
 
 class ProviderError(LLMError):
     """A non-retryable provider failure (bad request, auth, missing key)."""
 
+    def __init__(self, message: str, *, billed: bool = False) -> None:
+        super().__init__(message)
+        self.billed = billed
+
 
 class TransientProviderError(LLMError):
     """A retryable failure: rate limit, 5xx, timeout, connection error."""
 
-    def __init__(self, message: str, retry_after: float | None = None) -> None:
+    def __init__(
+        self, message: str, retry_after: float | None = None, *, billed: bool = False
+    ) -> None:
         super().__init__(message)
         self.retry_after = retry_after
+        self.billed = billed
 
 
 class RefusalError(LLMError):

@@ -135,7 +135,7 @@ async def run(
 def test_the_profile_and_registry() -> None:
     assert SYSTEMS["b2"] is B2System
     params = load_profile("b2").baseline
-    assert params.max_rounds == 8 and params.target_tokens == 170000
+    assert params.max_rounds == 11 and params.target_tokens == 221000
     assert (params.follow_up_queries, params.follow_up_k, params.revise_evidence_k) == (3, 8, 12)
     b1 = load_profile("b1").baseline
     same = ("queries", "max_queries", "evidence_k", "rerank", "repair_quotes")

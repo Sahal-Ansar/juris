@@ -72,7 +72,7 @@ def reply(prompt: str, agent: str, body: str) -> Any:
     if prompt == "cross_examiner":
         return {"objections": [{"type": "logical_gap", "target_id": "C-001", "text": "A gap.",
                                 "severity": "medium"}]}  # fmt: skip
-    if prompt == "counsel_reply":
+    if prompt in ("counsel_reply", "counsel_reply_v2"):
         ids = sorted({i for i in ID.findall(body) if i.startswith("O-")})
         return {"replies": [{"objection_id": i, "stance": "maintain", "response": "It holds."}
                             for i in ids]}  # fmt: skip
@@ -85,7 +85,9 @@ def reply(prompt: str, agent: str, body: str) -> Any:
              "cited_ids": ["C-001"]}
             for p in positions.group(1).split(",")
         ]}  # fmt: skip
-    if prompt == "judge":
+    if prompt == "judge_review":
+        return {"problems": []}
+    if prompt in ("judge", "judge_plain"):
         labels = sorted(set(re.findall(r"\b(U\d+):", body)))
         return {
             "issues": [
@@ -161,6 +163,26 @@ async def test_juris_full_runs_end_to_end(tmp_path: Path) -> None:
     }  # fmt: skip
     assert len(view["jury_ballots"]) == 3 and view["objections"]
     assert view["analysis"]["created_by"]["stage"] == "S10"
+
+
+async def test_juris_v2_runs_end_to_end_with_the_revision(tmp_path: Path) -> None:
+    view, model = await run("juris_v2", tmp_path)
+    assert view["analysis"] is not None and view["status"] == "completed"
+    assert prompts(model) == {
+        "issue_framer",
+        "counsel",
+        "precedent_analyst",
+        "verifier_entailment",
+        "counsel_search",
+        "counsel_rebuttal",
+        "cross_examiner",
+        "counsel_reply_v2",
+        "juror",
+        "judge_plain",
+        "judge_review",
+    }  # fmt: skip  (a sound draft is not revised, and no sentence needs a repair)
+    limitations = view["analysis"]["limitations"]
+    assert not any(x.startswith(("Assumed:", "Record check:", "Treatment of")) for x in limitations)
 
 
 @pytest.mark.parametrize("name", ABLATIONS)

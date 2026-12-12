@@ -21,7 +21,7 @@ from juris.verify.entailment import ClaimEvidencePair, EntailmentJudge
 from juris.verify.verifier import ViewEvidence, check_citation, chunk_text
 
 
-def _invalid_reason(view: CaseView, citation: Citation) -> str | None:
+def invalid_reason(view: CaseView, citation: Citation) -> str | None:
     """The deterministic checks, cheapest first (IDEA_final §6.1 checks 1-2)."""
     failure = check_citation(ViewEvidence(view), citation)
     return failure[1] if failure is not None else None
@@ -37,7 +37,7 @@ def citation_validity(view: CaseView) -> MetricResult:
     invalid = [
         {"claim_id": c.claim_id, "evidence_id": c.evidence_id, "reason": reason, "quote": c.quote}
         for c in citations
-        if (reason := _invalid_reason(view, c)) is not None
+        if (reason := invalid_reason(view, c)) is not None
     ]
     unknown = sum(1 for i in invalid if i["reason"] == "unknown evidence")
     refs = analysis_refs(view.analysis) if view.analysis is not None else []
@@ -67,7 +67,7 @@ async def citation_faithfulness(
     outcomes: list[str] = []
     pending: list[tuple[int, ClaimEvidencePair]] = []
     for citation in argument_citations(view):
-        if _invalid_reason(view, citation) is not None:
+        if invalid_reason(view, citation) is not None:
             outcomes.append("invalid")
             continue
         result = recorded.get((citation.claim_id, citation.evidence_id))

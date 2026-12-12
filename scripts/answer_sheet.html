@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentence labels</title>
+<style>
+:root { --bg: #fbfaf8; --fg: #1d1d1b; --muted: #66635c; --line: #dcd8cf; --card: #fff; --on: #1f5a8a; --on-fg: #fff; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #191a1c; --fg: #e9e7e2; --muted: #a09c93; --line: #3a3b3e; --card: #222326; --on: #6fb1e4; --on-fg: #10222f; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 Georgia, serif; }
+main { max-width: 860px; margin: 0 auto; padding: 16px 16px 120px; }
+h1 { font-size: 1.4rem; margin: 8px 0; }
+details.help { color: var(--muted); margin-bottom: 16px; }
+.sentence { font-size: 1.15rem; border-left: 4px solid var(--on); padding: 4px 0 4px 14px; margin: 16px 0; }
+.source { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin: 12px 0; padding: 10px 14px; }
+.source h2 { font: 600 .9rem/1.4 system-ui, sans-serif; margin: 0 0 6px; }
+.source p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+button { font: 500 .9rem/1.3 system-ui, sans-serif; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; cursor: pointer; text-align: left; }
+button:focus-visible { outline: 2px solid var(--on); outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--on); color: var(--on-fg); border-color: var(--on); }
+#labels { display: grid; gap: 8px; }
+#labels small { display: block; opacity: .8; }
+nav { position: fixed; inset: auto 0 0 0; background: var(--card); border-top: 1px solid var(--line); }
+nav div { max-width: 860px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: .9rem system-ui, sans-serif; }
+#progress { margin-right: auto; }
+</style>
+</head>
+<body>
+<main>
+<h1 id="title"></h1>
+<details class="help" open>
+<summary>How to label</summary>
+<p>Label only what the sentence says the law is, or what it says a cited source holds, reports or is limited to. Set aside the facts of the case and how a rule applies to them, the state of the research ("the record does not show"), confidence or weight, and framing: they neither help nor hurt. Read the passages together and judge only from them, not from what you know. A rule given as "the evidence leans to …" is still checked.</p>
+<p>Keys 1 to 5 label, the arrow keys move. Labels are kept in this browser; download them when you are done. You can stop after any number: the first sentences cover every system evenly.</p>
+</details>
+<p class="sentence" id="sentence"></p>
+<div id="labels"></div>
+<div id="sources"></div>
+</main>
+<nav><div>
+<span id="progress"></span>
+<button id="prev">Back</button><button id="next">Next</button><button id="todo">Next unlabelled</button><button id="save">Download labels</button>
+</div></nav>
+<script>
+const ROWS = $rows;
+const LABELS = $labels;
+const STORE = "juris-answer-sheet-" + ROWS.length + "-" + (ROWS.length ? ROWS[0].text.length : 0);
+let labels = {};
+try { labels = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { labels = {}; }
+let at = 0;
+const el = (id) => document.getElementById(id);
+function show() {
+  const row = ROWS[at];
+  el("title").textContent = "Sentence " + (at + 1) + " of $count (" + row.id + ")";
+  el("sentence").textContent = row.text;
+  el("labels").replaceChildren(...LABELS.map(([name, hint], i) => {
+    const b = document.createElement("button");
+    b.setAttribute("aria-pressed", String(labels[row.id] === name));
+    b.append((i + 1) + ". " + name.replaceAll("_", " "));
+    const s = document.createElement("small");
+    s.textContent = hint;
+    b.append(s);
+    b.onclick = () => choose(i);
+    return b;
+  }));
+  el("sources").replaceChildren(...row.sources.map((s) => {
+    const d = document.createElement("section");
+    d.className = "source";
+    const h = document.createElement("h2");
+    h.textContent = s.evidence_id + ": " + s.title;
+    const p = document.createElement("p");
+    p.textContent = s.passage;
+    d.append(h, p);
+    return d;
+  }));
+  el("progress").textContent = Object.keys(labels).length + " of $count labelled";
+}
+function choose(i) {
+  const id = ROWS[at].id, name = LABELS[i][0];
+  if (labels[id] === name) delete labels[id]; else labels[id] = name;
+  try { localStorage.setItem(STORE, JSON.stringify(labels)); } catch (e) { /* kept in memory */ }
+  show();
+}
+function move(to) {
+  at = Math.max(0, Math.min(ROWS.length - 1, to));
+  show();
+  scrollTo(0, 0);
+}
+el("prev").onclick = () => move(at - 1);
+el("next").onclick = () => move(at + 1);
+el("todo").onclick = () => {
+  const i = ROWS.findIndex((r) => !(r.id in labels));
+  if (i >= 0) move(i);
+};
+el("save").onclick = () => {
+  const blob = new Blob([JSON.stringify({ labels }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "labels.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const n = Number(e.key);
+  if (n >= 1 && n <= LABELS.length) choose(n - 1);
+  else if (e.key === "ArrowRight") move(at + 1);
+  else if (e.key === "ArrowLeft") move(at - 1);
+});
+show();
+</script>
+</body>
+</html>

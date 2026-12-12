@@ -101,6 +101,52 @@ Status agreement by construction:
 - **Task 2:** the judge is conservative. When it says `supports` it is almost always right, but it misses about half the entailing paragraphs. For a gate this is the safer error: a missed support turns a claim `unsupported`, which the Judge must then say. It does not let a wrong citation through.
 - **Task 4:** questions on the Japanese Civil Code need multi-step application of articles to facts. The 7B model is barely above chance there. This is outside what the verifier is asked to do: check one quoted passage against one claim.
 
+## Results on Claude Opus 5.5 (2026-11-25)
+
+The Juris pairs, prompt v1, batch size 1, effort `high`.
+
+| Metric | Local 7B | Opus 5.5 |
+|---|---|---|
+| **Status agreement** | 0.84 (0.74-0.94) | **0.98** (0.94-1.00) |
+| Status kappa | 0.75 | 0.97 |
+| Label accuracy (4-way) | 0.68 | 0.98 |
+| `supports` precision / recall | 0.90 / 0.95 | 1.00 / 1.00 |
+
+- The one disagreement is VP-043 (gold `partially_supports`, predicted `contradicts`), a claim that
+  drops a knowledge condition; the model's reading is defensible.
+- The two false `verified` on the 7B (VP-026, VP-037, counsel's contentions) are now
+  `does_not_support`.
+- **Read 0.98 with care.** The labels were drafted and checked with Claude models and no lawyer has
+  reviewed them, so part of this agreement is a model agreeing with its own family. It becomes
+  evidence only after the human review (10.4).
+- COLIEE and batching were not re-measured on this model.
+
+## Results on Claude Haiku 5.5 (2026-11-25)
+
+The Juris pairs, prompt v1, batch size 1, at two efforts. Results in
+`eval/results/verifier/haiku55-{medium,high}/`.
+
+| Metric | Haiku, medium | Haiku, high | Opus 5.5, high |
+|---|---|---|---|
+| **Status agreement** | 0.84 (0.74-0.94) | **0.94** (0.86-1.00) | 0.98 (0.94-1.00) |
+| Status kappa | 0.74 | 0.91 | 0.97 |
+| Label accuracy (4-way) | 0.80 | 0.94 | 0.98 |
+| `supports` precision / recall | 0.95 / 0.90 | 1.00 / 0.90 | 1.00 / 1.00 |
+| False `verified` | 1 (VP-027) | 0 | 0 |
+| $ per pair (list price) | 0.00022 | 0.00029 | - |
+
+- **High effort is the better checker on these pairs**: the two efforts give a different status on 7
+  pairs, and high agrees with the gold label on 6 of them (exact two-sided p = 0.125, so a signal).
+- Medium's errors are mostly on `partially_supports`: 5 of 9 were called unsupported (dropped
+  conditions and overstatements). Its one false `verified`, VP-027, is a negated claim.
+- High's three errors are all too strict (VP-035 and VP-045 to weak, VP-043 to unsupported).
+- Both efforts recognise 18 of the 20 `supports` pairs here, yet on B1's and B2's own citations the
+  medium verifier calls partial many pairs the high one calls supported (no gold labels there):
+  judging the same answers at high raised strict faithfulness from 0.726 to 0.898 (B1) and 0.810 to 0.876 (B2); see
+  `baselines.md`. These 50 pairs did not predict that.
+- The caution on the Opus figure holds here too: the labels were drafted with Claude models and no
+  lawyer has reviewed them.
+
 ## Limits
 
 - The 50 labels were drafted and checked in this project, but no lawyer has reviewed them (`reviewed_by: null`). The 0.84 figure is provisional until a human review (10.4).

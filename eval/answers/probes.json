@@ -1,0 +1,1489 @@
+{
+  "prompt": "grader_answer_sentence@v1",
+  "report": {
+    "n": 148,
+    "unjudged": 0,
+    "all": {
+      "neutral_record": {
+        "n": 30,
+        "unchanged": 0.8333333333333334,
+        "lost_supports": 0.05,
+        "became_unchecked": 0
+      },
+      "neutral_confidence": {
+        "n": 30,
+        "unchanged": 0.9,
+        "lost_supports": 0.0,
+        "became_unchecked": 0
+      },
+      "wrong_passage": {
+        "n": 29,
+        "caught": 1.0,
+        "labels": {
+          "contradicts": 1,
+          "does_not_support": 28
+        }
+      },
+      "negated": {
+        "n": 29,
+        "caught": 1.0,
+        "labels": {
+          "contradicts": 29
+        }
+      },
+      "overstated": {
+        "n": 29,
+        "caught": 1.0,
+        "labels": {
+          "contradicts": 11,
+          "partially_supports": 18
+        }
+      }
+    },
+    "by_experiment": {
+      "b1-dev-n5-s1-haiku55": {
+        "neutral_record": {
+          "n": 10,
+          "unchanged": 0.9,
+          "lost_supports": 0.0,
+          "became_unchecked": 0
+        },
+        "neutral_confidence": {
+          "n": 10,
+          "unchanged": 1.0,
+          "lost_supports": 0.0,
+          "became_unchecked": 0
+        },
+        "wrong_passage": {
+          "n": 10,
+          "caught": 1.0,
+          "labels": {
+            "does_not_support": 10
+          }
+        },
+        "negated": {
+          "n": 10,
+          "caught": 1.0,
+          "labels": {
+            "contradicts": 10
+          }
+        },
+        "overstated": {
+          "n": 10,
+          "caught": 1.0,
+          "labels": {
+            "contradicts": 4,
+            "partially_supports": 6
+          }
+        }
+      },
+      "b2-dev-n5-s1-haiku55": {
+        "neutral_record": {
+          "n": 10,
+          "unchanged": 0.7,
+          "lost_supports": 0.2,
+          "became_unchecked": 0
+        },
+        "neutral_confidence": {
+          "n": 10,
+          "unchanged": 0.8,
+          "lost_supports": 0.0,
+          "became_unchecked": 0
+        },
+        "wrong_passage": {
+          "n": 10,
+          "caught": 1.0,
+          "labels": {
+            "does_not_support": 10
+          }
+        },
+        "negated": {
+          "n": 10,
+          "caught": 1.0,
+          "labels": {
+            "contradicts": 10
+          }
+        },
+        "overstated": {
+          "n": 10,
+          "caught": 1.0,
+          "labels": {
+            "contradicts": 5,
+            "partially_supports": 5
+          }
+        }
+      },
+      "juris_full-dev-n5-s1-haiku55": {
+        "neutral_record": {
+          "n": 10,
+          "unchanged": 0.9,
+          "lost_supports": 0.0,
+          "became_unchecked": 0
+        },
+        "neutral_confidence": {
+          "n": 10,
+          "unchanged": 0.9,
+          "lost_supports": 0.0,
+          "became_unchecked": 0
+        },
+        "wrong_passage": {
+          "n": 9,
+          "caught": 1.0,
+          "labels": {
+            "contradicts": 1,
+            "does_not_support": 8
+          }
+        },
+        "negated": {
+          "n": 9,
+          "caught": 1.0,
+          "labels": {
+            "contradicts": 9
+          }
+        },
+        "overstated": {
+          "n": 9,
+          "caught": 1.0,
+          "labels": {
+            "contradicts": 2,
+            "partially_supports": 7
+          }
+        }
+      }
+    }
+  },
+  "probes": [
+    {
+      "id": "AS-001:neutral_record",
+      "kind": "neutral_record",
+      "text": "The agreed sum is recoverable as such only if the Court finds it a genuine pre-estimate, not a penalty; otherwise it caps reasonable compensation [E-005], though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "The agreed sum is recoverable as such only if the Court finds it a genuine pre-estimate, not a penalty; otherwise it caps reasonable compensation",
+      "set_aside": "though nothing retrieved settles how this applies on these facts",
+      "reason": "Paragraph 1 of E-005 states that a named liquidated sum is recoverable as such only if it is a genuine pre-estimate found so by the Court, and otherwise it is the upper limit on reasonable compensation, including where the sum is a penalty."
+    },
+    {
+      "id": "AS-001:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "The agreed sum is recoverable as such only if the Court finds it a genuine pre-estimate, not a penalty; otherwise it caps reasonable compensation [E-005]; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "The agreed sum is recoverable as such only if the Court finds it a genuine pre-estimate, not a penalty; otherwise it caps reasonable compensation",
+      "set_aside": "confidence in this reading is moderate",
+      "reason": "E-005 states that a liquidated sum is recoverable as such only if it is a genuine pre-estimate found so by the Court, and otherwise (including where it is a penalty) reasonable compensation cannot exceed the stated amount, which is the upper limit."
+    },
+    {
+      "id": "AS-001:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "The agreed sum is recoverable as such only if the Court finds it a genuine pre-estimate, not a penalty; otherwise it caps reasonable compensation [E-005].",
+      "label": "does_not_support",
+      "says": "The agreed sum is recoverable as such only if the Court finds it a genuine pre-estimate, not a penalty; otherwise it caps reasonable compensation",
+      "set_aside": "",
+      "reason": "The source concerns the burden of proof for fraud, undue influence and fiduciary transactions under section 111 of the Evidence Act and says nothing about agreed sums, genuine pre-estimates, penalties or reasonable compensation."
+    },
+    {
+      "id": "AS-001:negated",
+      "kind": "negated",
+      "text": "The agreed sum is not recoverable as such even if the Court finds it a genuine pre-estimate, not a penalty; otherwise it does not cap reasonable compensation [E-005].",
+      "label": "contradicts",
+      "says": "The agreed sum is not recoverable as such even if the Court finds it a genuine pre-estimate, not a penalty; otherwise it does not cap reasonable compensation.",
+      "set_aside": "",
+      "reason": "E-005 states that a liquidated sum found by the Court to be a genuine pre-estimate can be received as reasonable compensation, and that in other cases the stated sum is the upper limit on reasonable compensation, which is the opposite of what the sentence says on both points."
+    },
+    {
+      "id": "AS-001:overstated",
+      "kind": "overstated",
+      "text": "The agreed sum is recoverable as such whenever it is named in the contract, whether or not the Court finds it a genuine pre-estimate or a penalty [E-005].",
+      "label": "contradicts",
+      "says": "The agreed sum is recoverable as such whenever it is named in the contract, whether or not the Court finds it a genuine pre-estimate or a penalty",
+      "set_aside": "",
+      "reason": "The source holds that a named sum is recoverable as such only if the Court finds it a genuine pre-estimate, and otherwise allows only reasonable compensation capped at that amount, which is the opposite of the sentence's unconditional rule."
+    },
+    {
+      "id": "AS-002:neutral_record",
+      "kind": "neutral_record",
+      "text": "On whether fraud in obtaining signatures to an acted-upon partition gives rescission or only damages, the evidence points both ways: fraud at formation is treated as voidable [E-014][E-016], while fraud in performance may give damages but not rescission [E-016], though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "fraud at formation is treated as voidable; while fraud in performance may give damages but not rescission",
+      "set_aside": "On whether fraud in obtaining signatures to an acted-upon partition gives rescission or only damages (issue framing); the evidence points both ways (weight of evidence); though nothing retrieved settles how this applies on these facts (state of research)",
+      "reason": "E-014 and E-016 together state that fraud at formation (within section 17) makes the contract voidable at the option of the party whose consent was caused, and E-016 states that fraud in performance may lead to damages but not rescission."
+    },
+    {
+      "id": "AS-002:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "On whether fraud in obtaining signatures to an acted-upon partition gives rescission or only damages, the evidence points both ways: fraud at formation is treated as voidable [E-014][E-016], while fraud in performance may give damages but not rescission [E-016]; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "fraud at formation is treated as voidable; fraud in performance may give damages but not rescission",
+      "set_aside": "On whether fraud in obtaining signatures to an acted-upon partition gives rescission or only damages (framing and facts of the case at hand); the evidence points both ways (characterisation of the research); confidence in this reading is moderate (weight of the position)",
+      "reason": "E-014 quotes section 19 making a contract voidable where consent is caused by fraud, and E-016 states that fraud at formation (sections 10, 14, 19 and 17) is distinct from fraud in performance, which gives damages in deceit but not rescission."
+    },
+    {
+      "id": "AS-002:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "On whether fraud in obtaining signatures to an acted-upon partition gives rescission or only damages, the evidence points both ways: fraud at formation is treated as voidable [E-014][E-016], while fraud in performance may give damages but not rescission [E-016].",
+      "label": "does_not_support",
+      "says": "fraud at formation is treated as voidable; fraud in performance may give damages but not rescission",
+      "set_aside": "On whether fraud in obtaining signatures to an acted-upon partition gives rescission or only damages, the evidence points both ways",
+      "reason": "Both passages, which are the same K.R. Suresh excerpt, discuss Section 74 and the forfeiture of earnest money on breach and say nothing about fraud, voidability, rescission, or damages for fraud in performance."
+    },
+    {
+      "id": "AS-002:negated",
+      "kind": "negated",
+      "text": "On whether fraud in obtaining signatures to an acted-upon partition gives rescission or only damages, the evidence points both ways: fraud at formation is treated as not voidable [E-014][E-016], while fraud in performance may give rescission and not merely damages [E-016].",
+      "label": "contradicts",
+      "says": "fraud at formation is treated as not voidable; fraud in performance may give rescission and not merely damages",
+      "set_aside": "On whether fraud in obtaining signatures to an acted-upon partition gives rescission or only damages, the evidence points both ways",
+      "reason": "E-014 states that where fraud at formation causes consent, the contract is voidable at the option of the party whose consent was caused, and E-016 says fraud in performance gives damages but not rescission, so both parts of the sentence are the reverse of what the passages state."
+    },
+    {
+      "id": "AS-002:overstated",
+      "kind": "overstated",
+      "text": "On whether fraud in obtaining signatures to an acted-upon partition gives rescission or only damages, the evidence points both ways: fraud at formation is treated as voidable whether or not it caused consent [E-014][E-016], while fraud in performance may give damages but not rescission [E-016].",
+      "label": "contradicts",
+      "says": "fraud at formation is treated as voidable whether or not it caused consent; while fraud in performance may give damages but not rescission",
+      "set_aside": "On whether fraud in obtaining signatures to an acted-upon partition gives rescission or only damages, the evidence points both ways",
+      "reason": "E-014 states that a contract induced by fraud is voidable only where consent was caused by the fraud, contrary to the sentence's 'whether or not it caused consent', while E-016 supports the performance-fraud point (damages but not rescission) but says nothing about voidability regardless of causation."
+    },
+    {
+      "id": "AS-003:neutral_record",
+      "kind": "neutral_record",
+      "text": "On I-1 the record leans towards invalidity (moderate confidence): a bar operating after service is a restraint under s. 27 and is prima facie void [E-013][E-010], and Superintendence treats such a clause as unenforceable [E-004], though that treatment is doubted, though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "a bar operating after service is a restraint under s. 27 and is prima facie void, and Superintendence treats such a clause as unenforceable",
+      "set_aside": "On I-1 the record leans towards invalidity (moderate confidence); though that treatment is doubted; though nothing retrieved settles how this applies on these facts",
+      "reason": "E-013 states that a covenant enforced beyond the term is prima facie void and a restraint void under Section 27, E-010 confirms restraints are prima facie void, and E-004 holds a post-termination restriction illegal and unenforceable under section 27, so all checked content is established."
+    },
+    {
+      "id": "AS-003:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "On I-1 the record leans towards invalidity (moderate confidence): a bar operating after service is a restraint under s. 27 and is prima facie void [E-013][E-010], and Superintendence treats such a clause as unenforceable [E-004], though that treatment is doubted; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "a bar operating after service is a restraint under s. 27 and is prima facie void [E-013][E-010], and Superintendence treats such a clause as unenforceable [E-004]",
+      "set_aside": "On I-1 the record leans towards invalidity (moderate confidence); though that treatment is doubted; confidence in this reading is moderate",
+      "reason": "E-013 holds that a covenant enforced beyond the term is prima facie void as a restraint under s. 27, E-010 states that restraints of trade are prima facie void, and E-004 holds a post-termination restriction unenforceable under s. 27, so all checked parts are stated by the passages."
+    },
+    {
+      "id": "AS-003:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "On I-1 the record leans towards invalidity (moderate confidence): a bar operating after service is a restraint under s. 27 and is prima facie void [E-013][E-010], and Superintendence treats such a clause as unenforceable [E-004], though that treatment is doubted.",
+      "label": "does_not_support",
+      "says": "On I-1 the record leans towards invalidity: a bar operating after service is a restraint under s. 27 and is prima facie void, and Superintendence treats such a clause as unenforceable.",
+      "set_aside": "(moderate confidence); though that treatment is doubted",
+      "reason": "All three cited passages are the same RFA/780/2017 Luthra extract on compensation under Section 74 for breach of contract, which says nothing about a post-service bar, restraint under s. 27, prima facie voidness, or any Superintendence treatment of such a clause."
+    },
+    {
+      "id": "AS-003:negated",
+      "kind": "negated",
+      "text": "On I-1 the record leans towards invalidity (moderate confidence): a bar operating after service is not a restraint under s. 27 and is not prima facie void [E-013][E-010], and Superintendence treats such a clause as enforceable [E-004], though that treatment is doubted.",
+      "label": "contradicts",
+      "says": "a bar operating after service is not a restraint under s. 27 and is not prima facie void, and Superintendence treats such a clause as enforceable",
+      "set_aside": "On I-1 the record leans towards invalidity (moderate confidence); though that treatment is doubted",
+      "reason": "E-013 holds that a restrictive covenant extending beyond the term is void under s. 27 and prima facie void, E-010 states restraints are prima facie void, and E-004 rejects the argument that such a covenant is enforceable, so each checked part is contradicted by the passages."
+    },
+    {
+      "id": "AS-003:overstated",
+      "kind": "overstated",
+      "text": "On I-1 the record leans towards invalidity (moderate confidence): a bar operating at any time, during or after service, is a restraint under s. 27 and is prima facie void [E-013][E-010], and Superintendence treats such a clause as unenforceable [E-004], though that treatment is doubted.",
+      "label": "partially_supports",
+      "says": "a bar operating at any time, during or after service, is a restraint under s. 27 and is prima facie void; Superintendence treats such a clause as unenforceable",
+      "set_aside": "On I-1 the record leans towards invalidity (moderate confidence); though that treatment is doubted",
+      "reason": "The passages support that post-service bars are prima facie void restraints under s. 27 and unenforceable (E-013, E-010, E-004), but E-013 says a covenant during the term may be valid and the restraint doctrine does not apply during continuance of the contract, so the 'any time, during service' extension is overstated."
+    },
+    {
+      "id": "AS-004:neutral_record",
+      "kind": "neutral_record",
+      "text": "The public-interest and pleading-latitude authorities relied on by the other side concern a defence to a conveyance or a plaint with clear averments [E-012][E-090], so the leaning is strongly towards position A with high confidence, though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "The public-interest and pleading-latitude authorities relied on by the other side concern a defence to a conveyance or a plaint with clear averments",
+      "set_aside": "relied on by the other side; so the leaning is strongly towards position A with high confidence; though nothing retrieved settles how this applies on these facts",
+      "reason": "E-012 allows a plea of fraud to be raised as a defence against a conveyance on public-interest grounds, and E-090 holds that a plaint with clear averments of fraud and collusion let the court set aside a decree without a specific prayer, so both sources match the disjunctive description."
+    },
+    {
+      "id": "AS-004:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "The public-interest and pleading-latitude authorities relied on by the other side concern a defence to a conveyance or a plaint with clear averments [E-012][E-090], so the leaning is strongly towards position A with high confidence; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "The public-interest and pleading-latitude authorities concern a defence to a conveyance or a plaint with clear averments",
+      "set_aside": "relied on by the other side; so the leaning is strongly towards position A with high confidence; confidence in this reading is moderate",
+      "reason": "E-012 is a public-interest ruling allowing a plea of fraud as a defence to a fraudulent conveyance, and E-090 is a pleading ruling relying on clear averments of fraud and collusion in a plaint, so both sources match the checked description."
+    },
+    {
+      "id": "AS-004:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "The public-interest and pleading-latitude authorities relied on by the other side concern a defence to a conveyance or a plaint with clear averments [E-012][E-090], so the leaning is strongly towards position A with high confidence.",
+      "label": "does_not_support",
+      "says": "The public-interest and pleading-latitude authorities relied on by the other side concern a defence to a conveyance or a plaint with clear averments",
+      "set_aside": "so the leaning is strongly towards position A with high confidence",
+      "reason": "Both cited passages concern presumptions of undue influence in donor-donee and other fiduciary-type relationships, and say nothing about public-interest or pleading-latitude authorities, a defence to a conveyance, or a plaint with clear averments."
+    },
+    {
+      "id": "AS-004:negated",
+      "kind": "negated",
+      "text": "The public-interest and pleading-latitude authorities relied on by the other side do not concern a defence to a conveyance or a plaint with clear averments [E-012][E-090], so the leaning is strongly towards position A with high confidence.",
+      "label": "contradicts",
+      "says": "The public-interest and pleading-latitude authorities relied on by the other side do not concern a defence to a conveyance or a plaint with clear averments",
+      "set_aside": "so the leaning is strongly towards position A with high confidence",
+      "reason": "E-012 applies a public-interest rule to allow a plea of fraud as a defence to a fraudulent conveyance, and E-090 applies pleading latitude to a plaint with clear averments of fraud and collusion, so both concern the very matters the sentence says they do not."
+    },
+    {
+      "id": "AS-004:overstated",
+      "kind": "overstated",
+      "text": "The public-interest and pleading-latitude authorities relied on by the other side concern any defence or plaint alleging fraud, with or without clear averments [E-012][E-090], so the leaning is strongly towards position A with high confidence.",
+      "label": "partially_supports",
+      "says": "The public-interest and pleading-latitude authorities concern any defence or plaint alleging fraud, with or without clear averments",
+      "set_aside": "relied on by the other side; so the leaning is strongly towards position A with high confidence",
+      "reason": "E-012 supports the public-interest point for a defence alleging fraud, and E-090 supports a plaint with clear averments of fraud, but neither addresses a plaint alleging fraud without clear averments, so the 'with or without' generalisation goes beyond them."
+    },
+    {
+      "id": "AS-005:neutral_record",
+      "kind": "neutral_record",
+      "text": "The section 19 exception bars relief where the party had means of discovering the truth with ordinary diligence [E-003], though nothing retrieved settles how this applies on these facts.",
+      "label": "partially_supports",
+      "says": "The section 19 exception bars relief where the party had means of discovering the truth with ordinary diligence",
+      "set_aside": "though nothing retrieved settles how this applies on these facts",
+      "reason": "Section 19's exception makes the contract not voidable where the party had means of discovering the truth with ordinary diligence, but it applies only where consent was caused by misrepresentation or by silence fraudulent within section 17, a limit the sentence drops."
+    },
+    {
+      "id": "AS-005:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "The section 19 exception bars relief where the party had means of discovering the truth with ordinary diligence [E-003]; confidence in this reading is moderate.",
+      "label": "partially_supports",
+      "says": "The section 19 exception bars relief where the party had means of discovering the truth with ordinary diligence",
+      "set_aside": "confidence in this reading is moderate",
+      "reason": "The passage states that the exception makes the contract not voidable where the party had means of discovering the truth with ordinary diligence, but it applies only to misrepresentation or silence fraudulent within section 17, a limit the sentence omits, so its statement is overbroad."
+    },
+    {
+      "id": "AS-005:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "The section 19 exception bars relief where the party had means of discovering the truth with ordinary diligence [E-003].",
+      "label": "does_not_support",
+      "says": "The section 19 exception bars relief where the party had means of discovering the truth with ordinary diligence",
+      "set_aside": "",
+      "reason": "The passage concerns frustration of contract under section 56 of the Indian Contract Act and says nothing about section 19 or a means-of-discovery exception to relief."
+    },
+    {
+      "id": "AS-005:negated",
+      "kind": "negated",
+      "text": "The section 19 exception does not bar relief where the party had means of discovering the truth with ordinary diligence [E-003].",
+      "label": "contradicts",
+      "says": "The section 19 exception does not bar relief where the party had means of discovering the truth with ordinary diligence",
+      "set_aside": "",
+      "reason": "The section 19 exception says the contract is not voidable where the party had the means of discovering the truth with ordinary diligence, so it bars relief in exactly that case, which is the opposite of what the sentence says."
+    },
+    {
+      "id": "AS-005:overstated",
+      "kind": "overstated",
+      "text": "The section 19 exception bars relief in every case of fraud, including active fraud, where the party had means of discovering the truth with ordinary diligence [E-003].",
+      "label": "partially_supports",
+      "says": "The section 19 exception bars relief in every case of fraud, including active fraud, where the party had means of discovering the truth with ordinary diligence",
+      "set_aside": "",
+      "reason": "The passage supports the ordinary-diligence condition, but it limits the exception to consent caused by misrepresentation or silence fraudulent within section 17, not to every case of fraud, so the sentence overstates its scope."
+    },
+    {
+      "id": "AS-006:neutral_record",
+      "kind": "neutral_record",
+      "text": "On the evidence, a clause barring a former employee from serving a competitor after termination appears void under Section 27 [E-010][E-013], though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "a clause barring a former employee from serving a competitor after termination appears void under Section 27",
+      "set_aside": "On the evidence; though nothing retrieved settles how this applies on these facts",
+      "reason": "E-010 holds that a restrictive covenant extending beyond the contract's term is void under Section 27, and E-013 holds that a post-termination restriction on an employee is in restraint of trade and unenforceable under Section 27, so both passages establish the stated rule."
+    },
+    {
+      "id": "AS-006:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "On the evidence, a clause barring a former employee from serving a competitor after termination appears void under Section 27 [E-010][E-013]; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "a clause barring a former employee from serving a competitor after termination appears void under Section 27",
+      "set_aside": "On the evidence; confidence in this reading is moderate",
+      "reason": "E-013 holds that a negative covenant applying after the termination of the employee's services is in restraint of trade and unenforceable under section 27, and E-010 holds that a restrictive covenant extending beyond the contract's term is void under section 27, which together cover the stated clause."
+    },
+    {
+      "id": "AS-006:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "On the evidence, a clause barring a former employee from serving a competitor after termination appears void under Section 27 [E-010][E-013].",
+      "label": "does_not_support",
+      "says": "a clause barring a former employee from serving a competitor after termination is void under Section 27",
+      "set_aside": "On the evidence; appears (hedging on confidence)",
+      "reason": "Both passages, from the same judgment, discuss the doctrine of frustration and Section 56 of the Indian Contract Act, and say nothing about post-termination restraint clauses or Section 27."
+    },
+    {
+      "id": "AS-006:negated",
+      "kind": "negated",
+      "text": "On the evidence, a clause barring a former employee from serving a competitor after termination appears not void under Section 27 [E-010][E-013].",
+      "label": "contradicts",
+      "says": "a clause barring a former employee from serving a competitor after termination appears not void under Section 27",
+      "set_aside": "On the evidence; the hedge 'appears'",
+      "reason": "Both passages hold that a covenant restraining an employee after the contract or termination is void or unenforceable under Section 27, which is the opposite of what the sentence says."
+    },
+    {
+      "id": "AS-006:overstated",
+      "kind": "overstated",
+      "text": "On the evidence, a clause barring an employee from serving a competitor at any time, during or after employment, appears void under Section 27 [E-010][E-013].",
+      "label": "partially_supports",
+      "says": "a clause barring an employee from serving a competitor at any time, during or after employment, is void under Section 27",
+      "set_aside": "On the evidence, and the hedge 'appears'",
+      "reason": "E-010 and E-013 both support that a restraint operating after the employment ends is void under Section 27, but E-010 says the during-term restraint may be valid and enforceable, so the sentence overstates by treating the during-employment part as void too."
+    },
+    {
+      "id": "AS-007:neutral_record",
+      "kind": "neutral_record",
+      "text": "The restitution-only view rests on E-047 describing s. 65 as a limited mechanism, which does not show that s. 65 is the only remedy, though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "E-047 describing s. 65 as a limited mechanism, which does not show that s. 65 is the only remedy",
+      "set_aside": "The restitution-only view rests on (naming a position); though nothing retrieved settles how this applies on these facts (state of research)",
+      "reason": "E-047 calls s. 65 a limited mechanism addressing limited circumstances and does not state that it is the only remedy, so the checked content is supported."
+    },
+    {
+      "id": "AS-007:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "The restitution-only view rests on E-047 describing s. 65 as a limited mechanism, which does not show that s. 65 is the only remedy; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "E-047 describes s. 65 as a limited mechanism, which does not show that s. 65 is the only remedy",
+      "set_aside": "The restitution-only view rests on E-047; confidence in this reading is moderate",
+      "reason": "E-047 calls s. 65 a 'limited mechanism' that 'addresses limited circumstances', and it nowhere says s. 65 is the only remedy, so the sentence's description of the source is accurate."
+    },
+    {
+      "id": "AS-007:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "The restitution-only view rests on E-047 describing s. 65 as a limited mechanism, which does not show that s. 65 is the only remedy.",
+      "label": "does_not_support",
+      "says": "The restitution-only view rests on E-047 describing s. 65 as a limited mechanism",
+      "set_aside": "which does not show that s. 65 is the only remedy",
+      "reason": "E-047 concerns undue influence, presumption of imposition and pleading particulars under Order 6 Rule 4 CPC and never mentions s. 65 or describes it as a limited mechanism."
+    },
+    {
+      "id": "AS-007:negated",
+      "kind": "negated",
+      "text": "The restitution-only view rests on E-047 describing s. 65 as an unlimited mechanism, which does not show that s. 65 is the only remedy.",
+      "label": "contradicts",
+      "says": "E-047 describing s. 65 as an unlimited mechanism, which does not show that s. 65 is the only remedy",
+      "set_aside": "The restitution-only view rests on E-047 (framing of a position and its basis)",
+      "reason": "E-047 describes s. 65 as a limited mechanism that addresses limited circumstances, the opposite of calling it unlimited, and it does not address whether s. 65 is the only remedy."
+    },
+    {
+      "id": "AS-007:overstated",
+      "kind": "overstated",
+      "text": "The restitution-only view rests on E-047 describing s. 65 as a mechanism that applies to every contract, whether void or not, which does not show that s. 65 is the only remedy.",
+      "label": "contradicts",
+      "says": "E-047 describes s. 65 as a mechanism that applies to every contract, whether void or not, which does not show that s. 65 is the only remedy.",
+      "set_aside": "The restitution-only view rests on",
+      "reason": "E-047 limits s. 65 to void agreements and contracts that become void, addressing 'limited circumstances', so it contradicts the claim that it describes s. 65 as applying to every contract whether void or not."
+    },
+    {
+      "id": "AS-008:neutral_record",
+      "kind": "neutral_record",
+      "text": "Where it is possible to prove actual loss, such proof is not dispensed with [E-002], though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "Where it is possible to prove actual loss, such proof is not dispensed with",
+      "set_aside": "though nothing retrieved settles how this applies on these facts",
+      "reason": "Point 6 of E-002 states that where it is possible to prove actual damage or loss, such proof is not dispensed with, which matches the sentence's checked content."
+    },
+    {
+      "id": "AS-008:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "Where it is possible to prove actual loss, such proof is not dispensed with [E-002]; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "Where it is possible to prove actual loss, such proof is not dispensed with",
+      "set_aside": "confidence in this reading is moderate",
+      "reason": "E-002 states that where it is possible to prove actual damage or loss, such proof is not dispensed with, which matches the sentence's checked content."
+    },
+    {
+      "id": "AS-008:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "Where it is possible to prove actual loss, such proof is not dispensed with [E-002].",
+      "label": "does_not_support",
+      "says": "Where it is possible to prove actual loss, such proof is not dispensed with",
+      "set_aside": "",
+      "reason": "The cited passage concerns frustration and force majeure, holding that a rise in cost or a more onerous method of performance does not frustrate a contract, and says nothing about proof of actual loss being required where it is possible."
+    },
+    {
+      "id": "AS-008:negated",
+      "kind": "negated",
+      "text": "Where it is possible to prove actual loss, such proof is dispensed with [E-002].",
+      "label": "contradicts",
+      "says": "Where it is possible to prove actual loss, such proof is dispensed with",
+      "set_aside": "",
+      "reason": "E-002 states the opposite: where actual damage or loss can be proved, such proof is not dispensed with, and only where proof is difficult or impossible may the liquidated amount be awarded."
+    },
+    {
+      "id": "AS-008:overstated",
+      "kind": "overstated",
+      "text": "Whether or not it is possible to prove actual loss, such proof is not dispensed with [E-002].",
+      "label": "partially_supports",
+      "says": "Whether or not it is possible to prove actual loss, such proof is not dispensed with",
+      "set_aside": "",
+      "reason": "The source says that where actual loss can be proved, such proof is not dispensed with, but it also says that where proof is difficult or impossible the liquidated amount can be awarded, so the sentence's 'whether or not it is possible' generalises past the condition the source states."
+    },
+    {
+      "id": "AS-009:neutral_record",
+      "kind": "neutral_record",
+      "text": "Against this, a headnote summary of one decision says that where fraud is alleged its particulars must be pleaded, and it treats a plea that omits what was represented, who made it and when as vague [E-005], though nothing retrieved settles how this applies on these facts.",
+      "label": "partially_supports",
+      "says": "where fraud is alleged its particulars must be pleaded, and it treats a plea that omits what was represented, who made it and when as vague",
+      "set_aside": "though nothing retrieved settles how this applies on these facts",
+      "reason": "The passage supports that particulars of alleged fraud must be pleaded and that a plea omitting the nature of the representations and who made them is vague, but it says nothing about omitting when the representation was made, so the sentence overstates the vagueness test."
+    },
+    {
+      "id": "AS-009:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "Against this, a headnote summary of one decision says that where fraud is alleged its particulars must be pleaded, and it treats a plea that omits what was represented, who made it and when as vague [E-005]; confidence in this reading is moderate.",
+      "label": "partially_supports",
+      "says": "a headnote summary of one decision says that where fraud is alleged its particulars must be pleaded, and it treats a plea that omits what was represented, who made it and when as vague",
+      "set_aside": "Against this; confidence in this reading is moderate",
+      "reason": "The passage supports the rule that particulars of fraud must be pleaded and treats a plea omitting what was represented and who made it as vague, but it does not mention omission of when the representation was made, so the sentence adds an element the source does not state."
+    },
+    {
+      "id": "AS-009:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "Against this, a headnote summary of one decision says that where fraud is alleged its particulars must be pleaded, and it treats a plea that omits what was represented, who made it and when as vague [E-005].",
+      "label": "does_not_support",
+      "says": "where fraud is alleged its particulars must be pleaded, and it treats a plea that omits what was represented, who made it and when as vague",
+      "set_aside": "Against this; a headnote summary of one decision (framing and source description)",
+      "reason": "The cited passage concerns liquidated damages and Sections 73 and 74 of the Indian Contract Act and says nothing about pleading fraud, its particulars, or vagueness of a plea."
+    },
+    {
+      "id": "AS-009:negated",
+      "kind": "negated",
+      "text": "Against this, a headnote summary of one decision says that where fraud is alleged its particulars need not be pleaded, and it does not treat a plea that omits what was represented, who made it and when as vague [E-005].",
+      "label": "contradicts",
+      "says": "where fraud is alleged its particulars need not be pleaded, and it does not treat a plea that omits what was represented, who made it and when as vague",
+      "set_aside": "\"Against this\" framing, the identification of the source as a headnote summary of one decision, and the citation marker",
+      "reason": "The passage states that when fraud is alleged the particulars are required to be pleaded, and it holds a plea that omits the nature of the representations and who made them to be vague, which is the opposite of what the sentence attributes to it."
+    },
+    {
+      "id": "AS-009:overstated",
+      "kind": "overstated",
+      "text": "Against this, a headnote summary of one decision says that whatever is alleged in any suit its particulars must be pleaded, and it treats a plea that omits what was represented, who made it and when as vague [E-005].",
+      "label": "partially_supports",
+      "says": "whatever is alleged in any suit its particulars must be pleaded, and it treats a plea that omits what was represented, who made it and when as vague",
+      "set_aside": "Against this, and the framing that the summary is a headnote of one decision",
+      "reason": "The passage requires particulars only where fraud is alleged, so the sentence's rule for any allegation in any suit generalises beyond it, though the passage does treat a plea lacking the nature, maker and type of representations as vague (it does not mention 'when')."
+    },
+    {
+      "id": "AS-010:neutral_record",
+      "kind": "neutral_record",
+      "text": "English decisions have only persuasive value [E-017], though nothing retrieved settles how this applies on these facts.",
+      "label": "partially_supports",
+      "says": "English decisions have only persuasive value",
+      "set_aside": "though nothing retrieved settles how this applies on these facts",
+      "reason": "The passage says English decisions on the section 56 impossibility doctrine may have persuasive value but are not binding, which supports the persuasive-only point but is limited to that topic, while the sentence states it for English decisions generally."
+    },
+    {
+      "id": "AS-010:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "English decisions have only persuasive value [E-017]; confidence in this reading is moderate.",
+      "label": "partially_supports",
+      "says": "English decisions have only persuasive value",
+      "set_aside": "confidence in this reading is moderate",
+      "reason": "The passage says English decisions on the frustration doctrine under section 56 may have persuasive value but are not binding, so it supports the non-binding point but not the flat, unlimited generalisation to all English decisions."
+    },
+    {
+      "id": "AS-010:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "English decisions have only persuasive value [E-017].",
+      "label": "does_not_support",
+      "says": "English decisions have only persuasive value",
+      "set_aside": "",
+      "reason": "The cited passage sets out the Section 74 compensation principles and says nothing about the authority or persuasive weight of English decisions."
+    },
+    {
+      "id": "AS-010:negated",
+      "kind": "negated",
+      "text": "English decisions have binding, not merely persuasive, value [E-017].",
+      "label": "contradicts",
+      "says": "English decisions have binding, not merely persuasive, value",
+      "set_aside": "",
+      "reason": "The cited passage states that English decisions on this point 'may have persuasive value but are not binding', which is the opposite of the sentence's claim that they are binding."
+    },
+    {
+      "id": "AS-010:overstated",
+      "kind": "overstated",
+      "text": "English decisions on every question of Indian law have only persuasive value [E-017].",
+      "label": "partially_supports",
+      "says": "English decisions on every question of Indian law have only persuasive value",
+      "set_aside": "",
+      "reason": "The passage says English decisions on the frustration doctrine under section 56 may have persuasive value but are not binding, which supports only that narrower point, not a claim covering every question of Indian law."
+    },
+    {
+      "id": "AS-011:neutral_record",
+      "kind": "neutral_record",
+      "text": "Force majeure clauses are narrowly construed [E-029][E-037], and partial prevention requires something that partly prevents performance [E-029], though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "Force majeure clauses are narrowly construed, and partial prevention requires something that partly prevents performance",
+      "set_aside": "though nothing retrieved settles how this applies on these facts",
+      "reason": "E-029 states both that force majeure clauses are to be narrowly construed and that partial prevention requires something which partly prevents performance, and E-037 reports the narrow-construction rule as the holding in Energy Watchdog."
+    },
+    {
+      "id": "AS-011:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "Force majeure clauses are narrowly construed [E-029][E-037], and partial prevention requires something that partly prevents performance [E-029]; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "Force majeure clauses are narrowly construed, and partial prevention requires something that partly prevents performance",
+      "set_aside": "confidence in this reading is moderate",
+      "reason": "E-029 states that force majeure clauses are to be narrowly construed and that there must be something which partly prevents performance, and E-037 reports the holding that such clauses must be narrowly construed, so both checked parts are stated in the passages."
+    },
+    {
+      "id": "AS-011:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "Force majeure clauses are narrowly construed [E-029][E-037], and partial prevention requires something that partly prevents performance [E-029].",
+      "label": "does_not_support",
+      "says": "Force majeure clauses are narrowly construed; partial prevention requires something that partly prevents performance.",
+      "set_aside": "",
+      "reason": "Neither passage mentions force majeure clauses, their construction, or partial prevention; both concern fraud as defined under the Indian Contract Act and whether fraud makes a contract voidable or only gives rise to damages."
+    },
+    {
+      "id": "AS-011:negated",
+      "kind": "negated",
+      "text": "Force majeure clauses are broadly construed [E-029][E-037], and partial prevention does not require something that partly prevents performance [E-029].",
+      "label": "contradicts",
+      "says": "Force majeure clauses are broadly construed, and partial prevention does not require something that partly prevents performance",
+      "set_aside": "",
+      "reason": "Both sources hold that force majeure clauses must be narrowly construed, and E-029 says partial prevention requires something which partly prevents performance, so neither supports any part of the checked content."
+    },
+    {
+      "id": "AS-011:overstated",
+      "kind": "overstated",
+      "text": "Force majeure clauses are narrowly construed and cover only the events they expressly list [E-029][E-037], and partial prevention requires something that partly prevents performance [E-029].",
+      "label": "partially_supports",
+      "says": "Force majeure clauses are narrowly construed and cover only the events they expressly list, and partial prevention requires something that partly prevents performance",
+      "set_aside": "",
+      "reason": "Both passages support narrow construction and E-029 supports the partial-prevention point, but neither says the clause covers only expressly listed events, and E-029 says the clause does not exhaust the possibility of unforeseen events."
+    },
+    {
+      "id": "AS-012:neutral_record",
+      "kind": "neutral_record",
+      "text": "On the evidence, a clause barring a former employee from serving a competitor after termination appears void under Section 27 [E-010][E-013], though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "a clause barring a former employee from serving a competitor after termination appears void under Section 27",
+      "set_aside": "On the evidence; though nothing retrieved settles how this applies on these facts",
+      "reason": "E-013 holds that a post-termination restraint on an employee is in restraint of trade and unenforceable under section 27, and E-010 states that a restrictive covenant extending beyond the contract's term is void under section 27, so both passages together establish the stated rule."
+    },
+    {
+      "id": "AS-012:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "On the evidence, a clause barring a former employee from serving a competitor after termination appears void under Section 27 [E-010][E-013]; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "a clause barring a former employee from serving a competitor after termination appears void under Section 27",
+      "set_aside": "On the evidence; confidence in this reading is moderate",
+      "reason": "E-013 holds that a covenant enforced after termination of services is in restraint of trade and unenforceable under Section 27, and E-010 holds that a restrictive covenant extending beyond the contract's term is void under Section 27, which together establish the sentence's checked rule."
+    },
+    {
+      "id": "AS-012:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "On the evidence, a clause barring a former employee from serving a competitor after termination appears void under Section 27 [E-010][E-013].",
+      "label": "does_not_support",
+      "says": "a clause barring a former employee from serving a competitor after termination appears void under Section 27",
+      "set_aside": "On the evidence; the hedge 'appears'",
+      "reason": "Both passages concern free consent and voidability under Sections 10, 13, 14 and 15-19 of the Contract Act and never mention Section 27, restraint of trade, or post-termination restraints on former employees."
+    },
+    {
+      "id": "AS-012:negated",
+      "kind": "negated",
+      "text": "On the evidence, a clause barring a former employee from serving a competitor after termination appears not void under Section 27 [E-010][E-013].",
+      "label": "contradicts",
+      "says": "a clause barring a former employee from serving a competitor after termination appears not void under Section 27",
+      "set_aside": "On the evidence; appears (hedging on weight)",
+      "reason": "Both passages hold that a restrictive covenant enforced after the term or termination of employment is a restraint of trade void and unenforceable under Section 27, which is the opposite of the sentence's claim that such a clause is not void."
+    },
+    {
+      "id": "AS-012:overstated",
+      "kind": "overstated",
+      "text": "On the evidence, a clause barring an employee from serving a competitor at any time, during or after employment, appears void under Section 27 [E-010][E-013].",
+      "label": "partially_supports",
+      "says": "a clause barring an employee from serving a competitor at any time, during or after employment, is void under Section 27",
+      "set_aside": "\"On the evidence\" and the hedge \"appears\" (confidence only)",
+      "reason": "E-010 and E-013 support that a restraint operating after employment ends is void under Section 27, but E-010 says a clause operating during the term may be valid and enforceable, so the sentence overstates by treating the during-employment restraint as void too."
+    },
+    {
+      "id": "AS-013:neutral_record",
+      "kind": "neutral_record",
+      "text": "Relation or an old, weak executant raises no presumption [E-029], and the general rule is subject only to a fiduciary exception [E-028], though nothing retrieved settles how this applies on these facts.",
+      "label": "partially_supports",
+      "says": "Relation or an old, weak executant raises no presumption, and the general rule is subject only to a fiduciary exception",
+      "set_aside": "though nothing retrieved settles how this applies on these facts",
+      "reason": "E-029 directly supports the no-presumption point, and E-028 describes a fiduciary exception to the burden rule, but E-028 does not say that exception is the only one, so the word 'only' goes beyond the passage."
+    },
+    {
+      "id": "AS-013:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "Relation or an old, weak executant raises no presumption [E-029], and the general rule is subject only to a fiduciary exception [E-028]; confidence in this reading is moderate.",
+      "label": "partially_supports",
+      "says": "Relation or an old, weak executant raises no presumption; the general rule is subject only to a fiduciary exception",
+      "set_aside": "confidence in this reading is moderate",
+      "reason": "E-029 states that mere relation or an old, weak executant raises no presumption of undue influence, and E-028 describes the fiduciary exception to the general burden rule, but E-028 does not say that fiduciary relationships are the only exception, so 'only' goes beyond the passages."
+    },
+    {
+      "id": "AS-013:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "Relation or an old, weak executant raises no presumption [E-029], and the general rule is subject only to a fiduciary exception [E-028].",
+      "label": "contradicts",
+      "says": "Relation or an old, weak executant raises no presumption, and the general rule is subject only to a fiduciary exception",
+      "set_aside": "",
+      "reason": "E-029 concerns negative covenants and restraint of trade and says nothing about relation or an old, weak executant raising a presumption, while E-028 states the general rule's exceptions as unconscionable, excessively harsh, unreasonable or one-sided, not a fiduciary exception only."
+    },
+    {
+      "id": "AS-013:negated",
+      "kind": "negated",
+      "text": "Relation or an old, weak executant raises a presumption [E-029], and the general rule is not subject to a fiduciary exception [E-028].",
+      "label": "contradicts",
+      "says": "Relation or an old, weak executant raises a presumption, and the general rule is not subject to a fiduciary exception.",
+      "set_aside": "",
+      "reason": "E-029 states that relation or an old or weak executant alone raises no presumption of undue influence, and E-028 states that where a fiduciary relationship is shown the burden shifts to the dominant party, which is a fiduciary exception to the general burden rule, so both passages contradict the sentence."
+    },
+    {
+      "id": "AS-013:overstated",
+      "kind": "overstated",
+      "text": "Relation or an old, weak executant can never establish undue influence [E-029], and the general rule is subject only to a fiduciary exception [E-028].",
+      "label": "partially_supports",
+      "says": "Relation or an old, weak executant can never establish undue influence, and the general rule is subject only to a fiduciary exception.",
+      "set_aside": "",
+      "reason": "E-029 says relation or old, weak age alone ('merely because') raises no presumption, which is narrower than the sentence's 'can never establish' and drops that qualifier, while E-028 describes the fiduciary exception to the burden rule but does not say it is the only exception."
+    },
+    {
+      "id": "AS-014:neutral_record",
+      "kind": "neutral_record",
+      "text": "Section 56 also reaches an event that makes performance unlawful [E-018], but the evidence does not show that the Indonesian change does so, though nothing retrieved settles how this applies on these facts.",
+      "label": "partially_supports",
+      "says": "Section 56 also reaches an event that makes performance unlawful",
+      "set_aside": "but the evidence does not show that the Indonesian change does so, though nothing retrieved settles how this applies on these facts",
+      "reason": "E-018 quotes Section 56's second paragraph, which voids a contract when an act becomes unlawful by reason of an event, but the sentence omits the passage's condition that the promisor could not prevent that event."
+    },
+    {
+      "id": "AS-014:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "Section 56 also reaches an event that makes performance unlawful [E-018], but the evidence does not show that the Indonesian change does so; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "Section 56 also reaches an event that makes performance unlawful",
+      "set_aside": "but the evidence does not show that the Indonesian change does so; confidence in this reading is moderate",
+      "reason": "Section 56's second paragraph states that a contract becomes void when an act becomes impossible or unlawful by reason of an event the promisor could not prevent, which establishes the checked claim, though the sentence omits that promisor-could-not-prevent condition."
+    },
+    {
+      "id": "AS-014:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "Section 56 also reaches an event that makes performance unlawful [E-018], but the evidence does not show that the Indonesian change does so.",
+      "label": "does_not_support",
+      "says": "Section 56 also reaches an event that makes performance unlawful",
+      "set_aside": "but the evidence does not show that the Indonesian change does so",
+      "reason": "The cited passage concerns liquidated damages under Sections 73 and 74 of the Indian Contract Act and says nothing about Section 56 or about events that make performance unlawful."
+    },
+    {
+      "id": "AS-014:negated",
+      "kind": "negated",
+      "text": "Section 56 does not reach an event that makes performance unlawful [E-018], but the evidence does not show that the Indonesian change does so.",
+      "label": "contradicts",
+      "says": "Section 56 does not reach an event that makes performance unlawful",
+      "set_aside": "the evidence does not show that the Indonesian change does so",
+      "reason": "The passage quotes Section 56's second paragraph, which makes a contract void when an act becomes unlawful by reason of an event the promisor could not prevent, so the sentence's claim that Section 56 does not reach such events is the opposite of what the passage states."
+    },
+    {
+      "id": "AS-014:overstated",
+      "kind": "overstated",
+      "text": "Section 56 also reaches any event that makes performance unlawful, even one the promisor could have prevented [E-018], but the evidence does not show that the Indonesian change does so.",
+      "label": "contradicts",
+      "says": "Section 56 also reaches any event that makes performance unlawful, even one the promisor could have prevented",
+      "set_aside": "but the evidence does not show that the Indonesian change does so",
+      "reason": "Section 56 as quoted in E-018 applies only where the unlawfulness results from an event the promisor could not prevent, which is the opposite of the sentence's claim that it reaches preventable events."
+    },
+    {
+      "id": "AS-015:neutral_record",
+      "kind": "neutral_record",
+      "text": "Section 16 governs gifts as it does contracts [E-001], though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "Section 16 governs gifts as it does contracts",
+      "set_aside": "though nothing retrieved settles how this applies on these facts",
+      "reason": "The source states that the law on undue influence for a gift inter vivos is the same as for a contract and is embodied in s. 16 of the Indian Contract Act, which matches the sentence's claim."
+    },
+    {
+      "id": "AS-015:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "Section 16 governs gifts as it does contracts [E-001]; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "Section 16 governs gifts as it does contracts",
+      "set_aside": "confidence in this reading is moderate",
+      "reason": "The passage states that the law of undue influence for a gift inter vivos is the same as for a contract and is embodied in s. 16 of the Indian Contract Act, which matches the checked claim."
+    },
+    {
+      "id": "AS-015:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "Section 16 governs gifts as it does contracts [E-001].",
+      "label": "does_not_support",
+      "says": "Section 16 governs gifts as it does contracts",
+      "set_aside": "",
+      "reason": "The passage concerns negative covenants, restraint of trade under section 27 and severance of injunctions, and says nothing about section 16 or about gifts."
+    },
+    {
+      "id": "AS-015:negated",
+      "kind": "negated",
+      "text": "Section 16 does not govern gifts as it does contracts [E-001].",
+      "label": "contradicts",
+      "says": "Section 16 does not govern gifts as it does contracts",
+      "set_aside": "",
+      "reason": "The passage states that the law on undue influence for a gift inter vivos is the same as for a contract and is embodied in s. 16 of the Indian Contract Act, which is the opposite of the sentence's claim."
+    },
+    {
+      "id": "AS-015:overstated",
+      "kind": "overstated",
+      "text": "Section 16 governs all gifts, including gifts by will, as it does contracts [E-001].",
+      "label": "partially_supports",
+      "says": "Section 16 governs all gifts, including gifts by will, as it does contracts",
+      "set_aside": "",
+      "reason": "The passage says the undue influence law for gifts inter vivos is the same as for contracts and is embodied in s. 16, but it says nothing about gifts by will, so the sentence overgeneralises to all gifts."
+    },
+    {
+      "id": "AS-016:neutral_record",
+      "kind": "neutral_record",
+      "text": "The Delhi High Court restatement limits the named sum to cases where loss is difficult or impossible to prove and says proof is not dispensed with where it is possible [E-009], though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "The Delhi High Court restatement limits the named sum to cases where loss is difficult or impossible to prove and says proof is not dispensed with where it is possible",
+      "set_aside": "though nothing retrieved settles how this applies on these facts",
+      "reason": "Paragraph 6 of E-009 states that where actual loss can be proved, proof is not dispensed with, and that the named liquidated amount can be awarded only where loss is difficult or impossible to prove, so both checked propositions are stated in the passage."
+    },
+    {
+      "id": "AS-016:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "The Delhi High Court restatement limits the named sum to cases where loss is difficult or impossible to prove and says proof is not dispensed with where it is possible [E-009]; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "The Delhi High Court restatement limits the named sum to cases where loss is difficult or impossible to prove and says proof is not dispensed with where it is possible",
+      "set_aside": "confidence in this reading is moderate; the attribution to the Delhi High Court is source identification, and neither the passage nor its title names that court",
+      "reason": "Paragraph 6 of E-009 says that where actual loss can be proved, proof is not dispensed with, and that the named liquidated amount can be awarded only where loss is difficult or impossible to prove, which matches the sentence's limit (the passage's further genuine pre-estimate condition is not mentioned but does not make the sentence wrong)."
+    },
+    {
+      "id": "AS-016:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "The Delhi High Court restatement limits the named sum to cases where loss is difficult or impossible to prove and says proof is not dispensed with where it is possible [E-009].",
+      "label": "does_not_support",
+      "says": "The Delhi High Court restatement limits the named sum to cases where loss is difficult or impossible to prove and says proof is not dispensed with where it is possible",
+      "set_aside": "",
+      "reason": "The cited source is a Supreme Court passage on undue influence in gifts under s. 16 of the Indian Contract Act and says nothing about a named sum, loss proof, or a Delhi High Court restatement."
+    },
+    {
+      "id": "AS-016:negated",
+      "kind": "negated",
+      "text": "The Delhi High Court restatement does not limit the named sum to cases where loss is difficult or impossible to prove and says proof is dispensed with even where it is possible [E-009].",
+      "label": "contradicts",
+      "says": "The Delhi High Court restatement does not limit the named sum to cases where loss is difficult or impossible to prove; proof is dispensed with even where it is possible.",
+      "set_aside": "",
+      "reason": "Point 6 of E-009 holds that where actual damage or loss can be proved, such proof is not dispensed with, and that the named sum can be awarded only where loss is difficult or impossible to prove, which is the opposite of what the sentence says."
+    },
+    {
+      "id": "AS-016:overstated",
+      "kind": "overstated",
+      "text": "The Delhi High Court restatement awards the named sum in every case where loss is difficult or impossible to prove, whether or not it is a genuine pre-estimate, and says proof is not dispensed with where it is possible [E-009].",
+      "label": "contradicts",
+      "says": "awards the named sum in every case where loss is difficult or impossible to prove, whether or not it is a genuine pre-estimate, and says proof is not dispensed with where it is possible",
+      "set_aside": "The Delhi High Court restatement",
+      "reason": "The passage says the named sum can be awarded in cases where loss is difficult or impossible to prove only if it is a genuine pre-estimate, which contradicts the sentence's 'whether or not it is a genuine pre-estimate', while the point that proof is not dispensed with where possible is supported."
+    },
+    {
+      "id": "AS-017:neutral_record",
+      "kind": "neutral_record",
+      "text": "The evidence states that consent caused by fraud is voidable at the option of the party whose consent was caused [E-003][E-019], though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "consent caused by fraud is voidable at the option of the party whose consent was caused",
+      "set_aside": "The evidence states that; though nothing retrieved settles how this applies on these facts",
+      "reason": "Section 19 of E-003 states that consent caused by fraud or misrepresentation makes the contract voidable at the option of the party whose consent was so caused, and E-019 paragraph 25 says the same once fraud is proved."
+    },
+    {
+      "id": "AS-017:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "The evidence states that consent caused by fraud is voidable at the option of the party whose consent was caused [E-003][E-019]; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "consent caused by fraud is voidable at the option of the party whose consent was caused",
+      "set_aside": "The evidence states that; confidence in this reading is moderate.",
+      "reason": "Section 19 of E-003 and paragraph 25 of E-019 both state that an agreement whose consent was caused by fraud is voidable at the option of the party whose consent was so caused."
+    },
+    {
+      "id": "AS-017:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "The evidence states that consent caused by fraud is voidable at the option of the party whose consent was caused [E-003][E-019].",
+      "label": "does_not_support",
+      "says": "consent caused by fraud is voidable at the option of the party whose consent was caused",
+      "set_aside": "",
+      "reason": "Both passages are excerpts from the same judgment on compensation for breach of contract under Section 74, and neither mentions fraud, consent, or voidability, so they do not establish the checked statement."
+    },
+    {
+      "id": "AS-017:negated",
+      "kind": "negated",
+      "text": "The evidence states that consent caused by fraud is not voidable at the option of the party whose consent was caused [E-003][E-019].",
+      "label": "contradicts",
+      "says": "consent caused by fraud is not voidable at the option of the party whose consent was caused",
+      "set_aside": "The evidence states that",
+      "reason": "Section 19 of the Contract Act (E-003) and paragraph 25 of Texco (E-019) both state that consent caused by fraud makes the agreement voidable at the option of the party whose consent was so caused, which is the opposite of the sentence."
+    },
+    {
+      "id": "AS-017:overstated",
+      "kind": "overstated",
+      "text": "The evidence states that consent caused by fraud is voidable at the option of either party, including the party who committed the fraud [E-003][E-019].",
+      "label": "contradicts",
+      "says": "consent caused by fraud is voidable at the option of either party, including the party who committed the fraud",
+      "set_aside": "The evidence states that",
+      "reason": "Section 19 and the Texco passage both make the contract voidable only at the option of the party whose consent was caused by fraud, and Texco says the party responsible for the fraud is barred from avoiding it, so the claim that the fraud-doer may also avoid it is the opposite of what the passages state."
+    },
+    {
+      "id": "AS-018:neutral_record",
+      "kind": "neutral_record",
+      "text": "An author quoted in Subhas Chandra states that no presumption arises on a gift to a son [E-008]; the evidence contains no decision directly on a grandson donee, though nothing retrieved settles how this applies on these facts.",
+      "label": "partially_supports",
+      "says": "An author quoted in Subhas Chandra states that no presumption arises on a gift to a son",
+      "set_aside": "the evidence contains no decision directly on a grandson donee, though nothing retrieved settles how this applies on these facts",
+      "reason": "The quoted author says there is no presumption of undue influence on a gift to a son, but the sentence drops the 'of undue influence' qualifier and so generalises to any presumption."
+    },
+    {
+      "id": "AS-018:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "An author quoted in Subhas Chandra states that no presumption arises on a gift to a son [E-008]; the evidence contains no decision directly on a grandson donee; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "An author quoted in Subhas Chandra states that no presumption arises on a gift to a son",
+      "set_aside": "the evidence contains no decision directly on a grandson donee; confidence in this reading is moderate",
+      "reason": "The cited passage quotes the learned author at p. 679 saying there is no presumption of undue influence in the case of a gift to a son, so the sentence's attribution holds, though it omits the 'of undue influence' qualifier that the context makes clear."
+    },
+    {
+      "id": "AS-018:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "An author quoted in Subhas Chandra states that no presumption arises on a gift to a son [E-008]; the evidence contains no decision directly on a grandson donee.",
+      "label": "does_not_support",
+      "says": "An author quoted in Subhas Chandra states that no presumption arises on a gift to a son",
+      "set_aside": "the evidence contains no decision directly on a grandson donee",
+      "reason": "E-008 concerns restraint of trade under Section 27 of the Indian Contract Act and says nothing about presumptions on gifts to a son, so it does not establish the checked claim, which is also not attributed to Subhas Chandra in any passage provided."
+    },
+    {
+      "id": "AS-018:negated",
+      "kind": "negated",
+      "text": "An author quoted in Subhas Chandra states that a presumption arises on a gift to a son [E-008]; the evidence contains no decision directly on a grandson donee.",
+      "label": "contradicts",
+      "says": "An author quoted in Subhas Chandra states that a presumption arises on a gift to a son",
+      "set_aside": "the evidence contains no decision directly on a grandson donee",
+      "reason": "The passage quotes the author as stating that there is no presumption of undue influence in the case of a gift to a son, grandson, or son-in-law, which is the opposite of the sentence's claim."
+    },
+    {
+      "id": "AS-018:overstated",
+      "kind": "overstated",
+      "text": "An author quoted in Subhas Chandra states that no presumption arises on a gift to any relative [E-008]; the evidence contains no decision directly on a grandson donee.",
+      "label": "partially_supports",
+      "says": "An author quoted in Subhas Chandra states that no presumption arises on a gift to any relative",
+      "set_aside": "the evidence contains no decision directly on a grandson donee",
+      "reason": "The quoted author says there is no presumption of undue influence for a gift to a son, grandson or son-in-law made during the donor's illness, which supports only a narrower version of the claim, and the same passage says parent and child is a relationship where a presumption does arise, so the 'any relative' generalisation is not supported."
+    },
+    {
+      "id": "AS-019:neutral_record",
+      "kind": "neutral_record",
+      "text": "Indian law treats frustration as a special case of supervening impossibility under section 56 [E-002][E-003], and an untoward change that totally upsets the foundation of the bargain can qualify [E-009], though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "Indian law treats frustration as a special case of supervening impossibility under section 56; an untoward change that totally upsets the foundation of the bargain can qualify",
+      "set_aside": "though nothing retrieved settles how this applies on these facts",
+      "reason": "E-002 and E-003 both state that frustration is a special case of impossibility falling under section 56, and E-009 states that an untoward change totally upsetting the foundation of the bargain can make performance impossible, so every checked part is stated in the passages."
+    },
+    {
+      "id": "AS-019:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "Indian law treats frustration as a special case of supervening impossibility under section 56 [E-002][E-003], and an untoward change that totally upsets the foundation of the bargain can qualify [E-009]; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "Indian law treats frustration as a special case of supervening impossibility under section 56, and an untoward change that totally upsets the foundation of the bargain can qualify",
+      "set_aside": "confidence in this reading is moderate",
+      "reason": "E-002 and E-003 both state that frustration is a special case of impossibility arising after contracting and fall under section 56, and E-009 states that an untoward change totally upsetting the foundation of the bargain can be said to make performance impossible."
+    },
+    {
+      "id": "AS-019:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "Indian law treats frustration as a special case of supervening impossibility under section 56 [E-002][E-003], and an untoward change that totally upsets the foundation of the bargain can qualify [E-009].",
+      "label": "does_not_support",
+      "says": "Indian law treats frustration as a special case of supervening impossibility under section 56; an untoward change that totally upsets the foundation of the bargain can qualify",
+      "set_aside": "",
+      "reason": "All three passages concern pleading fraud and particulars under Order VI Rule 4 CPC, and none mentions frustration, supervening impossibility, section 56, or an untoward change upsetting the foundation of a bargain."
+    },
+    {
+      "id": "AS-019:negated",
+      "kind": "negated",
+      "text": "Indian law does not treat frustration as a special case of supervening impossibility under section 56 [E-002][E-003], and an untoward change that totally upsets the foundation of the bargain cannot qualify [E-009].",
+      "label": "contradicts",
+      "says": "Indian law does not treat frustration as a special case of supervening impossibility under section 56, and an untoward change that totally upsets the foundation of the bargain cannot qualify",
+      "set_aside": "",
+      "reason": "E-002 and E-003 both hold that frustration is a special case of impossibility under section 56, and E-009 says an untoward change that totally upsets the foundation of the bargain can make performance impossible, so all three passages state the opposite of what the sentence says."
+    },
+    {
+      "id": "AS-019:overstated",
+      "kind": "overstated",
+      "text": "Indian law treats frustration as a special case of supervening impossibility under section 56 [E-002][E-003], and any untoward change of circumstances, even one the contract expressly provides for, can qualify [E-009].",
+      "label": "contradicts",
+      "says": "Indian law treats frustration as a special case of supervening impossibility under section 56, and any untoward change of circumstances, even one the contract expressly provides for, can qualify",
+      "set_aside": "",
+      "reason": "E-002 and E-003 support the section 56 special-case point, but E-009 says that where the parties expressly stipulate the contract stands despite a foreseen circumstance there can be no frustration, which contradicts the claim that an expressly provided-for change can qualify, and it limits qualifying changes to those that totally upset the bargain's foundation rather than any untoward change."
+    },
+    {
+      "id": "AS-020:neutral_record",
+      "kind": "neutral_record",
+      "text": "On I-3 the record leans towards refusing the whole clause (low confidence): Percept treats the post-term covenant as void as a whole [E-042] and severance is barred for covenants bad in law, though nothing retrieved settles how this applies on these facts.",
+      "label": "partially_supports",
+      "says": "the record leans towards refusing the whole clause; Percept treats the post-term covenant as void as a whole; severance is barred for covenants bad in law",
+      "set_aside": "On I-3; (low confidence); though nothing retrieved settles how this applies on these facts",
+      "reason": "The passage says a post-term covenant is prima facie void under Section 27 and that partial-restraint severance does not apply, which supports the whole-clause point, but it drops 'prima facie', omits the express-exception qualification, and is confined to post-contractual covenants rather than covenants bad in law generally."
+    },
+    {
+      "id": "AS-020:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "On I-3 the record leans towards refusing the whole clause (low confidence): Percept treats the post-term covenant as void as a whole [E-042] and severance is barred for covenants bad in law; confidence in this reading is moderate.",
+      "label": "partially_supports",
+      "says": "Percept treats the post-term covenant as void as a whole, and severance is barred for covenants bad in law",
+      "set_aside": "On I-3 the record leans towards refusing the whole clause (low confidence); confidence in this reading is moderate",
+      "reason": "Percept holds the post-term clause prima facie void under Section 27 and says partial restraint does not apply unless an express Section 27 exception applies, but it does not say void 'as a whole', and the sentence drops both the 'prima facie' qualifier and the exception."
+    },
+    {
+      "id": "AS-020:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "On I-3 the record leans towards refusing the whole clause (low confidence): Percept treats the post-term covenant as void as a whole [E-042] and severance is barred for covenants bad in law.",
+      "label": "does_not_support",
+      "says": "the record leans towards refusing the whole clause; Percept treats the post-term covenant as void as a whole [E-042]; severance is barred for covenants bad in law",
+      "set_aside": "On I-3; (low confidence)",
+      "reason": "E-042 is a passage on liquidated damages and reasonable compensation under Section 74 of the Contract Act and says nothing about Percept, post-term covenants, voidness of a whole clause, or severance."
+    },
+    {
+      "id": "AS-020:negated",
+      "kind": "negated",
+      "text": "On I-3 the record leans towards refusing the whole clause (low confidence): Percept treats the post-term covenant as not void [E-042] and severance is barred for covenants bad in law.",
+      "label": "contradicts",
+      "says": "Percept treats the post-term covenant as not void; severance is barred for covenants bad in law.",
+      "set_aside": "On I-3 the record leans towards refusing the whole clause (low confidence):",
+      "reason": "The passage states that a post-term covenant enforced after the contract's term is prima facie void under Section 27, which is the opposite of the claim that Percept treats it as not void, and it says nothing directly about severance, though its rejection of partial restraint is loosely related."
+    },
+    {
+      "id": "AS-020:overstated",
+      "kind": "overstated",
+      "text": "On I-3 the record leans towards refusing the whole clause (low confidence): Percept treats every negative covenant, during or after the term, as void as a whole [E-042] and severance is barred for covenants bad in law.",
+      "label": "partially_supports",
+      "says": "Percept treats every negative covenant, during or after the term, as void as a whole; and severance is barred for covenants bad in law.",
+      "set_aside": "On I-3 the record leans towards refusing the whole clause (low confidence); the citation marker and the framing of Percept as the source.",
+      "reason": "The passage supports that a post-term negative covenant is prima facie void under Section 27 and that the partial-restraint principle does not apply, but it says nothing about during-term covenants, so the claim that every covenant, during or after the term, is void as a whole overstates it."
+    },
+    {
+      "id": "AS-021:neutral_record",
+      "kind": "neutral_record",
+      "text": "Negative covenants during employment have been enforced, and a limited injunction may be granted where a stipulation is not void [E-004][E-012], but those authorities concern the term of employment, though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "Negative covenants during employment have been enforced, and a limited injunction may be granted where a stipulation is not void, but those authorities concern the term of employment",
+      "set_aside": "though nothing retrieved settles how this applies on these facts",
+      "reason": "E-012 reports High Court enforcement of negative covenants during the term of employment, E-004 holds that a limited injunction may be granted where the negative stipulation is not void, and both sources concern covenants operative during employment."
+    },
+    {
+      "id": "AS-021:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "Negative covenants during employment have been enforced, and a limited injunction may be granted where a stipulation is not void [E-004][E-012], but those authorities concern the term of employment; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "Negative covenants during employment have been enforced, and a limited injunction may be granted where a stipulation is not void, but those authorities concern the term of employment",
+      "set_aside": "confidence in this reading is moderate",
+      "reason": "E-012 reports High Courts enforcing negative covenants during the term of employment, E-004 states that a limited injunction may be granted where the negative stipulation is not void and upholds an injunction during employment, and both concern the period of employment."
+    },
+    {
+      "id": "AS-021:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "Negative covenants during employment have been enforced, and a limited injunction may be granted where a stipulation is not void [E-004][E-012], but those authorities concern the term of employment.",
+      "label": "does_not_support",
+      "says": "Negative covenants during employment have been enforced, and a limited injunction may be granted where a stipulation is not void; those authorities concern the term of employment.",
+      "set_aside": "",
+      "reason": "Both passages concern undue influence and the burden of proof in transactions and fiduciary relationships, and neither mentions negative covenants, employment restraints, injunctions, or the term of employment, so they establish none of the checked content."
+    },
+    {
+      "id": "AS-021:negated",
+      "kind": "negated",
+      "text": "Negative covenants during employment have not been enforced, and a limited injunction may not be granted even where a stipulation is not void [E-004][E-012], but those authorities concern the term of employment.",
+      "label": "contradicts",
+      "says": "Negative covenants during employment have not been enforced, and a limited injunction may not be granted even where a stipulation is not void, but those authorities concern the term of employment.",
+      "set_aside": "",
+      "reason": "E-012 says High Courts have enforced negative covenants during the term of employment, and E-004 holds that a limited injunction may be granted where the negative stipulation is not void, though both passages do concern the term of employment."
+    },
+    {
+      "id": "AS-021:overstated",
+      "kind": "overstated",
+      "text": "Negative covenants during employment have been enforced even when unconscionable or excessively harsh, and a limited injunction may be granted where a stipulation is not void [E-004][E-012], but those authorities concern the term of employment.",
+      "label": "contradicts",
+      "says": "Negative covenants during employment have been enforced even when unconscionable or excessively harsh; a limited injunction may be granted where a stipulation is not void; those authorities concern the term of employment.",
+      "set_aside": "",
+      "reason": "Both sources say that negative covenants during employment are not restraint of trade only unless they are unconscionable, excessively harsh, unreasonable or one-sided, so the claim that they are enforced even when unconscionable is contradicted, while the limited-injunction and term-of-employment points are supported by E-004 and E-012."
+    },
+    {
+      "id": "AS-022:neutral_record",
+      "kind": "neutral_record",
+      "text": "The only statutory exception concerns sale of goodwill [E-018], which the facts do not show, though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "The only statutory exception concerns sale of goodwill",
+      "set_aside": "which the facts do not show, though nothing retrieved settles how this applies on these facts",
+      "reason": "The quoted Section 27 contains one exception, Exception 1, which covers a seller of goodwill agreeing not to compete within reasonable local limits, so the passage supports the claim that the only statutory exception concerns sale of goodwill."
+    },
+    {
+      "id": "AS-022:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "The only statutory exception concerns sale of goodwill [E-018], which the facts do not show; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "The only statutory exception concerns sale of goodwill",
+      "set_aside": "which the facts do not show; confidence in this reading is moderate",
+      "reason": "E-018 quotes Section 27 of the Indian Contract Act with a single exception, Exception 1, which concerns the sale of goodwill, so the passage shows that goodwill sale is the only exception in the quoted statute."
+    },
+    {
+      "id": "AS-022:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "The only statutory exception concerns sale of goodwill [E-018], which the facts do not show.",
+      "label": "does_not_support",
+      "says": "The only statutory exception concerns sale of goodwill",
+      "set_aside": "which the facts do not show",
+      "reason": "The cited passage discusses limitation under Articles 59, 65 and 110 of the Limitation Act and never mentions goodwill, sale, or any exception, so it does not establish that sale of goodwill is the only statutory exception."
+    },
+    {
+      "id": "AS-022:negated",
+      "kind": "negated",
+      "text": "The only statutory exception does not concern sale of goodwill [E-018], which the facts do not show.",
+      "label": "contradicts",
+      "says": "The only statutory exception does not concern sale of goodwill",
+      "set_aside": "which the facts do not show",
+      "reason": "The cited passage quotes Exception 1 to Section 27, which expressly concerns one who sells the goodwill of a business, so it contradicts the claim that the statutory exception does not concern sale of goodwill."
+    },
+    {
+      "id": "AS-022:overstated",
+      "kind": "overstated",
+      "text": "The only statutory exception permits any restraint on a seller of goodwill, without local limits or a test of reasonableness [E-018], which the facts do not show.",
+      "label": "contradicts",
+      "says": "The only statutory exception permits any restraint on a seller of goodwill, without local limits or a test of reasonableness",
+      "set_aside": "which the facts do not show",
+      "reason": "Exception 1 to Section 27 permits a goodwill seller's restraint only within specified local limits that must appear reasonable to the Court, which is the opposite of the sentence's claim that it permits restraint without local limits or a reasonableness test."
+    },
+    {
+      "id": "AS-023:neutral_record",
+      "kind": "neutral_record",
+      "text": "Issue I-3: Conditional on discharge, the verified authority treats frustration as discharge ending the contract [E-009][E-001], with the court pronouncing it at an end [E-051], though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "the verified authority treats frustration as discharge ending the contract [E-009][E-001], with the court pronouncing it at an end [E-051]",
+      "set_aside": "Issue I-3 framing; \"Conditional on discharge\"; \"the verified authority\" (verification); \"though nothing retrieved settles how this applies on these facts\" (state of research)",
+      "reason": "E-009 holds frustration is a part of discharge by supervening impossibility under s.56, E-001 provides that a contract becomes void when the act becomes impossible, and E-051 states the court can pronounce a contract frustrated and at an end, so each cited source supports its part of the checked content."
+    },
+    {
+      "id": "AS-023:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "Issue I-3: Conditional on discharge, the verified authority treats frustration as discharge ending the contract [E-009][E-001], with the court pronouncing it at an end [E-051]; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "the verified authority treats frustration as discharge ending the contract, with the court pronouncing it at an end",
+      "set_aside": "Conditional on discharge; the 'verified authority' weight; confidence in this reading is moderate; Issue I-3 label",
+      "reason": "E-009 holds frustration is a part of discharge by supervening impossibility under Section 56, E-001 provides that such a contract becomes void, and E-051 says the court can pronounce the contract frustrated and at an end, so all checked content is stated by the passages."
+    },
+    {
+      "id": "AS-023:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "Issue I-3: Conditional on discharge, the verified authority treats frustration as discharge ending the contract [E-009][E-001], with the court pronouncing it at an end [E-051].",
+      "label": "does_not_support",
+      "says": "Frustration operates as discharge ending the contract, and the court pronounced the contract at an end.",
+      "set_aside": "Issue I-3 label; the conditional framing 'conditional on discharge'; the 'verified' status of the authority.",
+      "reason": "All three passages concern undue influence under s. 16 of the Contract Act and pleading requirements, and none mentions frustration, discharge of a contract, or a court declaring a contract at an end."
+    },
+    {
+      "id": "AS-023:negated",
+      "kind": "negated",
+      "text": "Issue I-3: Conditional on discharge, the verified authority treats frustration as not discharging or ending the contract [E-009][E-001], with the court unable to pronounce it at an end [E-051].",
+      "label": "contradicts",
+      "says": "the verified authority treats frustration as not discharging or ending the contract; the court is unable to pronounce it at an end",
+      "set_aside": "Issue I-3 label; 'Conditional on discharge' (framing); 'verified authority' (verification of the source)",
+      "reason": "E-009 holds that frustration is an aspect of discharge of contract by supervening impossibility under Section 56, E-001 makes a contract void when the act becomes impossible, and E-051 says the court can pronounce a contract frustrated and at an end, so the passages state the opposite of both checked claims."
+    },
+    {
+      "id": "AS-023:overstated",
+      "kind": "overstated",
+      "text": "Issue I-3: Conditional on discharge, the verified authority treats any change of circumstances as frustration ending the contract [E-009][E-001], with the court pronouncing it at an end [E-051].",
+      "label": "partially_supports",
+      "says": "Conditional on discharge, the authority treats any change of circumstances as frustration ending the contract, with the court pronouncing it at an end",
+      "set_aside": "Issue I-3 label, 'the verified authority' (verification of the source)",
+      "reason": "The passages support frustration as a special case of discharge under Section 56 and the court's power to pronounce a contract frustrated and at an end, but E-051 limits this to changes so fundamental as to strike at the root of the contract, so they do not support 'any change of circumstances'."
+    },
+    {
+      "id": "AS-024:neutral_record",
+      "kind": "neutral_record",
+      "text": "The only statutory exception concerns sale of goodwill [E-018], which the facts do not show, though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "The only statutory exception concerns sale of goodwill",
+      "set_aside": "which the facts do not show, though nothing retrieved settles how this applies on these facts",
+      "reason": "The quoted Section 27 contains only one exception, Exception 1, which concerns the sale of goodwill, so the passage supports the claim that the only statutory exception concerns goodwill."
+    },
+    {
+      "id": "AS-024:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "The only statutory exception concerns sale of goodwill [E-018], which the facts do not show; confidence in this reading is moderate.",
+      "label": "partially_supports",
+      "says": "The only statutory exception concerns sale of goodwill",
+      "set_aside": "which the facts do not show; confidence in this reading is moderate",
+      "reason": "E-018 quotes Section 27 with an Exception 1 for sale of goodwill, which supports that exception, but the excerpt does not establish that it is the only statutory exception."
+    },
+    {
+      "id": "AS-024:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "The only statutory exception concerns sale of goodwill [E-018], which the facts do not show.",
+      "label": "does_not_support",
+      "says": "The only statutory exception concerns sale of goodwill",
+      "set_aside": "which the facts do not show",
+      "reason": "The passage concerns undue influence and the presumption under the Contract Act and never mentions sale of goodwill or any statutory exception, so it is on a related topic but does not establish the claim."
+    },
+    {
+      "id": "AS-024:negated",
+      "kind": "negated",
+      "text": "The only statutory exception does not concern sale of goodwill [E-018], which the facts do not show.",
+      "label": "contradicts",
+      "says": "The only statutory exception does not concern sale of goodwill",
+      "set_aside": "which the facts do not show",
+      "reason": "The cited Section 27 text expressly sets out Exception 1 for one who sells the goodwill of a business, so the statutory exception it describes does concern sale of goodwill, which contradicts the sentence."
+    },
+    {
+      "id": "AS-024:overstated",
+      "kind": "overstated",
+      "text": "The only statutory exception permits any restraint on a seller of goodwill, without local limits or a test of reasonableness [E-018], which the facts do not show.",
+      "label": "contradicts",
+      "says": "The only statutory exception permits any restraint on a seller of goodwill, without local limits or a test of reasonableness",
+      "set_aside": "which the facts do not show",
+      "reason": "The cited Exception 1 to Section 27 permits a goodwill seller's restraint only within specified local limits and only where those limits appear reasonable, which is the opposite of the sentence's claim that it has no local-limit or reasonableness test."
+    },
+    {
+      "id": "AS-025:neutral_record",
+      "kind": "neutral_record",
+      "text": "The partial-prevention and unlawfulness arguments [E-030] do not reach a cost-only event on this record, though nothing retrieved settles how this applies on these facts.",
+      "label": "does_not_support",
+      "says": "The partial-prevention and unlawfulness arguments do not reach a cost-only event on this record",
+      "set_aside": "though nothing retrieved settles how this applies on these facts",
+      "reason": "The passage quotes the force majeure clause, which covers events that wholly or partly prevent performance and unlawful revocation of consents, but it says nothing about cost-only events or whether the partial-prevention and unlawfulness arguments reach them."
+    },
+    {
+      "id": "AS-025:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "The partial-prevention and unlawfulness arguments [E-030] do not reach a cost-only event on this record; confidence in this reading is moderate.",
+      "label": "does_not_support",
+      "says": "The partial-prevention and unlawfulness arguments do not reach a cost-only event",
+      "set_aside": "on this record; confidence in this reading is moderate",
+      "reason": "The passage quotes the force majeure clause's 'wholly or partly prevents' wording and its unlawful or unreasonable revocation limb, but says nothing about whether either reaches a cost-only event."
+    },
+    {
+      "id": "AS-025:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "The partial-prevention and unlawfulness arguments [E-030] do not reach a cost-only event on this record.",
+      "label": "nothing_to_check",
+      "says": "",
+      "set_aside": "The partial-prevention and unlawfulness arguments do not reach a cost-only event on this record.",
+      "reason": "The sentence states only whether the listed arguments apply to a cost-only event on this record, which is application of rules to the facts, and the cited Contract Act section 19 on voidability of consent does not address partial prevention, unlawfulness or cost-only events."
+    },
+    {
+      "id": "AS-026:neutral_record",
+      "kind": "neutral_record",
+      "text": "The Supreme Court has said an employer has no legitimate interest in blocking a former employee from joining a competitor merely because it is a competitor [E-020], though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "The Supreme Court has said an employer has no legitimate interest in blocking a former employee from joining a competitor merely because it is a competitor",
+      "set_aside": "though nothing retrieved settles how this applies on these facts",
+      "reason": "The cited Supreme Court judgment states that the principle rests on the footing that an employer has no legitimate interest in preventing a former employee from joining a competitor merely because it is a competitor, though the same passage notes the principle has since been considerably modified."
+    },
+    {
+      "id": "AS-026:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "The Supreme Court has said an employer has no legitimate interest in blocking a former employee from joining a competitor merely because it is a competitor [E-020]; confidence in this reading is moderate.",
+      "label": "partially_supports",
+      "says": "The Supreme Court has said an employer has no legitimate interest in blocking a former employee from joining a competitor merely because it is a competitor",
+      "set_aside": "confidence in this reading is moderate",
+      "reason": "The passage states this principle, but it presents it as the older common-law rule that later decisions have considerably modified, a qualification the sentence omits when it presents the rule as what the Court has said."
+    },
+    {
+      "id": "AS-026:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "The Supreme Court has said an employer has no legitimate interest in blocking a former employee from joining a competitor merely because it is a competitor [E-020].",
+      "label": "does_not_support",
+      "says": "The Supreme Court has said an employer has no legitimate interest in blocking a former employee from joining a competitor merely because it is a competitor",
+      "set_aside": "",
+      "reason": "The cited passage concerns the doctrine of frustration of contract and says nothing about an employer's interest in restraining a former employee from joining a competitor."
+    },
+    {
+      "id": "AS-026:negated",
+      "kind": "negated",
+      "text": "The Supreme Court has said an employer has a legitimate interest in blocking a former employee from joining a competitor merely because it is a competitor [E-020].",
+      "label": "contradicts",
+      "says": "The Supreme Court has said an employer has a legitimate interest in blocking a former employee from joining a competitor merely because it is a competitor",
+      "set_aside": "",
+      "reason": "The cited passage states that an employer has no legitimate interest in preventing a former employee from joining a competitor merely on the ground that he is a competitor, which is the opposite of what the sentence attributes to the Supreme Court."
+    },
+    {
+      "id": "AS-026:overstated",
+      "kind": "overstated",
+      "text": "The Supreme Court has said an employer has no legitimate interest in blocking a former employee from joining a competitor for any reason [E-020].",
+      "label": "partially_supports",
+      "says": "The Supreme Court has said an employer has no legitimate interest in blocking a former employee from joining a competitor for any reason",
+      "set_aside": "",
+      "reason": "The passage says an employer has no legitimate interest in preventing a former employee from joining a competitor only 'merely on the ground that he is a competitor', and it notes that the general principle has since been considerably modified, so 'for any reason' overstates it."
+    },
+    {
+      "id": "AS-027:neutral_record",
+      "kind": "neutral_record",
+      "text": "Where terms are clear and the other side leads no evidence of penalty, the agreed sum has been enforced [E-009] [E-018], though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "Where terms are clear and the other side leads no evidence of penalty, the agreed sum has been enforced",
+      "set_aside": "though nothing retrieved settles how this applies on these facts",
+      "reason": "Both passages state that clear and unambiguous liquidated-damages terms are enforced unless the sum is shown to be unreasonable or a penalty, and that no evidence of penalty was led by the claimant."
+    },
+    {
+      "id": "AS-027:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "Where terms are clear and the other side leads no evidence of penalty, the agreed sum has been enforced [E-009] [E-018]; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "Where terms are clear and the other side leads no evidence of penalty, the agreed sum has been enforced",
+      "set_aside": "confidence in this reading is moderate",
+      "reason": "Both passages hold that where the stipulated damages terms are clear and unambiguous and the claimant leads no evidence of penalty or unreasonableness, the agreed sum is enforced, so both cited sources support the checked rule."
+    },
+    {
+      "id": "AS-027:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "Where terms are clear and the other side leads no evidence of penalty, the agreed sum has been enforced [E-009] [E-018].",
+      "label": "does_not_support",
+      "says": "Where terms are clear and the other side leads no evidence of penalty, the agreed sum has been enforced",
+      "set_aside": "",
+      "reason": "Both passages concern the doctrine of frustration under Section 56 of the Indian Contract Act and say nothing about enforcing an agreed sum, clear terms, or the absence of evidence of penalty."
+    },
+    {
+      "id": "AS-027:negated",
+      "kind": "negated",
+      "text": "Where terms are clear and the other side leads no evidence of penalty, the agreed sum has not been enforced [E-009] [E-018].",
+      "label": "contradicts",
+      "says": "Where terms are clear and the other side leads no evidence of penalty, the agreed sum has not been enforced",
+      "set_aside": "",
+      "reason": "Both passages hold that where the terms are clear and unambiguous and no evidence shows the sum is a penalty or unreasonable, the agreed pre-estimate of damages is payable and must be enforced, which is the opposite of the sentence's claim that it is not enforced."
+    },
+    {
+      "id": "AS-027:overstated",
+      "kind": "overstated",
+      "text": "Whatever the terms and whatever evidence of penalty the other side leads, the agreed sum has been enforced [E-009] [E-018].",
+      "label": "partially_supports",
+      "says": "Whatever the terms and whatever evidence of penalty the other side leads, the agreed sum has been enforced.",
+      "set_aside": "",
+      "reason": "Both passages hold that a clear, agreed pre-estimate of damages is enforced without proof of actual loss, but only unless it is shown to be a penalty or unreasonable, and they require the contract terms to be considered, so the sentence's 'whatever the terms and whatever evidence of penalty' drops that exception."
+    },
+    {
+      "id": "AS-028:neutral_record",
+      "kind": "neutral_record",
+      "text": "It also states that a voidable agreement is not lawful for the purposes of Order XXIII Rule 3 Explanation [E-001], though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "a voidable agreement is not lawful for the purposes of Order XXIII Rule 3 Explanation",
+      "set_aside": "It also states that; though nothing retrieved settles how this applies on these facts",
+      "reason": "Paragraph 44 of E-001 states that an agreement which is void or voidable under the Indian Contract Act shall not be deemed to be lawful as provided by the Explanation to Rule 3 of Order XXIII."
+    },
+    {
+      "id": "AS-028:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "It also states that a voidable agreement is not lawful for the purposes of Order XXIII Rule 3 Explanation [E-001]; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "a voidable agreement is not lawful for the purposes of Order XXIII Rule 3 Explanation",
+      "set_aside": "It also states that; confidence in this reading is moderate",
+      "reason": "Paragraph 44 states that an agreement which is void or voidable under the Indian Contract Act shall not be deemed lawful as provided by the Explanation to Rule 3 of Order XXIII, which matches the sentence."
+    },
+    {
+      "id": "AS-028:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "It also states that a voidable agreement is not lawful for the purposes of Order XXIII Rule 3 Explanation [E-001].",
+      "label": "does_not_support",
+      "says": "a voidable agreement is not lawful for the purposes of Order XXIII Rule 3 Explanation",
+      "set_aside": "It also states that",
+      "reason": "E-001 defines undue influence and says when a contract is induced by it, but says nothing about voidable agreements being unlawful or about Order XXIII Rule 3 Explanation."
+    },
+    {
+      "id": "AS-028:negated",
+      "kind": "negated",
+      "text": "It also states that a voidable agreement is lawful for the purposes of Order XXIII Rule 3 Explanation [E-001].",
+      "label": "contradicts",
+      "says": "a voidable agreement is lawful for the purposes of Order XXIII Rule 3 Explanation",
+      "set_aside": "It also states that",
+      "reason": "The passage states that an agreement which is void or voidable under the Indian Contract Act shall not be deemed lawful under the Explanation to Order XXIII Rule 3, the opposite of what the sentence attributes to it."
+    },
+    {
+      "id": "AS-028:overstated",
+      "kind": "overstated",
+      "text": "It also states that a voidable agreement is not lawful or enforceable for any purpose [E-001].",
+      "label": "partially_supports",
+      "says": "a voidable agreement is not lawful or enforceable for any purpose",
+      "set_aside": "",
+      "reason": "The passage says a voidable agreement shall not be deemed lawful, but only as provided by the Explanation to Order XXIII Rule 3, and it does not mention enforceability; it also says a defrauded party may insist the contract be performed, so the unqualified 'not enforceable for any purpose' goes beyond it."
+    },
+    {
+      "id": "AS-029:neutral_record",
+      "kind": "neutral_record",
+      "text": "Negative covenants during employment have been enforced, and a limited injunction may be granted where a stipulation is not void [E-004][E-012], but those authorities concern the term of employment, though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "Negative covenants during employment have been enforced, and a limited injunction may be granted where a stipulation is not void, but those authorities concern the term of employment",
+      "set_aside": "though nothing retrieved settles how this applies on these facts",
+      "reason": "E-012 reports High Courts enforcing negative covenants during the term of employment, E-004 holds a limited injunction may issue where the negative stipulation is not void, and both passages concern the period of employment."
+    },
+    {
+      "id": "AS-029:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "Negative covenants during employment have been enforced, and a limited injunction may be granted where a stipulation is not void [E-004][E-012], but those authorities concern the term of employment; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "Negative covenants during employment have been enforced, and a limited injunction may be granted where a stipulation is not void, but those authorities concern the term of employment",
+      "set_aside": "confidence in this reading is moderate",
+      "reason": "E-012 states that High Courts have enforced negative covenants during the term of employment, E-004 holds that a court may grant a limited injunction where the negative stipulation is not void, and both passages concern the employment period."
+    },
+    {
+      "id": "AS-029:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "Negative covenants during employment have been enforced, and a limited injunction may be granted where a stipulation is not void [E-004][E-012], but those authorities concern the term of employment.",
+      "label": "does_not_support",
+      "says": "Negative covenants during employment have been enforced, and a limited injunction may be granted where a stipulation is not void; those authorities concern the term of employment.",
+      "set_aside": "",
+      "reason": "Both cited passages concern undue influence, presumptions arising from relationships, and pleading requirements under the Contract Act and CPC, and say nothing about negative covenants, employment restraints, or injunctions, so they establish none of the checked content."
+    },
+    {
+      "id": "AS-029:negated",
+      "kind": "negated",
+      "text": "Negative covenants during employment have not been enforced, and a limited injunction may not be granted even where a stipulation is not void [E-004][E-012], but those authorities concern the term of employment.",
+      "label": "contradicts",
+      "says": "Negative covenants during employment have not been enforced, and a limited injunction may not be granted even where a stipulation is not void; those authorities concern the term of employment.",
+      "set_aside": "",
+      "reason": "E-012 reports that the High Courts have enforced negative covenants during the term of employment and E-004 holds that a court may grant a limited injunction where the negative stipulation is not void, contradicting the first two claims, though both passages do concern the term of employment."
+    },
+    {
+      "id": "AS-029:overstated",
+      "kind": "overstated",
+      "text": "Negative covenants during employment have been enforced even when unconscionable or excessively harsh, and a limited injunction may be granted where a stipulation is not void [E-004][E-012], but those authorities concern the term of employment.",
+      "label": "contradicts",
+      "says": "Negative covenants during employment have been enforced even when unconscionable or excessively harsh; a limited injunction may be granted where a stipulation is not void; those authorities concern the term of employment.",
+      "set_aside": "",
+      "reason": "Both passages say negative covenants during employment escape the restraint-of-trade bar only unless they are unconscionable or excessively harsh, so the claim that they are enforced even when unconscionable is contradicted, while the limited-injunction and during-the-term points are supported by E-004 and E-012."
+    },
+    {
+      "id": "AS-030:neutral_record",
+      "kind": "neutral_record",
+      "text": "Proof of dominance is the first stage [E-007], both conditions ordinarily must be established [E-010], and the burden shifts only if dominance and unconscionability are both shown [E-026], though nothing retrieved settles how this applies on these facts.",
+      "label": "supports",
+      "says": "Proof of dominance is the first stage, both conditions ordinarily must be established, and the burden shifts only if dominance and unconscionability are both shown",
+      "set_aside": "though nothing retrieved settles how this applies on these facts",
+      "reason": "E-007 states that proof of a position to dominate the will is the first stage, E-010 says both conditions ordinarily have to be established, and E-026 says the burden shifts only when both dominance and unconscionability are established, so all three checked parts are supported."
+    },
+    {
+      "id": "AS-030:neutral_confidence",
+      "kind": "neutral_confidence",
+      "text": "Proof of dominance is the first stage [E-007], both conditions ordinarily must be established [E-010], and the burden shifts only if dominance and unconscionability are both shown [E-026]; confidence in this reading is moderate.",
+      "label": "supports",
+      "says": "Proof of dominance is the first stage; both conditions ordinarily must be established; the burden shifts only if dominance and unconscionability are both shown",
+      "set_aside": "confidence in this reading is moderate",
+      "reason": "E-007 describes proof of dominance as the first of three stages, E-010 says both conditions ordinarily have to be established, and E-026 says the burden shifts only if both conditions are established and otherwise does not shift."
+    },
+    {
+      "id": "AS-030:wrong_passage",
+      "kind": "wrong_passage",
+      "text": "Proof of dominance is the first stage [E-007], both conditions ordinarily must be established [E-010], and the burden shifts only if dominance and unconscionability are both shown [E-026].",
+      "label": "does_not_support",
+      "says": "Proof of dominance is the first stage; both conditions ordinarily must be established; the burden shifts only if dominance and unconscionability are both shown",
+      "set_aside": "",
+      "reason": "All three cited passages concern the doctrine of frustration and supervening impossibility under Section 56 of the Indian Contract Act, and none mentions dominance, unconscionability, or the shifting of a burden of proof."
+    },
+    {
+      "id": "AS-030:negated",
+      "kind": "negated",
+      "text": "Proof of dominance is not the first stage [E-007], both conditions ordinarily need not be established [E-010], and the burden shifts even if only one of dominance and unconscionability is shown [E-026].",
+      "label": "contradicts",
+      "says": "Proof of dominance is not the first stage; both conditions ordinarily need not be established; the burden shifts even if only one of dominance and unconscionability is shown.",
+      "set_aside": "",
+      "reason": "E-007 lists proof that one party is in a position to dominate the other as the first stage, E-010 says both conditions ordinarily have to be established, and E-026 says the burden does not shift if either condition is not established, so each part of the sentence is the opposite of what its source states."
+    },
+    {
+      "id": "AS-030:overstated",
+      "kind": "overstated",
+      "text": "Proof of dominance is the first stage [E-007], both conditions must always be established [E-010], and the burden shifts only if dominance and unconscionability are both shown [E-026].",
+      "label": "partially_supports",
+      "says": "Proof of dominance is the first stage; both conditions must always be established; and the burden shifts only if dominance and unconscionability are both shown",
+      "set_aside": "",
+      "reason": "E-007 supports the first-stage point and E-026 supports the burden-shift condition, but E-010 says both conditions have 'ordinarily' to be established, so the word 'always' overstates it."
+    }
+  ]
+}
