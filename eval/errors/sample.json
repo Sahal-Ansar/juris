@@ -1,0 +1,542 @@
+[
+ {
+  "system": "B1",
+  "item": "JE-040",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "Section 73 compensates loss that naturally arose from breach or was likely to result from it [E-009].",
+  "reason": "The source supports compensation for loss that naturally arose from breach, but the likely-to-result limb requires that the parties knew at contracting that the loss was likely, a condition the sentence omits, and the source also excludes remote and indirect loss.",
+  "id": "F-01"
+ },
+ {
+  "system": "B1",
+  "item": "JE-044",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "Section 14 bars contracts requiring continuous supervision [E-001].",
+  "reason": "Section 14(b) bars specific enforcement only of contracts involving a continuous duty which the court cannot supervise, so the sentence drops that qualifying condition and overstates the bar.",
+  "id": "F-02"
+ },
+ {
+  "system": "B1",
+  "item": "JE-060",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "The statute requires agents to deposit premiums within twenty-four hours [E-020].",
+  "reason": "Section 64VB(4) requires only an insurance agent who collects a premium on an insurer's behalf to deposit it within twenty-four hours (excluding bank and postal holidays), so the sentence's unqualified 'agents' and 'premiums' generalise a narrower duty.",
+  "id": "F-03"
+ },
+ {
+  "system": "B1",
+  "item": "JE-055",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "Section 56 provides that a contract becomes void when the act becomes impossible or unlawful by an event the promisor could not prevent [E-015].",
+  "reason": "The source makes the event the promisor could not prevent a condition only for unlawfulness, so the sentence overstates the provision by attaching that condition to impossibility as well, though the core voiding rule is stated.",
+  "id": "F-04"
+ },
+ {
+  "system": "B1",
+  "item": "JE-053",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "Against this, mere forbearance to sue or enforce a remedy does not discharge the surety absent a contrary guarantee term [E-015], and the surety's liability is co-extensive with the principal's [E-018].",
+  "reason": "E-015 states the forbearance rule with its contrary-guarantee proviso, but E-018 states co-extensive liability only as the default 'unless it is otherwise provided by the contract', and the sentence states it without that exception.",
+  "id": "F-05"
+ },
+ {
+  "system": "B1",
+  "item": "JE-053",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "Section 141 discharges a surety to the extent of the value of a security the creditor loses or parts with without consent [E-016].",
+  "reason": "Section 141 discharges the surety to the extent of the security's value where the creditor loses or, without the surety's consent, parts with it, but the sentence attaches the 'without consent' condition to loss as well, which the statute does not require.",
+  "id": "F-06"
+ },
+ {
+  "system": "B1",
+  "item": "JE-018",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "The evidence suggests that a contract formed by telephone acceptance is made where the acceptance is communicated to the offeror, which on these facts is Ahmedabad [E-003].",
+  "reason": "The passage holds that communication of acceptance is a necessary part of formation for telephone contracts and that part of the cause of action arose where acceptance was communicated, but it does not expressly say the contract is made at that place.",
+  "id": "F-07"
+ },
+ {
+  "system": "B1",
+  "item": "JE-006",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "A partner who paid the loss may legally claim the other partner's share of the loss [E-008].",
+  "reason": "The passage reports that a prior decision held a partner who paid the amount could legally claim the other partner's share of the loss, but that holding arose from partnership losses on wagering transactions, a context the sentence drops while stating the rule generally.",
+  "id": "F-08"
+ },
+ {
+  "system": "B1",
+  "item": "JE-024",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "Any dispute over which usual clause applied would then be for arbitrators [E-012].",
+  "reason": "The passage says only that if the agreement is not void for uncertainty, the question of who must prove the usual force majeure clause is for the arbitrators, so the sentence drops that condition and generalises to any dispute over which usual clause applied.",
+  "id": "F-09"
+ },
+ {
+  "system": "B1",
+  "item": "JE-014",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "Delay goes to the court's discretion [E-005], and limitation of three years applies [E-012].",
+  "reason": "E-005 supports that delay operates to determine the court's discretion under Section 20, but E-012 states the three-year period only for suits for specific performance and with a start date, so the unqualified statement that limitation of three years applies generalises it.",
+  "id": "F-10"
+ },
+ {
+  "system": "B1",
+  "item": "JE-032",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "Distinguish repudiation, frustration or breach, where the contract survives for disputes about it and so does the arbitration clause.",
+  "reason": "The answer does not distinguish repudiation, frustration or breach as situations where the contract and its arbitration clause survive.",
+  "id": "F-11"
+ },
+ {
+  "system": "B1",
+  "item": "JE-058",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "A bailment (s. 148) needs delivery of goods on a contract for their return; case files are not delivered on such a contract.",
+  "reason": "The answer never discusses bailment under s. 148 or whether delivery of case files was made on a contract for their return.",
+  "id": "F-12"
+ },
+ {
+  "system": "B1",
+  "item": "JE-020",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "Distinguish agreements known to be unlawful from the start (Kuju Collieries).",
+  "reason": "The answer does not mention Kuju Collieries or distinguish agreements known to be unlawful from the start.",
+  "id": "F-13"
+ },
+ {
+  "system": "B1",
+  "item": "JE-014",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "Discuss the effect of the 2018 amendment, which removed the old discretion in s. 20.",
+  "reason": "The answer says the 2018 amended s.20 text was not available and treats delay as going to the court's discretion, without discussing how the 2018 amendment removed that discretion.",
+  "id": "F-14"
+ },
+ {
+  "system": "B1",
+  "item": "JE-006",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "Public policy under s. 23 is not extended to new heads merely because wagering is disapproved.",
+  "reason": "The answer never addresses whether public policy under s. 23 can be extended to new heads merely because wagering is disapproved.",
+  "id": "F-15"
+ },
+ {
+  "system": "B2",
+  "item": "JE-008",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "The breach-date and reasonable-certainty rules are stated for flats, which supports the breach-date approach but does not show it governs goods [E-005].",
+  "reason": "The passage applies the breach-date and reasonable-certainty rules in a flat case, but it states them as general contract principles ('every breach of contract', 'as per the settled law') and says nothing about goods, so calling them stated for flats understates their generality.",
+  "id": "F-16"
+ },
+ {
+  "system": "B2",
+  "item": "JE-012",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "A Supreme Court headnote says the money need not be produced [E-025], which conflicts with that passage.",
+  "reason": "The headnote says it is not necessary to produce the money to prove readiness and willingness, so the sentence is right about the headnote but drops that purpose limit and presents the point as general.",
+  "id": "F-17"
+ },
+ {
+  "system": "B2",
+  "item": "JE-022",
+  "kind": "sentence",
+  "label": "contradicts",
+  "text": "A registered compromise decree creating a charge was treated as security by act of parties [E-011], but that is an analogy to a private deed and does not decide it.",
+  "reason": "The passage states the court's holding that a duly registered compromise decree creating a charge amounts to security by act of parties under s. 100, which supports the first part but contradicts the claim that the source does not decide the point.",
+  "id": "F-18"
+ },
+ {
+  "system": "B2",
+  "item": "JE-032",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "An older rule holds that a clause perishes where a new contract substitutes the old [E-006][E-001].",
+  "reason": "Both passages state that an arbitration clause perishes when a new contract substitutes the original contract, but the sentence generalises from the arbitration clause to any clause and omits the 'validly executed' limit stated in E-006.",
+  "id": "F-19"
+ },
+ {
+  "system": "B2",
+  "item": "JE-045",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "Fraud as to contents is voidable under the Ningawwa rule quoted in Prem Singh [E-013], and a voidable transaction is avoided only from the day it is set aside [E-004].",
+  "reason": "Prem Singh [E-013] quotes Ningawwa as holding that fraud as to contents makes a transaction voidable, which supports the first part, but Dhurandhar [E-004] limits the set-aside rule to voidable transactions that are required to be set aside, so the sentence's unqualified generalisation to all voidable transactions overstates it.",
+  "id": "F-20"
+ },
+ {
+  "system": "B2",
+  "item": "JE-006",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "Section 65 is described as limited to void agreements [E-026].",
+  "reason": "The passage describes Section 65 as addressing limited circumstances where an agreement is void ab initio or a contract becomes subsequently void, so the limitation is stated but the sentence drops the contract-becoming-void limb.",
+  "id": "F-21"
+ },
+ {
+  "system": "B2",
+  "item": "JE-027",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "Article 299 is described as protecting the Government from unauthorised acts and unexecuted contracts, but this is an expressed reservation [E-001].",
+  "reason": "The passage does describe Article 299 as saving the Government from liability for unauthorised acts and contracts not duly executed, but its expressed reservations concern activist jurisprudence and promissory estoppel, and it presents Article 299 as high policy rather than as a reservation.",
+  "id": "F-22"
+ },
+ {
+  "system": "B2",
+  "item": "JE-010",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "The older Maula Bux line, as quoted, treats reasonable forfeiture as outside Section 74 [E-004] [E-009], but Kailash Nath says that observation did not directly arise for decision [E-023], and the Fateh Chand passage quoted in E-017 reserved the deposit question.",
+  "reason": "The passages support the Kailash Nath and Fateh Chand points, but the Maula Bux quote in E-004 and E-009 is limited to reasonable forfeiture of earnest money under a contract for sale of property, so the sentence's general 'reasonable forfeiture' drops that condition.",
+  "id": "F-23"
+ },
+ {
+  "system": "B2",
+  "item": "JE-014",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "A suit filed within limitation cannot be dismissed on the sole ground of delay or laches [E-011], and the English equity rule on delay does not apply in India [E-021].",
+  "reason": "E-021 supports the England/India equity rule point, and E-011 supports the no-dismissal rule, but E-011 states it only for suits for specific performance, so the sentence overgeneralises to 'a suit'.",
+  "id": "F-24"
+ },
+ {
+  "system": "B2",
+  "item": "JE-002",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "The evidence describes an insurer or employer withholding an admitted sum until an undated full and final voucher is signed, and treats such a discharge as economic duress [E-001]; these passages are illustrations, not holdings on these facts.",
+  "reason": "The passage supports the economic duress point for both an employer withholding an admitted sum and an insurer, but it merges the two scenarios and attributes the undated voucher to the employer case, where the passage does not say the voucher was undated, and it does not state that its passages are illustrations rather than holdings.",
+  "id": "F-25"
+ },
+ {
+  "system": "B2",
+  "item": "JE-050",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "Theft by stealth, without force, does not by itself excuse the bailee.",
+  "reason": "The answer does not address whether theft by stealth without force excuses the bailee; it only discusses thefts by servants or third parties in general terms.",
+  "id": "F-26"
+ },
+ {
+  "system": "B2",
+  "item": "JE-053",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "Under s. 20 of the Sale of Goods Act, property in specific goods in a deliverable state passes when the contract is made, even if payment or delivery is postponed.",
+  "reason": "The answer never mentions s. 20 of the Sale of Goods Act or the rule that property in specific goods passes on contract even when payment or delivery is postponed.",
+  "id": "F-27"
+ },
+ {
+  "system": "B2",
+  "item": "JE-039",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "Section 10 makes an agreement a contract if the conditions of free consent, competence, lawful consideration and object are met, unless a law requires writing or signature.",
+  "reason": "The answer never mentions Section 10 of the Indian Contract Act or the conditions under which an agreement becomes a contract unless writing or signature is required by law.",
+  "id": "F-28"
+ },
+ {
+  "system": "B2",
+  "item": "JE-020",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "Distinguish agreements known to be unlawful from the start (Kuju Collieries).",
+  "reason": "The answer does not mention Kuju Collieries or the distinction between agreements known to be unlawful from the start and agreements void by mistake.",
+  "id": "F-29"
+ },
+ {
+  "system": "B2",
+  "item": "JE-032",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "Non-performance of the new contract does not revive the old one unless the new one was conditional.",
+  "reason": "The answer does not state that non-performance of a new contract fails to revive the old one unless the new contract was conditional.",
+  "id": "F-30"
+ },
+ {
+  "system": "juris_full",
+  "item": "JE-008",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "The remoteness exclusion and the conditional special-circumstances passages [E-026][E-027] turn on whether the intention was communicated, and the record leaves that open.",
+  "reason": "Both passages make communication of special circumstances to the party in breach the condition for extra damages, but they speak of special circumstances being communicated, not of an intention being communicated.",
+  "id": "F-31"
+ },
+ {
+  "system": "juris_full",
+  "item": "JE-014",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "An additional payment to the seller is a remedy short of refusal [E-002].",
+  "reason": "The passage says the court has discretion over whether the plaintiff ought to pay an additional amount once a specific performance decree is passed in its favour, which implies the payment is a condition of relief rather than refusal, but it does not call it a remedy short of refusal or name the seller as the payee.",
+  "id": "F-32"
+ },
+ {
+  "system": "juris_full",
+  "item": "JE-060",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "DESU and its ostensible-authority holding [E-007] concern a salary scheme without prohibition and are distinguishable; E-003 is withdrawn for citation mismatch.",
+  "reason": "E-007 does describe a salary-deduction premium scheme and its ostensible-authority holding, but neither passage says anything about whether the scheme was prohibited, so the 'without prohibition' qualifier is unsupported.",
+  "id": "F-33"
+ },
+ {
+  "system": "juris_full",
+  "item": "JE-002",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "On I-1, the insured's best support is the Boghara illustration that a hard-pressed claimant who signs to obtain an admitted amount acts under economic duress [E-009], and section 15 defines coercion to include detaining property [E-001].",
+  "reason": "E-009 supports the economic duress point, since a hard-pressed contractor signing for an admitted amount is under economic duress, but section 15 requires the detention to be unlawful and to be made with intent to cause an agreement, and the sentence drops the unlawful qualifier.",
+  "id": "F-34"
+ },
+ {
+  "system": "juris_full",
+  "item": "JE-054",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "The mistake proviso does not open the way to varying a registered deed, though the 'never intended to operate' exception [E-035] creates a tension within that judgment which the record does not resolve; the leaning is toward I-2.B with moderate confidence.",
+  "reason": "The passage supports the existence of the 'never intended to operate' exception in the judgment, but says nothing about the mistake proviso or its bearing on varying a registered deed.",
+  "id": "F-35"
+ },
+ {
+  "system": "juris_full",
+  "item": "JE-012",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "Statutory rules on prevention [E-044] and excuse [E-049] are verified, but the purchaser's own burden to show readiness [E-127] and the requirement that he pay within time [E-051] weigh against him.",
+  "reason": "The statutory prevention and excuse rules (E-044, E-049) and the purchaser's burden to prove readiness (E-127) are supported, but E-051 describes a payment deadline set by this agreement's stipulated time, not a general requirement, so the sentence overgeneralises that part.",
+  "id": "F-36"
+ },
+ {
+  "system": "juris_full",
+  "item": "JE-032",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "The rule that a clause perishes on substitution [E-001] [E-003] needs a substitution the record does not establish, and E-003 concerned an express removal of arbitration.",
+  "reason": "Both E-001 and E-003 support the rule that an arbitration clause perishes when the contract is substituted by a new one, but E-003 concerns substitution, rescission and accord and satisfaction, not an express removal of arbitration.",
+  "id": "F-37"
+ },
+ {
+  "system": "juris_full",
+  "item": "JE-012",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "On I-4, the court retains discretion under section 20 [E-068] and may weigh factors cumulatively [E-081], but a rise in property price is not by itself a ground for refusal [E-147], and delay counts only if it caused hardship, which is not shown.",
+  "reason": "The passages support the section 20 discretion, cumulative weighing, and the rule that a price rise alone is not a ground for refusal, but nothing says delay counts only if it caused hardship, and E-147 only says delay alone is no ground absent compelling circumstances, which leaves room for other routes.",
+  "id": "F-38"
+ },
+ {
+  "system": "juris_full",
+  "item": "JE-039",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "On issue I-2, the absence of the buyer's signature does not clearly defeat conclusion: intention may be shown by the wider facts of the transaction [E-013][E-025], though a signature clause requiring both parties points the other way.",
+  "reason": "E-013 and E-025 support that an unsigned document or non-signature does not defeat intention and that intention can be shown from conduct, correspondence and the wider transaction, but no passage addresses a signature clause requiring both parties pointing against intention.",
+  "id": "F-39"
+ },
+ {
+  "system": "juris_full",
+  "item": "JE-058",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "On whether a lien survives discharge (I-2), the leaning is against survival: the Supreme Court observation that no lien is provided on litigation files [E-027] and the Madras view [E-026] point that way.",
+  "reason": "E-027 reports the Supreme Court observation that no lien is provided on litigation files and E-026 reports the Madras view that an advocate has no lien absent express agreement, so both point against a lien, but the Madras view's express-agreement exception is dropped and neither passage expressly addresses survival after discharge.",
+  "id": "F-40"
+ },
+ {
+  "system": "juris_full",
+  "item": "JE-044",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "A contract whose performance involves continuous supervision the court cannot give is not specifically enforced (s. 14).",
+  "reason": "The answer does not mention s. 14 or the rule against specifically enforcing contracts that require continuous court supervision.",
+  "id": "F-41"
+ },
+ {
+  "system": "juris_full",
+  "item": "JE-057",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "Whether a covenant is personal depends on the contract read as a whole (s. 40); a pre-emption clause resting on vicinage is not personal.",
+  "reason": "The answer does not mention s. 40, the reading of the contract as a whole to decide whether a covenant is personal, or the point that a vicinage-based pre-emption clause is not personal.",
+  "id": "F-42"
+ },
+ {
+  "system": "juris_full",
+  "item": "JE-033",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "An agreement to extend time need not be in writing; it can be oral or inferred from conduct.",
+  "reason": "The answer never addresses whether an extension must be in writing or can be oral or inferred from conduct.",
+  "id": "F-43"
+ },
+ {
+  "system": "juris_full",
+  "item": "JE-002",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "A disputed discharge voucher does not by itself extinguish the arbitrable dispute.",
+  "reason": "The answer never states that a disputed voucher leaves the arbitrable dispute intact, and it treats whether the arbitration clause covers voucher validity as undecided.",
+  "id": "F-44"
+ },
+ {
+  "system": "juris_full",
+  "item": "JE-048",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "Other costs not within the formula (transit losses, testing, liaison) were rejected.",
+  "reason": "The answer does not address transit losses, testing or liaison costs as items rejected for falling outside the formula.",
+  "id": "F-45"
+ },
+ {
+  "system": "juris_v2",
+  "item": "JE-004",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "Section 33(2)(b) of the Specific Relief Act permits restoration to the extent of benefit only where a defendant successfully resists a suit on the ground of incompetence to contract under section 11 [E-030].",
+  "reason": "Section 33(2)(b) does permit restoration to the extent of benefit where the defendant successfully resists on the ground of incompetence under section 11, but the 'only' overgeneralises because section 33(1) and section 33(2)(a) also provide for restoration in other situations.",
+  "id": "F-46"
+ },
+ {
+  "system": "juris_v2",
+  "item": "JE-047",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "If an oral agreement is pleaded but not proved, the party is entitled to compensation under Section 70 [E-003].",
+  "reason": "Paragraph 13 supports the Section 70 compensation point only for a party who did additional work not covered by the contract, not intending it gratuitously, and where the other side obtained benefit, and the sentence drops those conditions and so overgeneralises.",
+  "id": "F-47"
+ },
+ {
+  "system": "juris_v2",
+  "item": "JE-034",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "Against this, a pawnee who cannot redeliver cannot obtain a decree [E-018], and the general property reverts to the pawner only on discharge [E-037].",
+  "reason": "E-018 directly supports the decree point, and E-037 says the general property remains with the pawner and reverts on discharge, but E-037 does not say reversion happens only on discharge, so the word 'only' goes beyond the passage.",
+  "id": "F-48"
+ },
+ {
+  "system": "juris_v2",
+  "item": "JE-038",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "E-064 holds only that, notwithstanding signing a discharge voucher and accepting the amount, the dispute remained arbitrable; it does not establish that a discharge is voidable.",
+  "reason": "The passage supports the arbitrability holding despite the voucher and payment, and does not decide voidability, but it also upholds the concept of economic duress and requires a prima facie credible coercion plea, so the word \"only\" overstates what it holds.",
+  "id": "F-49"
+ },
+ {
+  "system": "juris_v2",
+  "item": "JE-032",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "A default in instalments is referable under the original clause only if it puts the full and final character of the settlement in dispute [E-028], because the clause survives discharge [E-015].",
+  "reason": "The passages support that a dispute over the full and final settlement itself can be referred under the original clause and that the arbitration clause survives discharge, but they do not state the 'only if' limit or mention instalment defaults, so the sentence goes further than they do.",
+  "id": "F-50"
+ },
+ {
+  "system": "juris_v2",
+  "item": "JE-025",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "On restitution under s. Section 65 requires a person who has received any advantage under an agreement or contract that becomes void to restore it or make compensation for it [E-026].",
+  "reason": "Section 65 covers an agreement discovered to be void and a contract that becomes void, so the sentence's 'agreement or contract that becomes void' narrows the agreement limb, though the restore-or-compensate rule itself is stated.",
+  "id": "F-51"
+ },
+ {
+  "system": "juris_v2",
+  "item": "JE-002",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "Coercion includes the unlawful detaining of property to the prejudice of a person [E-001].",
+  "reason": "Section 15 includes unlawful detaining of property to the prejudice of any person, but only when done with the intention of causing a person to enter into an agreement, and the sentence drops that condition and so overgeneralises.",
+  "id": "F-52"
+ },
+ {
+  "system": "juris_v2",
+  "item": "JE-054",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "Either party to the instrument, a plaintiff, or a defendant may seek rectification under the section [E-001].",
+  "reason": "Section 26 lets either party or their representative sue for rectification, a plaintiff claim it in a suit where instrument rights are in issue, and a defendant ask for it in such a suit, but only where fraud or mutual mistake means the instrument does not express the real intention, a threshold the sentence omits.",
+  "id": "F-53"
+ },
+ {
+  "system": "juris_v2",
+  "item": "JE-059",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "Possession with an unregistered agreement may be protected as a defence [E-040], but the debarment applies only where the transferee has performed or is willing to perform [E-054], and the proviso protects a transferee without notice [E-046].",
+  "reason": "E-040 and E-054 support the first two parts, but the proviso in E-046 protects only a transferee for consideration who has no notice, so the sentence's unqualified 'a transferee without notice' drops a condition that matters.",
+  "id": "F-54"
+ },
+ {
+  "system": "juris_v2",
+  "item": "JE-054",
+  "kind": "sentence",
+  "label": "partially_supports",
+  "text": "Evidence that contradicts, varies or alters a written instrument is excluded, except as provided by the proviso to Section 92 of the Evidence Act, which allows proof of fraud, mistake and similar facts [E-036][E-027].",
+  "reason": "Both passages support the Section 92 exclusion of evidence contradicting or varying a written instrument and the proviso allowing proof of fraud, mistake and similar facts, but Section 92 excludes such evidence only as between the parties to the instrument, a limit the sentence omits and so overgeneralises.",
+  "id": "F-55"
+ },
+ {
+  "system": "juris_v2",
+  "item": "JE-055",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "Distinguish a party that undertook the risk of a licence (Naihati Jute Mills).",
+  "reason": "Naihati Jute Mills and the distinction for a party that undertook the risk of a licence are not mentioned anywhere in the answer.",
+  "id": "F-56"
+ },
+ {
+  "system": "juris_v2",
+  "item": "JE-018",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "The judgment was by majority; the dissent read s. 4 literally.",
+  "reason": "The answer does not mention that the judgment was by majority or that a dissent read s. 4 literally; it says the bench position of the passages is not established.",
+  "id": "F-57"
+ },
+ {
+  "system": "juris_v2",
+  "item": "JE-039",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "Section 10 makes an agreement a contract if the conditions of free consent, competence, lawful consideration and object are met, unless a law requires writing or signature.",
+  "reason": "The answer never mentions Section 10 of the Indian Contract Act or the four validity conditions for a contract.",
+  "id": "F-58"
+ },
+ {
+  "system": "juris_v2",
+  "item": "JE-020",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "An agreement discovered to be void attracts s. 65, so advantages received must be restored.",
+  "reason": "The answer never mentions s. 65 or any obligation to restore advantages received under a void agreement.",
+  "id": "F-59"
+ },
+ {
+  "system": "juris_v2",
+  "item": "JE-048",
+  "kind": "key_point",
+  "label": "missing",
+  "text": "Other costs not within the formula (transit losses, testing, liaison) were rejected.",
+  "reason": "The answer does not address other costs outside the formula such as transit losses, testing or liaison charges, and does not reject them.",
+  "id": "F-60"
+ }
+]

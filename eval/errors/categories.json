@@ -1,0 +1,245 @@
+{
+ "labelled_by": "Claude (AI), 2026-12-13, from the grader's reason and a keyword trace of the run; not reviewed by a person",
+ "categories": {
+  "F-01": {
+   "category": "condition_dropped",
+   "note": "s. 73: the knowledge condition of the second limb is left out"
+  },
+  "F-02": {
+   "category": "condition_dropped",
+   "note": "s. 14: 'which the court cannot supervise' is left out"
+  },
+  "F-03": {
+   "category": "condition_dropped",
+   "note": "s. 64VB(4): the duty is only on an agent who collects a premium for the insurer"
+  },
+  "F-04": {
+   "category": "passage_misdescribed",
+   "note": "s. 56: 'could not prevent' is attached to impossibility as well as unlawfulness"
+  },
+  "F-05": {
+   "category": "condition_dropped",
+   "note": "co-extensive liability stated without 'unless otherwise provided'"
+  },
+  "F-06": {
+   "category": "passage_misdescribed",
+   "note": "s. 141: 'without consent' attached to loss as well as parting"
+  },
+  "F-07": {
+   "category": "not_in_passage",
+   "note": "passage says where part of the cause of action arose, not where the contract is made"
+  },
+  "F-08": {
+   "category": "condition_dropped",
+   "note": "holding on wagering partnerships stated as a general rule"
+  },
+  "F-09": {
+   "category": "condition_dropped",
+   "note": "'if not void for uncertainty' left out, and widened to any dispute"
+  },
+  "F-10": {
+   "category": "condition_dropped",
+   "note": "three-year limitation stated without its limit to specific performance suits"
+  },
+  "F-11": {
+   "category": "in_evidence_not_used",
+   "note": "repudiation and frustration appear in the evidence, not in the answer"
+  },
+  "F-12": {
+   "category": "not_retrieved",
+   "note": "s. 148 was not retrieved"
+  },
+  "F-13": {
+   "category": "not_retrieved",
+   "note": "Kuju Collieries was not retrieved"
+  },
+  "F-14": {
+   "category": "not_retrieved",
+   "note": "the amended s. 20 was not retrieved; the answer says so"
+  },
+  "F-15": {
+   "category": "in_evidence_not_used",
+   "note": "public policy passages are in the evidence, not used"
+  },
+  "F-16": {
+   "category": "source_understated",
+   "note": "calls a general rule one 'stated for flats'; the sentence claims less than the passage"
+  },
+  "F-17": {
+   "category": "condition_dropped",
+   "note": "headnote's purpose limit (proof of readiness) left out"
+  },
+  "F-18": {
+   "category": "source_understated",
+   "note": "says the passage does not decide a point it decides"
+  },
+  "F-19": {
+   "category": "condition_dropped",
+   "note": "arbitration clause widened to any clause; 'validly executed' left out"
+  },
+  "F-20": {
+   "category": "condition_dropped",
+   "note": "set-aside rule stated for all voidable transactions"
+  },
+  "F-21": {
+   "category": "passage_misdescribed",
+   "note": "s. 65: the 'contract becomes void' limb left out"
+  },
+  "F-22": {
+   "category": "passage_misdescribed",
+   "note": "describes as a reservation what the passage states as policy"
+  },
+  "F-23": {
+   "category": "condition_dropped",
+   "note": "Maula Bux quote is limited to earnest money on a sale of property"
+  },
+  "F-24": {
+   "category": "condition_dropped",
+   "note": "rule on delay stated for 'a suit', passage is on specific performance suits"
+  },
+  "F-25": {
+   "category": "passage_misdescribed",
+   "note": "two illustrations merged; 'undated' moved to the wrong one"
+  },
+  "F-26": {
+   "category": "in_evidence_not_used",
+   "note": "theft by stealth appears in the evidence, not in the answer"
+  },
+  "F-27": {
+   "category": "not_retrieved",
+   "note": "s. 20 Sale of Goods Act was not retrieved"
+  },
+  "F-28": {
+   "category": "not_retrieved",
+   "note": "s. 10 was not retrieved"
+  },
+  "F-29": {
+   "category": "not_retrieved",
+   "note": "Kuju Collieries was not retrieved"
+  },
+  "F-30": {
+   "category": "not_retrieved",
+   "note": "nothing on revival of the old contract in the evidence"
+  },
+  "F-31": {
+   "category": "passage_misdescribed",
+   "note": "passages speak of special circumstances communicated, not an intention"
+  },
+  "F-32": {
+   "category": "not_in_passage",
+   "note": "'remedy short of refusal' and the payee are not in the passage"
+  },
+  "F-33": {
+   "category": "not_in_passage",
+   "note": "'without prohibition' is not in either passage"
+  },
+  "F-34": {
+   "category": "condition_dropped",
+   "note": "s. 15: 'unlawful' left out"
+  },
+  "F-35": {
+   "category": "not_in_passage",
+   "note": "passage says nothing on the mistake proviso; the sentence mixes in the leaning"
+  },
+  "F-36": {
+   "category": "condition_dropped",
+   "note": "a deadline of that agreement stated as a general requirement"
+  },
+  "F-37": {
+   "category": "passage_misdescribed",
+   "note": "E-003 is on substitution and rescission, not express removal of arbitration"
+  },
+  "F-38": {
+   "category": "not_in_passage",
+   "note": "'delay counts only if it caused hardship' is in no passage"
+  },
+  "F-39": {
+   "category": "not_in_passage",
+   "note": "the signature-clause point is addressed by no passage"
+  },
+  "F-40": {
+   "category": "condition_dropped",
+   "note": "Madras view's 'absent express agreement' left out; survival not addressed"
+  },
+  "F-41": {
+   "category": "in_evidence_not_used",
+   "note": "supervision is mentioned in the evidence; s. 14 itself was not retrieved or raised"
+  },
+  "F-42": {
+   "category": "in_evidence_not_used",
+   "note": "personal covenants discussed; s. 40 and vicinage not used"
+  },
+  "F-43": {
+   "category": "in_evidence_not_used",
+   "note": "writing appears in the evidence; the point is not made"
+  },
+  "F-44": {
+   "category": "in_evidence_not_used",
+   "note": "arbitrability is in the evidence; the answer leaves it undecided"
+  },
+  "F-45": {
+   "category": "not_in_materials",
+   "note": "the rejected cost items are an outcome of the gold judgment, barely in the evidence"
+  },
+  "F-46": {
+   "category": "made_absolute",
+   "note": "'only' added: s. 33(1) and 33(2)(a) also give restoration"
+  },
+  "F-47": {
+   "category": "condition_dropped",
+   "note": "s. 70 compensation stated without its three conditions"
+  },
+  "F-48": {
+   "category": "made_absolute",
+   "note": "'only on discharge' is not in the passage"
+  },
+  "F-49": {
+   "category": "made_absolute",
+   "note": "'holds only' leaves out what else the passage holds"
+  },
+  "F-50": {
+   "category": "made_absolute",
+   "note": "'only if' limit and instalment defaults are not in the passages"
+  },
+  "F-51": {
+   "category": "passage_misdescribed",
+   "note": "s. 65: narrows the 'agreement discovered to be void' limb"
+  },
+  "F-52": {
+   "category": "condition_dropped",
+   "note": "s. 15: the intention condition left out"
+  },
+  "F-53": {
+   "category": "condition_dropped",
+   "note": "s. 26: the fraud or mutual mistake threshold left out"
+  },
+  "F-54": {
+   "category": "condition_dropped",
+   "note": "proviso protects a transferee for consideration without notice"
+  },
+  "F-55": {
+   "category": "condition_dropped",
+   "note": "s. 92 applies only between the parties to the instrument"
+  },
+  "F-56": {
+   "category": "in_evidence_not_used",
+   "note": "Naihati Jute Mills is in the evidence, cited by no claim"
+  },
+  "F-57": {
+   "category": "not_retrieved",
+   "note": "the dissent was not retrieved"
+  },
+  "F-58": {
+   "category": "in_evidence_not_used",
+   "note": "s. 10 is in the evidence, not used"
+  },
+  "F-59": {
+   "category": "in_evidence_not_used",
+   "note": "s. 65 is mentioned in the evidence, not used"
+  },
+  "F-60": {
+   "category": "not_in_materials",
+   "note": "the rejected cost items are an outcome of the gold judgment, barely in the evidence"
+  }
+ }
+}
