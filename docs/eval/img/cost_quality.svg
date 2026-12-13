@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 384" width="856" height="384" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' role="img" aria-label="Answer faithfulness and quality against dollars per case for B0, B1, B2, juris_full and juris_v2 on the 42 test items">
+<rect width="856" height="384" fill="#ffffff"/>
+<text x="56" y="22" font-size="14" font-weight="600" fill="#191919">Quality against cost, 42 test items</text>
+<circle cx="61" cy="38" r="5" fill="#257de0"/>
+<text x="72" y="42" font-size="12" fill="#666666">Baselines</text>
+<circle cx="151" cy="38" r="5" fill="#f47230"/>
+<text x="162" y="42" font-size="12" fill="#666666">Juris</text>
+<text x="216" y="42" font-size="12" fill="#666666">Bars: 95% interval of the mean</text>
+<text x="56" y="62" font-size="13" font-weight="600" fill="#191919">Answer faithfulness</text>
+<line x1="56" x2="406" y1="328.0" y2="328.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="48" y="332.0" font-size="11" fill="#666666" text-anchor="end">0.5</text>
+<line x1="56" x2="406" y1="278.0" y2="278.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="48" y="282.0" font-size="11" fill="#666666" text-anchor="end">0.6</text>
+<line x1="56" x2="406" y1="228.0" y2="228.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="48" y="232.0" font-size="11" fill="#666666" text-anchor="end">0.7</text>
+<line x1="56" x2="406" y1="178.0" y2="178.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="48" y="182.0" font-size="11" fill="#666666" text-anchor="end">0.8</text>
+<line x1="56" x2="406" y1="128.0" y2="128.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="48" y="132.0" font-size="11" fill="#666666" text-anchor="end">0.9</text>
+<line x1="56" x2="406" y1="78.0" y2="78.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="48" y="82.0" font-size="11" fill="#666666" text-anchor="end">1.0</text>
+<line x1="56.0" x2="56.0" y1="78" y2="328" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="346" font-size="11" fill="#666666" text-anchor="middle">$0.001</text>
+<line x1="208.1" x2="208.1" y1="78" y2="328" stroke="#e7e7e7" stroke-width="1"/>
+<text x="208.1" y="346" font-size="11" fill="#666666" text-anchor="middle">$0.01</text>
+<line x1="360.2" x2="360.2" y1="78" y2="328" stroke="#e7e7e7" stroke-width="1"/>
+<text x="360.2" y="346" font-size="11" fill="#666666" text-anchor="middle">$0.10</text>
+<line x1="56" x2="406" y1="328" y2="328" stroke="#c2c2c2" stroke-width="1"/>
+<text x="231.0" y="368" font-size="11" fill="#666666" text-anchor="middle">Dollars per case at list price (log scale)</text>
+<text x="62" y="320" font-size="11" fill="#666666">B0 cites nothing, so it has no score here</text>
+<line x1="204.3" x2="204.3" y1="208.3" y2="148.8" stroke="#257de0" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="204.3" cy="178.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>B1: 0.800 (0.739 to 0.858), $0.0094 a case</title></circle>
+<line x1="369.5" x2="369.5" y1="182.1" y2="138.5" stroke="#257de0" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="369.5" cy="159.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>B2: 0.837 (0.792 to 0.879), $0.1150 a case</title></circle>
+<line x1="345.5" x2="345.5" y1="267.7" y2="185.1" stroke="#f47230" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="345.5" cy="225.6" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>juris_full: 0.705 (0.621 to 0.786), $0.0800 a case</title></circle>
+<line x1="355.5" x2="355.5" y1="172.8" y2="129.3" stroke="#f47230" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="355.5" cy="149.8" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>juris_v2: 0.856 (0.810 to 0.897), $0.0931 a case</title></circle>
+<text x="214.3" y="182.0" font-size="12" fill="#191919" text-anchor="start">B1</text>
+<text x="379.5" y="153.3" font-size="12" fill="#191919" text-anchor="start">B2</text>
+<text x="335.5" y="239.6" font-size="12" fill="#191919" text-anchor="end">juris_full</text>
+<text x="345.5" y="141.8" font-size="12" fill="#191919" text-anchor="end">juris_v2</text>
+<text x="482" y="62" font-size="13" font-weight="600" fill="#191919">Quality rubric (1 to 5)</text>
+<line x1="482" x2="832" y1="328.0" y2="328.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="474" y="332.0" font-size="11" fill="#666666" text-anchor="end">2.5</text>
+<line x1="482" x2="832" y1="265.5" y2="265.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="474" y="269.5" font-size="11" fill="#666666" text-anchor="end">3.0</text>
+<line x1="482" x2="832" y1="203.0" y2="203.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="474" y="207.0" font-size="11" fill="#666666" text-anchor="end">3.5</text>
+<line x1="482" x2="832" y1="140.5" y2="140.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="474" y="144.5" font-size="11" fill="#666666" text-anchor="end">4.0</text>
+<line x1="482" x2="832" y1="78.0" y2="78.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="474" y="82.0" font-size="11" fill="#666666" text-anchor="end">4.5</text>
+<line x1="482.0" x2="482.0" y1="78" y2="328" stroke="#e7e7e7" stroke-width="1"/>
+<text x="482.0" y="346" font-size="11" fill="#666666" text-anchor="middle">$0.001</text>
+<line x1="634.1" x2="634.1" y1="78" y2="328" stroke="#e7e7e7" stroke-width="1"/>
+<text x="634.1" y="346" font-size="11" fill="#666666" text-anchor="middle">$0.01</text>
+<line x1="786.2" x2="786.2" y1="78" y2="328" stroke="#e7e7e7" stroke-width="1"/>
+<text x="786.2" y="346" font-size="11" fill="#666666" text-anchor="middle">$0.10</text>
+<line x1="482" x2="832" y1="328" y2="328" stroke="#c2c2c2" stroke-width="1"/>
+<text x="657.0" y="368" font-size="11" fill="#666666" text-anchor="middle">Dollars per case at list price (log scale)</text>
+<line x1="542.2" x2="542.2" y1="261.0" y2="225.3" stroke="#257de0" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="542.2" cy="243.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>B0: 3.179 (3.036 to 3.321), $0.0025 a case</title></circle>
+<line x1="630.3" x2="630.3" y1="217.1" y2="182.9" stroke="#257de0" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="630.3" cy="200.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>B1: 3.524 (3.387 to 3.661), $0.0094 a case</title></circle>
+<line x1="795.5" x2="795.5" y1="186.6" y2="154.6" stroke="#257de0" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="795.5" cy="171.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>B2: 3.756 (3.631 to 3.887), $0.1150 a case</title></circle>
+<line x1="771.5" x2="771.5" y1="251.4" y2="215.6" stroke="#f47230" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="771.5" cy="234.2" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>juris_full: 3.250 (3.113 to 3.399), $0.0800 a case</title></circle>
+<line x1="781.5" x2="781.5" y1="228.3" y2="195.6" stroke="#f47230" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="781.5" cy="211.9" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>juris_v2: 3.429 (3.298 to 3.560), $0.0931 a case</title></circle>
+<text x="552.2" y="247.2" font-size="12" fill="#191919" text-anchor="start">B0</text>
+<text x="640.3" y="204.0" font-size="12" fill="#191919" text-anchor="start">B1</text>
+<text x="805.5" y="165.0" font-size="12" fill="#191919" text-anchor="start">B2</text>
+<text x="761.5" y="248.2" font-size="12" fill="#191919" text-anchor="end">juris_full</text>
+<text x="771.5" y="203.9" font-size="12" fill="#191919" text-anchor="end">juris_v2</text>
+</svg>
